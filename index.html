@@ -49,7 +49,7 @@ main{max-width:920px;margin:0 auto;padding:10px 10px 30px}
 .graph{margin:4px 0 16px}.graph h2{font-size:15px;margin:0 0 4px}.gv{grid-column:4;grid-row:1/3;text-align:right;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}.gr1{display:grid;grid-template-columns:24px 24px minmax(0,1fr) auto;row-gap:3px;padding:7px 0;border-top:1px solid var(--line);align-items:center}
 .gm{font-size:18px;grid-row:1/3}.gn{grid-row:1/3;font-weight:700;text-align:right;padding-right:6px}.gnm{font-size:13px;margin-left:4px}.gt{grid-column:3;margin-left:4px;margin-right:8px;background:var(--line);height:14px;border-radius:3px}.gt i{display:block;height:14px;border-radius:3px;background:var(--sel);opacity:.55}.gt i.h{opacity:1}
 .rnav{display:block}.rnav .pn{display:flex;gap:8px}.rnav .pn button{flex:1;font-weight:600}
-.sort button{font-size:13px}.pace{margin:0 0 10px;font-weight:700}.sec{font-size:15px;margin:16px 0 4px}#ana td,#ana th{padding:8px 2px;font-size:12px}#ana td.l{white-space:nowrap;letter-spacing:-.02em}
+.sort button{font-size:13px}.pace{margin:0 0 10px;font-weight:700}.sec{font-size:15px;margin:16px 0 4px}#top{margin-bottom:12px}#top table{background:var(--card)}#top tr[data-i]{cursor:pointer}#top td,#top th{padding:8px 3px}#top td.l{white-space:normal;font-size:13px}#topbtn{width:100%;font-weight:600}#topbtn[aria-expanded="true"]{background:var(--sel);border-color:var(--sel);color:#fff}#ana td,#ana th{padding:8px 2px;font-size:12px}#ana td.l{white-space:nowrap;letter-spacing:-.02em}
 #tbl.idx td,#tbl.idx th{padding:8px 3px}#tbl.idx td.l{font-size:13px}#tbl td,#tbl th{padding:9px 6px}#tbl td.l{white-space:normal}#tbl .rk{font-weight:700;font-size:16px}#tbl .mk{font-size:17px;text-align:center}
 </style>
 </head>
@@ -57,14 +57,14 @@ main{max-width:920px;margin:0 auto;padding:10px 10px 30px}
 <header class="top"><h1>Tricky Code</h1></header>
 <main>
 <p id="msg" class="sub" role="status">読み込み中…</p>
-<div id="list" hidden><div id="dates" class="tabs days" role="group" aria-label="開催日"></div><div id="venues" class="tabs" role="group" aria-label="競馬場"></div><div id="dayhead"></div><div id="races"></div></div>
+<div id="list" hidden><div id="dates" class="tabs days" role="group" aria-label="開催日"></div><div class="row"><button id="topbtn" aria-expanded="false">この日のTOP5</button></div><div id="top" hidden></div><div id="venues" class="tabs" role="group" aria-label="競馬場"></div><div id="dayhead"></div><div id="races"></div></div>
 <div id="detail" hidden><div class="row"><button id="back">レース一覧へ戻る</button></div><div class="row rnav"></div><div class="dayhead" id="title"></div><p class="sub" id="cond"></p><p class="pace" id="pace"></p><div class="tabs sort" id="sort" role="group" aria-label="並び順"></div><div id="graph" class="graph"></div><div class="scroll"><table id="tbl"></table></div><div id="anabox"><h2 class="sec">分析結果</h2><div class="scroll"><table id="ana"></table></div></div><div class="row rnav" style="margin-top:12px"></div></div>
 <p class="sub" id="note" hidden>予想は的中や回収を保証しません。</p>
 </main>
 <script>
 (function(){
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let ALL=[],D=null,V=null,SK='t';
+let ALL=[],D=null,V=null,SK='t',TK='t',TOP=false;
 const cond=r=>(r.surf==='ダ'?'ダ':r.surf==='芝'?'芝':'障')+(r.dist||'')+'m';
 const grade=g=>/^[SABCDE]$/.test(g||'')?`<span class="gbig g${g}">${g}</span>`:'<span class="gnone">-</span>';
 const wd=d=>new Date(d+'T00:00:00Z').getUTCDay(),dayText=()=>D.date.replace(/-/g,'/')+'('+'日月火水木金土'[wd(D.date)]+')';
@@ -73,10 +73,21 @@ function draw(){
   $('dates').innerHTML=ALL.map(d=>`<button data-d="${esc(d.date)}" aria-pressed="${d===D}"><span class="${wd(d.date)===6?'sat':wd(d.date)===0?'sun':''}">${+d.date.slice(5,7)}/${+d.date.slice(8)}</span><small class="${wd(d.date)===6?'sat':wd(d.date)===0?'sun':''}">(${'日月火水木金土'[wd(d.date)]})</small></button>`).join('');
   const names=[...new Set(D.races.map(r=>r.venue))];if(!names.includes(V))V=names[0];
   $('venues').innerHTML=names.map(v=>`<button data-v="${esc(v)}" aria-pressed="${v===V}">${esc(v)}</button>`).join('');
+  topList();
   $('dayhead').innerHTML=`<div class="dayhead">${esc(dayText())} ${esc(V)}</div>`;
   $('races').innerHTML='<div class="rlist">'+D.races.map((r,i)=>[r,i]).filter(x=>x[0].venue===V).sort((a,b)=>a[0].no-b[0].no).map(([r,i])=>{const off=r.off||!r.horses.length;
     return `<button data-i="${i}"${off?' disabled':''}><span class="rno">${+r.no}R${r.time?`<small>${esc(r.time)}</small>`:''}</span><span class="stat${off?' off':' pre'}">${off?'対象外':'予想'}</span><span class="rbody"><span class="rname">${esc(r.name)}</span><span class="rcond"><span class="sf ${r.surf==='芝'?'t':r.surf==='ダ'?'d':''}"></span>${esc(cond(r))}</span></span><span class="rhead"><span class="rg">${off?'':grade(r.grade)}</span><span class="rn">${+r.n}頭</span></span></button>`}).join('')+'</div>';
 }
+/* この日のTOP5: 全レースから、総合・能力・血統の値が大きい順(5位が同じ値なら全員) */
+function topList(){
+  const has=D.races.some(r=>r.horses.some(h=>h.t!==undefined));$('topbtn').parentNode.hidden=!has;$('top').hidden=!has||!TOP;$('topbtn').setAttribute('aria-expanded',has&&TOP);
+  if(!has||!TOP)return;
+  const L=D.races.flatMap((r,i)=>r.horses.filter(h=>!isNaN(parseFloat(h[TK]))).map(h=>({r,i,h,v:parseFloat(h[TK])}))).sort((a,b)=>b.v-a.v||a.r.venue.localeCompare(b.r.venue)||a.r.no-b.r.no||a.h.no-b.h.no);
+  const top=L.filter(x=>x.v>=L[Math.min(4,L.length-1)].v);
+  $('top').innerHTML='<div class="tabs sort" role="group" aria-label="TOP5の種類">'+[['t','総合'],['a','能力'],['b','血統']].map(([k,n])=>`<button data-t="${k}" aria-pressed="${TK===k}">${n}</button>`).join('')+'</div><table><tr><th>順</th><th class="l">レース</th><th>印</th><th>番</th><th class="l">馬名</th><th>指数</th></tr>'+top.map(x=>`<tr data-i="${x.i}"><td><b>${1+L.filter(y=>y.v>x.v).length}</b></td><td class="l">${esc(x.r.venue)}${+x.r.no}R</td><td>${esc(x.h.mark)}</td><td>${+x.h.no}</td><td class="l">${esc(x.h.name)}</td><td><b>${esc(x.h[TK])}</b></td></tr>`).join('')+'</table>';
+}
+$('topbtn').onclick=()=>{TOP=!TOP;topList()};
+$('top').onclick=e=>{const b=e.target.closest('button[data-t]'),t=e.target.closest('tr[data-i]');if(b){TK=b.dataset.t;topList()}else if(t)open1(+t.dataset.i)};
 function show(on){$('list').hidden=on;$('detail').hidden=!on;scrollTo(0,0)}
 $('dates').onclick=e=>{const b=e.target.closest('button[data-d]');if(b){D=ALL.find(d=>d.date===b.dataset.d);draw()}};
 $('venues').onclick=e=>{const b=e.target.closest('button[data-v]');if(b){V=b.dataset.v;draw()}};
