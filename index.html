@@ -84,7 +84,7 @@ function topList(){
   if(!has||!TOP)return;
   const L=D.races.flatMap((r,i)=>r.horses.filter(h=>!isNaN(parseFloat(h[TK]))).map(h=>({r,i,h,v:parseFloat(h[TK])}))).sort((a,b)=>b.v-a.v||a.r.venue.localeCompare(b.r.venue)||a.r.no-b.r.no||a.h.no-b.h.no);
   const top=L.filter(x=>x.v>=L[Math.min(4,L.length-1)].v);
-  $('top').innerHTML='<div class="tabs sort" role="group" aria-label="TOP5の種類">'+[['t','総合'],['a','能力'],['b','血統']].map(([k,n])=>`<button data-t="${k}" aria-pressed="${TK===k}">${n}</button>`).join('')+'</div><table><tr><th>順</th><th class="l">レース</th><th>印</th><th>番</th><th class="l">馬名</th><th>指数</th></tr>'+top.map(x=>`<tr data-i="${x.i}"><td><b>${1+L.filter(y=>y.v>x.v).length}</b></td><td class="l">${esc(x.r.venue)}${+x.r.no}R</td><td>${esc(x.h.mark)}</td><td>${+x.h.no}</td><td class="l">${esc(x.h.name)}</td><td><b>${esc(x.h[TK])}</b></td></tr>`).join('')+'</table>';
+  $('top').innerHTML='<div class="tabs sort" role="group" aria-label="TOP5の種類">'+[['t','総合'],['a','能力(レース内)'],['b','血統']].map(([k,n])=>`<button data-t="${k}" aria-pressed="${TK===k}">${n}</button>`).join('')+'</div><p class="sub">能力と総合はレース内の評価を含み、レースをまたいだ力の比較ではありません。</p><table><tr><th>順</th><th class="l">レース</th><th>印</th><th>番</th><th class="l">馬名</th><th>指数</th></tr>'+top.map(x=>`<tr data-i="${x.i}"><td><b>${1+L.filter(y=>y.v>x.v).length}</b></td><td class="l">${esc(x.r.venue)}${+x.r.no}R</td><td>${esc(x.h.mark)}</td><td>${+x.h.no}</td><td class="l">${esc(x.h.name)}</td><td><b>${esc(x.h[TK])}</b></td></tr>`).join('')+'</table>';
 }
 $('topbtn').onclick=()=>{TOP=!TOP;topList()};
 $('top').onclick=e=>{const b=e.target.closest('button[data-t]'),t=e.target.closest('tr[data-i]');if(b){TK=b.dataset.t;topList()}else if(t)open1(+t.dataset.i)};
@@ -124,8 +124,8 @@ $('sort').onclick=e=>{const b=e.target.closest('button[data-s]');if(b){SK=b.data
 $('races').onclick=e=>{const b=e.target.closest('button[data-i]');if(b&&!b.disabled)open1(+b.dataset.i)};
 document.addEventListener('click',e=>{const b=e.target.closest('.rnav button[data-go]');if(b&&b.dataset.go!=='')open1(+b.dataset.go)});
 $('back').onclick=()=>show(false);
-fetch('published.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{/* 1日分の形式(date,races)と複数日(days)の両方を読む */
-const L=(d.days||[d]).filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Array.isArray(x.races)&&x.races.length).sort((a,b)=>a.date<b.date?-1:1);if(d.v!==1||!L.length)throw 0;ALL=L;D=L[L.length-1];$('msg').hidden=true;$('list').hidden=$('note').hidden=false;draw()}).catch(()=>{$('msg').textContent='公開されている予想はまだありません。'});
+fetch('published.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status===404?0:'net';return r.json()}).then(d=>{/* 1日分の形式(date,races)と複数日(days)の両方を読む */
+const L=(d.days||[d]).filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Array.isArray(x.races)&&x.races.length).sort((a,b)=>a.date<b.date?-1:1);if(d.v!==1||!L.length)throw 0;ALL=L;D=L[L.length-1];$('msg').hidden=true;$('list').hidden=$('note').hidden=false;draw()}).catch(e=>{$('msg').textContent=e==='net'||e instanceof TypeError&&/fetch|network|load/i.test(e.message)?'読み込めませんでした。通信を確認して、ページを開き直してください。':'公開されている予想はまだありません。'});
 })();
 </script>
 </body>
