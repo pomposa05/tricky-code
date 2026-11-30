@@ -57,18 +57,20 @@ main{max-width:920px;margin:0 auto;padding:10px 10px 30px}
 <header class="top"><h1>Tricky Code</h1></header>
 <main>
 <p id="msg" class="sub" role="status">読み込み中…</p>
-<div id="list" hidden><div id="venues" class="tabs" role="group" aria-label="競馬場"></div><div id="dayhead"></div><div id="races"></div></div>
+<div id="list" hidden><div id="dates" class="tabs days" role="group" aria-label="開催日"></div><div id="venues" class="tabs" role="group" aria-label="競馬場"></div><div id="dayhead"></div><div id="races"></div></div>
 <div id="detail" hidden><div class="row"><button id="back">レース一覧へ戻る</button></div><div class="row rnav"></div><div class="dayhead" id="title"></div><p class="sub" id="cond"></p><p class="pace" id="pace"></p><div id="graph" class="graph"></div><div class="tabs sort" id="sort" role="group" aria-label="並び順"></div><div class="scroll"><table id="tbl"></table></div><div id="anabox"><h2 class="sec">分析結果</h2><div class="scroll"><table id="ana"></table></div></div><div class="row rnav" style="margin-top:12px"></div></div>
 <p class="sub" id="note" hidden>予想は的中や回収を保証しません。</p>
 </main>
 <script>
 (function(){
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let D=null,V=null,SK='t';
+let ALL=[],D=null,V=null,SK='t';
 const cond=r=>(r.surf==='ダ'?'ダ':r.surf==='芝'?'芝':'障')+(r.dist||'')+'m';
 const grade=g=>/^[SABCDE]$/.test(g||'')?`<span class="gbig g${g}">${g}</span>`:'<span class="gnone">-</span>';
-const dayText=()=>D.date.replace(/-/g,'/')+'('+'日月火水木金土'[new Date(D.date+'T00:00:00Z').getUTCDay()]+')';
+const wd=d=>new Date(d+'T00:00:00Z').getUTCDay(),dayText=()=>D.date.replace(/-/g,'/')+'('+'日月火水木金土'[wd(D.date)]+')';
 function draw(){
+  $('dates').hidden=ALL.length<2;
+  $('dates').innerHTML=ALL.map(d=>`<button data-d="${esc(d.date)}" aria-pressed="${d===D}"><span class="${wd(d.date)===6?'sat':wd(d.date)===0?'sun':''}">${+d.date.slice(5,7)}/${+d.date.slice(8)}</span><small class="${wd(d.date)===6?'sat':wd(d.date)===0?'sun':''}">(${'日月火水木金土'[wd(d.date)]})</small></button>`).join('');
   const names=[...new Set(D.races.map(r=>r.venue))];if(!names.includes(V))V=names[0];
   $('venues').innerHTML=names.map(v=>`<button data-v="${esc(v)}" aria-pressed="${v===V}">${esc(v)}</button>`).join('');
   $('dayhead').innerHTML=`<div class="dayhead">${esc(dayText())} ${esc(V)}</div>`;
@@ -76,6 +78,7 @@ function draw(){
     return `<button data-i="${i}"${off?' disabled':''}><span class="rno">${+r.no}R${r.time?`<small>${esc(r.time)}</small>`:''}</span><span class="stat${off?' off':' pre'}">${off?'対象外':'予想'}</span><span class="rbody"><span class="rname">${esc(r.name)}</span><span class="rcond"><span class="sf ${r.surf==='芝'?'t':r.surf==='ダ'?'d':''}"></span>${esc(cond(r))}</span></span><span class="rhead"><span class="rg">${off?'':grade(r.grade)}</span><span class="rn">${+r.n}頭</span></span></button>`}).join('')+'</div>';
 }
 function show(on){$('list').hidden=on;$('detail').hidden=!on;scrollTo(0,0)}
+$('dates').onclick=e=>{const b=e.target.closest('button[data-d]');if(b){D=ALL.find(d=>d.date===b.dataset.d);draw()}};
 $('venues').onclick=e=>{const b=e.target.closest('button[data-v]');if(b){V=b.dataset.v;draw()}};
 function open1(i){const r=D.races[i];V=r.venue;draw();
   const L=D.races.map((x,j)=>[x,j]).filter(x=>x[0].venue===r.venue&&!x[0].off&&x[0].horses.length).sort((a,b)=>a[0].no-b[0].no),at=L.findIndex(x=>x[1]===i);
@@ -85,7 +88,7 @@ function open1(i){const r=D.races[i];V=r.venue;draw();
   document.querySelectorAll('.rnav').forEach(e=>e.innerHTML=jump+'<div class="pn">'+btn(L[at-1],n=>n?`← ${n}R`:'← 前なし')+btn(L[at+1],n=>n?`次のレース ${n}R →`:'次なし →')+'</div>');
   const idx=r.horses.some(h=>h.t!==undefined);
   $('title').innerHTML=`${esc(r.venue)}${+r.no}R ${esc(r.name)} ${grade(r.grade)}`;
-  $('cond').textContent=[r.time,cond(r),r.going?'馬場 '+r.going+'の想定':''].filter(Boolean).join(' / ');
+  $('cond').textContent=[dayText(),r.time,cond(r),r.going?'馬場 '+r.going+'の想定':''].filter(Boolean).join(' / ');
   const top=r.horses.filter(h=>typeof h.bar==='number');
   $('graph').innerHTML=top.length>1?`<h2>上位${top.length}頭の差</h2>`+top.map(h=>`<div class="gr1"><span class="gm">${esc(h.mark)}</span><span class="gn">${+h.no}</span><span class="gnm">${esc(h.name)}</span><span class="gt"><i${h.mark==='◎'?' class="h"':''} style="width:${Math.min(100,Math.max(0,+h.bar))}%"></i></span></div>`).join(''):'';
   $('pace').textContent=r.pace?'予測ペース '+r.pace:'';
@@ -105,7 +108,8 @@ $('sort').onclick=e=>{const b=e.target.closest('button[data-s]');if(b){SK=b.data
 $('races').onclick=e=>{const b=e.target.closest('button[data-i]');if(b&&!b.disabled)open1(+b.dataset.i)};
 document.addEventListener('click',e=>{const b=e.target.closest('.rnav button[data-go]');if(b&&b.dataset.go!=='')open1(+b.dataset.go)});
 $('back').onclick=()=>show(false);
-fetch('published.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(d.v!==1||!Array.isArray(d.races)||!d.races.length)throw 0;D=d;$('msg').hidden=true;$('list').hidden=$('note').hidden=false;draw()}).catch(()=>{$('msg').textContent='公開されている予想はまだありません。'});
+fetch('published.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{/* 1日分の形式(date,races)と複数日(days)の両方を読む */
+const L=(d.days||[d]).filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Array.isArray(x.races)&&x.races.length).sort((a,b)=>a.date<b.date?-1:1);if(d.v!==1||!L.length)throw 0;ALL=L;D=L[L.length-1];$('msg').hidden=true;$('list').hidden=$('note').hidden=false;draw()}).catch(()=>{$('msg').textContent='公開されている予想はまだありません。'});
 })();
 </script>
 </body>
