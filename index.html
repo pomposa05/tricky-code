@@ -191,8 +191,13 @@ $('sort').onclick=e=>{const b=e.target.closest('button[data-s]');if(b){SK=b.data
 $('races').onclick=e=>{const b=e.target.closest('button[data-i]');if(b&&!b.disabled)open1(+b.dataset.i)};
 document.addEventListener('click',e=>{const b=e.target.closest('.rnav button[data-go]');if(b&&b.dataset.go!=='')open1(+b.dataset.go)});
 $('back').onclick=()=>show(false);
+/* 最初に開く開催日(日本時間): 今日までで一番新しい開催日。開催日がまだ先のものしかないときは一番近い日 */
+const today=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10),pick=t=>ALL.filter(d=>d.date<=t).pop()||ALL[0];
+let TODAY=today();
+/* ページを開いたままで日付が変わったら、一覧に戻ってきたときに選び直す */
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!ALL.length||$('list').hidden||today()===TODAY)return;TODAY=today();D=pick(TODAY);draw()});
 fetch('published.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status===404?0:'net';return r.json()}).then(d=>{/* 1日分の形式(date,races)と複数日(days)の両方を読む */
-const L=(d.days||[d]).filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Array.isArray(x.races)&&x.races.length).sort((a,b)=>a.date<b.date?-1:1);if(d.v!==1||!L.length)throw 0;ALL=L;D=L[L.length-1];$('msg').hidden=true;$('list').hidden=$('note').hidden=false;draw()}).catch(e=>{$('msg').textContent=e==='net'||e instanceof TypeError&&/fetch|network|load/i.test(e.message)?'読み込めませんでした。通信を確認して、ページを開き直してください。':'公開されている予想はまだありません。'});
+const L=(d.days||[d]).filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Array.isArray(x.races)&&x.races.length).sort((a,b)=>a.date<b.date?-1:1);if(d.v!==1||!L.length)throw 0;ALL=L;D=pick(TODAY);$('msg').hidden=true;$('list').hidden=$('note').hidden=false;draw()}).catch(e=>{$('msg').textContent=e==='net'||e instanceof TypeError&&/fetch|network|load/i.test(e.message)?'読み込めませんでした。通信を確認して、ページを開き直してください。':'公開されている予想はまだありません。'});
 })();
 </script>
 </body>
