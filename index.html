@@ -58,7 +58,7 @@ main{max-width:920px;margin:0 auto;padding:10px 10px 30px}
 <header class="top"><h1>Tricky Code</h1></header>
 <main>
 <p id="msg" class="sub" role="status">読み込み中…</p>
-<div id="list" hidden><div id="week"></div><div id="dates" class="tabs days" role="group" aria-label="開催日"></div><div class="row"><button id="topbtn" aria-expanded="false">この日のTOP5</button></div><div id="top" hidden></div><div id="venues" class="tabs" role="group" aria-label="競馬場"></div><div id="dayhead"></div><div id="races"></div></div>
+<div id="list" hidden><div id="dates" class="tabs days" role="group" aria-label="開催日"></div><div id="week"></div><div class="row"><button id="topbtn" aria-expanded="false">この日のTOP5</button></div><div id="top" hidden></div><div id="venues" class="tabs" role="group" aria-label="競馬場"></div><div id="dayhead"></div><div id="races"></div></div>
 <div id="detail" hidden><div class="row"><button id="back">レース一覧へ戻る</button></div><div class="row rnav"></div><div class="dayhead" id="title"></div><p class="sub" id="cond"></p><div id="abar"></div><p class="pace" id="pace"></p><div id="aisum"></div><div class="tabs sort" id="sort" role="group" aria-label="並び順"></div><div id="graph" class="graph"></div><div class="scroll"><table id="tbl"></table></div><p class="sub" id="holenote" hidden>穴は推奨穴馬(予想8番人気以下)、大穴は大穴候補(予想10番人気以下)です。当日のオッズを使わずに人気を予想し、その中でAIの見込みが高い1頭を選びます。見込みが低いレースは該当なしです。予想人気は実際の人気とずれます。好走や回収を保証しません。</p><p class="sub" id="ainote" hidden>AI予想は、過去走を読んで同じレースの馬どうしを比べるAIによる別の予想です。AI指数は大きいほど高評価で、勝率ではありません。AI判定は、元の指数の見込みからAIが上げ下げした度合いです。★はAI◎の推奨度で、的中や回収を保証しません。W推しは★4以上で総合の◎(おすすめ度S・A)と同じ馬、AI独自は★3以上で別の指数の1位と違う馬です。</p><div id="bloodbox" hidden></div><div id="anabox"><h2 class="sec">分析結果</h2><div class="scroll"><table id="ana"></table></div></div><div class="row rnav" style="margin-top:12px"></div></div>
 <p class="sub" id="note" hidden>予想は的中や回収を保証しません。</p>
 </main>
@@ -69,19 +69,19 @@ let ALL=[],D=null,V=null,SK='t',TK='t',TOP=false,WT='rec';
 const cond=r=>(r.surf==='ダ'?'ダ':r.surf==='芝'?'芝':'障')+(r.dist||'')+'m';
 const grade=g=>/^[SABCDE]$/.test(g||'')?`<span class="gbig g${g}">${g}</span>`:'<span class="gnone">-</span>';
 const wd=d=>new Date(d+'T00:00:00Z').getUTCDay(),dayText=()=>D.date.replace(/-/g,'/')+'('+'日月火水木金土'[wd(D.date)]+')';
-/* 今週のおすすめと堅軸(表示中の開催日と同じ週=火曜〜月曜の分をまとめて出す) */
-const weekOf=d=>new Date(Date.parse(d+'T00:00:00Z')-((wd(d)+5)%7)*864e5).toISOString().slice(0,10);
+/* おすすめ・穴馬・堅軸(選んだ開催日の分だけを出す) */
 function week(){
-  const L=ALL.filter(d=>weekOf(d.date)===weekOf(D.date)).flatMap(d=>d.races.map((r,i)=>({d,r,i})).filter(x=>!x.r.off&&x.r.horses.length))
+  const L=[D].flatMap(d=>d.races.map((r,i)=>({d,r,i})).filter(x=>!x.r.off&&x.r.horses.length))
     .sort((a,b)=>a.d.date.localeCompare(b.d.date)||(a.r.time||'99:99').padStart(5,'0').localeCompare((b.r.time||'99:99').padStart(5,'0'))||a.r.venue.localeCompare(b.r.venue)||a.r.no-b.r.no);
   const hon=r=>r.horses.find(h=>h.mark==='◎'),rec=L.filter(x=>/^[SA]$/.test(x.r.rec||'')),kj=L.filter(x=>x.r.kj===true&&hon(x.r));
   const box=(id,title,list,tail,sub,u='R')=>list.length?`<div class="wk" id="${id}"><h2>${title} ${list.length}${u}</h2>${list.map(x=>{const h=hon(x.r);return `<button data-wd="${esc(x.d.date)}" data-wi="${x.i}"><span><b>${+x.d.date.slice(5,7)}/${+x.d.date.slice(8)}(${'日月火水木金土'[wd(x.d.date)]}) ${esc(x.r.venue)}${+x.r.no}R</b>${x.r.time?` <small>${esc(x.r.time)}</small>`:''}<br><small>${sub(x,h)}</small></span>${tail(x)}</button>`}).join('')}</div>`:'';
   const who=h=>h?`◎${+h.no} ${esc(h.name)}`:'';
-  /* おすすめと穴馬はタブで切り替える。穴馬のデータがない週はタブを出さない */
+  /* おすすめと穴馬はタブで切り替える。穴馬のデータがない日はタブを出さない */
+  const md=`${+D.date.slice(5,7)}/${+D.date.slice(8)}`;
   const hs=L.some(x=>okhole(x.r)),holes=hs?L.flatMap(x=>HOLE.map((k,j)=>({...x,k,j,h:x.r.horses.find(h=>h.no===x.r.hole?.[j*2])})).filter(y=>okhole(y.r)&&y.h)):[],A=hs&&WT==='hole';
-  const tabs=hs?`<div class="tabs sort" id="wktab" role="group" aria-label="今週の表示">${[['rec','おすすめ',rec.length],['hole','穴馬',holes.length]].map(([k,n,c])=>`<button data-wt="${k}" aria-pressed="${(A?'hole':'rec')===k}">${n} ${c}</button>`).join('')}</div>`:'';
-  const main=A?box('wkhole','今週の穴馬',holes,x=>holeTag(x.k),x=>`${+x.h.no} ${esc(x.h.name)} / ${x.k[2]}・予想${+x.r.hole[x.j*2+1]}番人気`,'頭'):box('wkrec','今週のおすすめ',rec,x=>grade(x.r.grade),(x,h)=>`${who(h)} / ◎Lv ${esc(x.r.rec)}`);
-  $('week').innerHTML=tabs+(main||(hs?`<p class="sub" id="wknone">今週の${A?'穴馬':'おすすめ'}に該当するレースはありません。</p>`:''))+box('wkkj','堅軸',kj,()=>'',(x,h)=>who(h));
+  const tabs=hs?`<div class="tabs sort" id="wktab" role="group" aria-label="この日の表示">${[['rec','おすすめ',rec.length],['hole','穴馬',holes.length]].map(([k,n,c])=>`<button data-wt="${k}" aria-pressed="${(A?'hole':'rec')===k}">${n} ${c}</button>`).join('')}</div>`:'';
+  const main=A?box('wkhole',md+'の穴馬',holes,x=>holeTag(x.k),x=>`${+x.h.no} ${esc(x.h.name)} / ${x.k[2]}・予想${+x.r.hole[x.j*2+1]}番人気`,'頭'):box('wkrec',md+'のおすすめ',rec,x=>grade(x.r.grade),(x,h)=>`${who(h)} / ◎Lv ${esc(x.r.rec)}`);
+  $('week').innerHTML=tabs+(main||(hs?`<p class="sub" id="wknone">${md}の${A?'穴馬':'おすすめ'}に該当するレースはありません。</p>`:''))+box('wkkj',md+'の堅軸',kj,()=>'',(x,h)=>who(h));
 }
 function draw(){
   week();
