@@ -49,7 +49,7 @@ main{max-width:920px;margin:0 auto;padding:10px 10px 30px}
 .graph{margin:4px 0 16px}.graph h2{font-size:15px;margin:0 0 4px}.gv{grid-column:4;grid-row:1/3;text-align:right;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}.gr1{display:grid;grid-template-columns:24px 24px minmax(0,1fr) auto;row-gap:3px;padding:7px 0;border-top:1px solid var(--line);align-items:center}
 .gm{font-size:18px;grid-row:1/3}.gn{grid-row:1/3;font-weight:700;text-align:right;padding-right:6px}.gnm{font-size:13px;margin-left:4px}.gt{grid-column:3;margin-left:4px;margin-right:8px;background:var(--line);height:14px;border-radius:3px}.gt i{display:block;height:14px;border-radius:3px;background:var(--sel);opacity:.55}.gt i.h{opacity:1}
 .rnav{display:block}.rnav .pn{display:flex;gap:8px}.rnav .pn button{flex:1;font-weight:600}
-.sort button{font-size:13px}.pace{margin:0 0 10px;font-weight:700}.sec{font-size:15px;margin:16px 0 4px}#top{margin-bottom:12px}#top table{background:var(--card)}#top tr[data-i]{cursor:pointer}#top td,#top th{padding:8px 3px}#top td.l{white-space:normal;font-size:13px}#topbtn{width:100%;font-weight:600}#topbtn[aria-expanded="true"]{background:var(--sel);border-color:var(--sel);color:#fff}#ana td,#ana th{padding:8px 2px;font-size:12px}#ana td.l{white-space:nowrap;letter-spacing:-.02em}
+.sort button{font-size:13px}.pace{margin:0 0 10px;font-weight:700}.sec{font-size:15px;margin:16px 0 4px}#top{margin-bottom:12px}#top table{background:var(--card)}#top tr[data-i]{cursor:pointer}#top td,#top th{padding:8px 3px}#top td.l{white-space:normal;font-size:13px}#topbtn{width:100%;font-weight:600}#topbtn[aria-expanded="true"]{background:var(--sel);border-color:var(--sel);color:#fff}.bl{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:6px}.bl summary{cursor:pointer;padding:8px 10px}.bl table td,.bl table th{padding:6px 10px;white-space:normal}#ana td,#ana th{padding:8px 2px;font-size:12px}#ana td.l{white-space:nowrap;letter-spacing:-.02em}
 #tbl.idx td,#tbl.idx th{padding:8px 3px}#tbl.idx td.l{font-size:13px}#tbl td,#tbl th{padding:9px 6px}#tbl td.l{white-space:normal}#tbl .rk{font-weight:700;font-size:16px}#tbl .mk{font-size:17px;text-align:center}
 </style>
 </head>
@@ -58,7 +58,7 @@ main{max-width:920px;margin:0 auto;padding:10px 10px 30px}
 <main>
 <p id="msg" class="sub" role="status">読み込み中…</p>
 <div id="list" hidden><div id="dates" class="tabs days" role="group" aria-label="開催日"></div><div class="row"><button id="topbtn" aria-expanded="false">この日のTOP5</button></div><div id="top" hidden></div><div id="venues" class="tabs" role="group" aria-label="競馬場"></div><div id="dayhead"></div><div id="races"></div></div>
-<div id="detail" hidden><div class="row"><button id="back">レース一覧へ戻る</button></div><div class="row rnav"></div><div class="dayhead" id="title"></div><p class="sub" id="cond"></p><p class="pace" id="pace"></p><div class="tabs sort" id="sort" role="group" aria-label="並び順"></div><div id="graph" class="graph"></div><div class="scroll"><table id="tbl"></table></div><div id="anabox"><h2 class="sec">分析結果</h2><div class="scroll"><table id="ana"></table></div></div><div class="row rnav" style="margin-top:12px"></div></div>
+<div id="detail" hidden><div class="row"><button id="back">レース一覧へ戻る</button></div><div class="row rnav"></div><div class="dayhead" id="title"></div><p class="sub" id="cond"></p><p class="pace" id="pace"></p><div class="tabs sort" id="sort" role="group" aria-label="並び順"></div><div id="graph" class="graph"></div><div class="scroll"><table id="tbl"></table></div><div id="bloodbox" hidden></div><div id="anabox"><h2 class="sec">分析結果</h2><div class="scroll"><table id="ana"></table></div></div><div class="row rnav" style="margin-top:12px"></div></div>
 <p class="sub" id="note" hidden>予想は的中や回収を保証しません。</p>
 </main>
 <script>
@@ -117,8 +117,19 @@ function tables(){
   graph(r,idx,list);
   $('tbl').className=idx?'idx':'';
   $('tbl').innerHTML=`<tr><th>${idx?'順':'順位'}</th><th>印</th><th>${idx?'番':'馬番'}</th><th class="l">馬名</th>${idx?'<th>能力</th><th>血統</th><th>総合</th>':''}</tr>`+list.map(h=>`<tr${h.mark==='◎'?' class="hon"':''}><td class="rk">${h.rank?+h.rank:'-'}</td><td class="mk">${esc(h.mark)}</td><td>${+h.no}</td><td class="l">${esc(h.name)}</td>${idx?`<td>${esc(val(h.a))}</td><td>${esc(val(h.b))}</td><td><b>${esc(val(h.t))}</b></td>`:''}</tr>`).join('');
+  blood(r,list);
   $('anabox').hidden=!ana;
   $('ana').innerHTML=ana?'<tr><th>番</th><th class="l">馬名</th><th class="l">型</th><th>左</th><th>中</th><th>右</th><th>想定</th></tr>'+list.map(h=>`<tr${h.mark==='◎'?' class="hon"':''}><td>${+h.no}</td><td class="l">${esc(h.name)}</td><td class="l">${esc(val(h.k))}</td><td>${esc(val(h.l))}</td><td>${esc(val(h.m))}</td><td>${esc(val(h.r))}</td><td>${esc(val(h.e))}</td></tr>`).join(''):'';
+}
+/* 血統の並びのときに、血統指数の内訳(点数だけ)を出す */
+const BITEMS=['父の芝・ダート別の全体','父×距離','父×馬場状態','父×年齢','父×初めての芝・ダート','母の父の芝・ダート別の全体','母の父×距離','母(きょうだい)'];
+const okx=h=>Array.isArray(h.x)&&h.x.length===13;
+const sg=v=>{const n=parseFloat(v);return isNaN(n)?'-':(n>0?'+':n<0?'−':'±')+Math.abs(n).toFixed(1)};
+function blood(r,list){
+  const el=$('bloodbox'),L=r.horses.filter(okx).sort((a,b)=>a.x[0]-b.x[0]||a.no-b.no),opened=new Set([...el.querySelectorAll('details[open]')].map(d=>d.dataset.k));
+  el.hidden=SK!=='b'||!L.length;if(el.hidden){el.innerHTML='';return}
+  const none=r.horses.filter(h=>!okx(h)).map(h=>+h.no).sort((a,b)=>a-b),k=h=>`${r.venue}${r.no}-${h.no}`;
+  el.innerHTML='<h2 class="sec">血統指数の分析</h2><p class="sub">馬を押すと内訳を開きます。点は基準に足し引きした値で、合計が血統指数です(四捨五入で0.1ほどずれることがあります)。</p>'+L.map(h=>`<details class="bl" data-k="${esc(k(h))}"${opened.has(k(h))?' open':''}><summary><b>${+h.x[0]}位 ${+h.no} ${esc(h.name)}　${esc(val(h.b))}</b><br><span class="sub">父 ${sg(h.x[1])}　母の父 ${sg(h.x[2])}　母 ${sg(h.x[3])}</span></summary><table><tr><th class="l">項目</th><th>点</th></tr><tr><td class="l">基準</td><td>${esc(h.x[4])}</td></tr>${BITEMS.map((n,i)=>`<tr><td class="l">${n}</td><td><b>${sg(h.x[5+i])}</b></td></tr>`).join('')}<tr><td class="l"><b>血統指数</b></td><td><b>${esc(val(h.b))}</b></td></tr></table></details>`).join('')+(none.length?`<p class="sub">血統指数の内訳がない馬: ${none.join(' ')}番</p>`:'')+'<p class="sub">点は指数の計算の内訳で、好走や凡走の原因を示すものではありません。血統指数は勝率ではありません。</p>';
 }
 $('sort').onclick=e=>{const b=e.target.closest('button[data-s]');if(b){SK=b.dataset.s;tables()}};
 $('races').onclick=e=>{const b=e.target.closest('button[data-i]');if(b&&!b.disabled)open1(+b.dataset.i)};
