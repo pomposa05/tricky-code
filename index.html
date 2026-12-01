@@ -49,6 +49,7 @@ main{max-width:920px;margin:0 auto;padding:10px 10px 30px}
 .graph{margin:4px 0 16px}.graph h2{font-size:15px;margin:0 0 4px}.gv{grid-column:4;grid-row:1/3;text-align:right;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}.gr1{display:grid;grid-template-columns:24px 24px minmax(0,1fr) auto;row-gap:3px;padding:7px 0;border-top:1px solid var(--line);align-items:center}
 .gm{font-size:18px;grid-row:1/3}.gn{grid-row:1/3;font-weight:700;text-align:right;padding-right:6px}.gnm{font-size:13px;margin-left:4px}.gt{grid-column:3;margin-left:4px;margin-right:8px;background:var(--line);height:14px;border-radius:3px}.gt i{display:block;height:14px;border-radius:3px;background:var(--sel);opacity:.55}.gt i.h{opacity:1}
 .rnav{display:block}.rnav .pn{display:flex;gap:8px}.rnav .pn button{flex:1;font-weight:600}
+.abar{border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;margin-bottom:10px}.abar .agr{display:inline-block;min-width:2.1em;text-align:center;font-size:18px;font-weight:700;border-radius:8px;padding:5px 8px;background:var(--sel);color:#fff}.abar .amk{font-size:18px;font-weight:700;line-height:1.5}.abar .amk span{white-space:nowrap;margin-right:4px}.abar .arow{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;border-top:1px solid var(--line);padding-top:7px;font-size:13px;color:var(--sub)}.abar .arow b{color:var(--ink,inherit)}.abar .arow span{white-space:nowrap}.aihole{display:inline-block;border-radius:4px;padding:0 5px;margin-right:4px;font-size:12px;font-weight:700;color:#fff}.aihole.e{background:#c2410c}.aihole.f{background:#7c3aed}.holes button{display:block;width:100%;text-align:left;margin-bottom:6px}
 .sort button{font-size:13px}.aistar{color:#b07800;white-space:nowrap;letter-spacing:1px}.aibadge{display:inline-block;border:1px solid #7b61d6;color:#7b61d6;border-radius:4px;padding:0 5px;font-size:12px;font-weight:700;white-space:nowrap}.aj{font-weight:700;font-size:12px}.aj0{color:#2f7fd6}.aj1{color:#4a90d9}.aj2{color:var(--sub)}.aj3{color:#d9822b}.aj4{color:#d9534f}#tbl.ai td,#tbl.ai th{padding:6px 4px}#aisum{margin:0 0 8px}.pace{margin:0 0 10px;font-weight:700}.sec{font-size:15px;margin:16px 0 4px}#top{margin-bottom:12px}#top table{background:var(--card)}#top tr[data-i]{cursor:pointer}#top td,#top th{padding:8px 3px}#top td.l{white-space:normal;font-size:13px}#topbtn{width:100%;font-weight:600}#topbtn[aria-expanded="true"]{background:var(--sel);border-color:var(--sel);color:#fff}.wk{border:1.5px solid var(--sel);border-radius:8px;overflow:hidden;margin-bottom:10px;background:var(--card)}.wk h2{margin:0;padding:7px 10px;font-size:14px;background:var(--hl)}.wk button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:7px 10px}.wk small{color:var(--sub);font-size:12px}.bl{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:6px;padding:8px 10px}#ana td,#ana th{padding:8px 2px;font-size:12px}#ana td.l{white-space:nowrap;letter-spacing:-.02em}
 #tbl.idx td,#tbl.idx th{padding:8px 3px}#tbl.idx td.l{font-size:13px}#tbl td,#tbl th{padding:9px 6px}#tbl td.l{white-space:normal}#tbl .rk{font-weight:700;font-size:16px}#tbl .mk{font-size:17px;text-align:center}
 </style>
@@ -58,7 +59,7 @@ main{max-width:920px;margin:0 auto;padding:10px 10px 30px}
 <main>
 <p id="msg" class="sub" role="status">読み込み中…</p>
 <div id="list" hidden><div id="week"></div><div id="dates" class="tabs days" role="group" aria-label="開催日"></div><div class="row"><button id="topbtn" aria-expanded="false">この日のTOP5</button></div><div id="top" hidden></div><div id="venues" class="tabs" role="group" aria-label="競馬場"></div><div id="dayhead"></div><div id="races"></div></div>
-<div id="detail" hidden><div class="row"><button id="back">レース一覧へ戻る</button></div><div class="row rnav"></div><div class="dayhead" id="title"></div><p class="sub" id="cond"></p><p class="pace" id="pace"></p><div id="aisum"></div><div class="tabs sort" id="sort" role="group" aria-label="並び順"></div><div id="graph" class="graph"></div><div class="scroll"><table id="tbl"></table></div><p class="sub" id="ainote" hidden>AI予想は、過去走を読んで同じレースの馬どうしを比べるAIによる別の予想です。AI指数は大きいほど高評価で、勝率ではありません。AI判定は、元の指数の見込みからAIが上げ下げした度合いです。★はAI◎の推奨度で、的中や回収を保証しません。W推しは★4以上で総合の◎(おすすめ度S・A)と同じ馬、AI独自は★3以上で別の指数の1位と違う馬です。</p><div id="bloodbox" hidden></div><div id="anabox"><h2 class="sec">分析結果</h2><div class="scroll"><table id="ana"></table></div></div><div class="row rnav" style="margin-top:12px"></div></div>
+<div id="detail" hidden><div class="row"><button id="back">レース一覧へ戻る</button></div><div class="row rnav"></div><div class="dayhead" id="title"></div><p class="sub" id="cond"></p><div id="abar"></div><p class="pace" id="pace"></p><div id="aisum"></div><div class="tabs sort" id="sort" role="group" aria-label="並び順"></div><div id="graph" class="graph"></div><div class="scroll"><table id="tbl"></table></div><p class="sub" id="holenote" hidden>穴は推奨穴馬(予想8番人気以下)、大穴は大穴候補(予想10番人気以下)です。当日のオッズを使わずに人気を予想し、その中でAIの見込みが高い1頭を選びます。見込みが低いレースは該当なしです。予想人気は実際の人気とずれます。好走や回収を保証しません。</p><p class="sub" id="ainote" hidden>AI予想は、過去走を読んで同じレースの馬どうしを比べるAIによる別の予想です。AI指数は大きいほど高評価で、勝率ではありません。AI判定は、元の指数の見込みからAIが上げ下げした度合いです。★はAI◎の推奨度で、的中や回収を保証しません。W推しは★4以上で総合の◎(おすすめ度S・A)と同じ馬、AI独自は★3以上で別の指数の1位と違う馬です。</p><div id="bloodbox" hidden></div><div id="anabox"><h2 class="sec">分析結果</h2><div class="scroll"><table id="ana"></table></div></div><div class="row rnav" style="margin-top:12px"></div></div>
 <p class="sub" id="note" hidden>予想は的中や回収を保証しません。</p>
 </main>
 <script>
@@ -96,11 +97,11 @@ function topList(){
   const A=TK==='ai',get=h=>A?(okai(h)?h.ai[2]:undefined):h[TK];
   const L=D.races.flatMap((r,i)=>r.horses.filter(h=>!isNaN(parseFloat(get(h)))).map(h=>({r,i,h,v:parseFloat(get(h))}))).sort((a,b)=>b.v-a.v||a.r.venue.localeCompare(b.r.venue)||a.r.no-b.r.no||a.h.no-b.h.no);
   const top=L.filter(x=>x.v>=L[Math.min(4,L.length-1)].v);
-  $('top').innerHTML='<div class="tabs sort" role="group" aria-label="TOP5の種類">'+[['t','総合'],['a','能力(レース内)'],['b','血統'],...(ai?[['ai','AI']]:[])].map(([k,n])=>`<button data-t="${k}" aria-pressed="${TK===k}">${n}</button>`).join('')+'</div><p class="sub">'+(A?'AI指数の高い順です。印はAI印。1日のTOP5としての的中は検証していません。':'能力と総合はレース内の評価を含み、レースをまたいだ力の比較ではありません。')+'</p><table><tr><th>順</th><th class="l">レース</th><th>印</th><th>番</th><th class="l">馬名</th><th>指数</th></tr>'+top.map(x=>`<tr data-i="${x.i}"><td><b>${1+L.filter(y=>y.v>x.v).length}</b></td><td class="l">${esc(x.r.venue)}${+x.r.no}R</td><td>${esc(A?x.h.ai[1]:x.h.mark)}</td><td>${+x.h.no}</td><td class="l">${esc(x.h.name)}</td><td><b>${esc(get(x.h))}</b></td></tr>`).join('')+'</table>';
+  $('top').innerHTML='<div class="tabs sort" role="group" aria-label="TOP5の種類">'+[['t','総合'],['a','能力(レース内)'],['b','血統'],...(ai?[['ai','AI']]:[])].map(([k,n])=>`<button data-t="${k}" aria-pressed="${TK===k}">${n}</button>`).join('')+'</div><p class="sub">'+(A?'AI指数の高い順です。印はAI印。1日のTOP5としての的中は検証していません。':'能力と総合はレース内の評価を含み、レースをまたいだ力の比較ではありません。')+'</p><table><tr><th>順</th><th class="l">レース</th><th>印</th><th>番</th><th class="l">馬名</th><th>指数</th></tr>'+top.map(x=>`<tr data-i="${x.i}"><td><b>${1+L.filter(y=>y.v>x.v).length}</b></td><td class="l">${esc(x.r.venue)}${+x.r.no}R</td><td>${esc(A?x.h.ai[1]:x.h.mark)}</td><td>${+x.h.no}</td><td class="l">${esc(x.h.name)}</td><td><b>${esc(get(x.h))}</b></td></tr>`).join('')+'</table>'+(A?holeDay():'');
 }
 $('week').onclick=e=>{const b=e.target.closest('button[data-wi]');if(b){D=ALL.find(d=>d.date===b.dataset.wd);open1(+b.dataset.wi)}};
 $('topbtn').onclick=()=>{TOP=!TOP;topList()};
-$('top').onclick=e=>{const b=e.target.closest('button[data-t]'),t=e.target.closest('tr[data-i]');if(b){TK=b.dataset.t;topList()}else if(t)open1(+t.dataset.i)};
+$('top').onclick=e=>{const b=e.target.closest('button[data-t]'),t=e.target.closest('tr[data-i]'),h=e.target.closest('button[data-hi]');if(h)open1(+h.dataset.hi);else if(b){TK=b.dataset.t;topList()}else if(t)open1(+t.dataset.i)};
 function show(on){$('list').hidden=on;$('detail').hidden=!on;scrollTo(0,0)}
 $('dates').onclick=e=>{const b=e.target.closest('button[data-d]');if(b){D=ALL.find(d=>d.date===b.dataset.d);draw()}};
 $('venues').onclick=e=>{const b=e.target.closest('button[data-v]');if(b){V=b.dataset.v;draw()}};
@@ -123,6 +124,29 @@ const okai=h=>Array.isArray(h.ai)&&h.ai.length===4;
 const hasai=r=>!!r.ai&&r.horses.some(okai);
 const stars=n=>{n=Math.min(5,Math.max(1,Math.round(+n)||1));return `<span class="aistar" aria-label="5段階の${n}">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span>`};
 const badges=a=>(Array.isArray(a.b)?a.b:[]).map(x=>`<span class="aibadge">${esc(x)}</span>`).join(' ');
+/* 穴馬: hole=[推奨穴馬の馬番,予想人気,大穴候補の馬番,予想人気]。該当なしは0 */
+const HOLE=[['e','穴','推奨穴馬'],['f','大穴','大穴候補']];
+const okhole=r=>Array.isArray(r.hole)&&r.hole.length===4;
+const holeTag=k=>`<span class="aihole ${k[0]}">${k[1]}</span>`;
+const holeOf=(r,no)=>okhole(r)?HOLE.filter((k,i)=>r.hole[i*2]===no).map(holeTag).join(''):'';
+function holeLines(r){
+  return okhole(r)?HOLE.map((k,i)=>{const h=r.horses.find(h=>h.no===r.hole[i*2]);return `<br>${holeTag(k)} ${k[2]}: ${h?`<b>${+h.no} ${esc(h.name)}</b> <span class="sub">予想${+r.hole[i*2+1]}番人気</span>`:'<span class="sub">該当なし</span>'}`}).join(''):'';
+}
+function holeDay(){
+  const R=D.races.map((r,i)=>[r,i]).filter(x=>okhole(x[0])).sort((a,b)=>(a[0].time||'99:99').padStart(5,'0').localeCompare((b[0].time||'99:99').padStart(5,'0'))||a[0].venue.localeCompare(b[0].venue)||a[0].no-b[0].no);
+  if(!R.length)return '';
+  return HOLE.map((k,j)=>{const L=R.map(([r,i])=>({r,i,h:r.horses.find(h=>h.no===r.hole[j*2])})).filter(x=>x.h);
+    return `<div class="holes" id="hole-${k[0]}"><h2 class="sec">${k[2]} ${L.length}頭</h2>${L.length?L.map(x=>`<button data-hi="${x.i}">${holeTag(k)} <b>${esc(x.r.venue)}${+x.r.no}R</b> ${esc(x.r.time||'')}<br>${+x.h.no} ${esc(x.h.name)} <span class="sub">予想${+x.r.hole[j*2+1]}番人気${okai(x.h)?'・AI'+(+x.h.ai[0])+'位':''}</span></button>`).join(''):'<p class="sub">該当するレースはありません。</p>'}</div>`}).join('');
+}
+/* 分析結果のまとめ欄: おすすめ度・印・ペース・先行・1−2位差。☆★はAIの1位・2位(◎○▲は省略、△注の馬は☆★を優先) */
+function summary(r){
+  if(!Array.isArray(r.lead)){$('abar').innerHTML='';return}
+  const star=new Map();if(hasai(r))r.horses.filter(h=>okai(h)&&(h.ai[0]===1||h.ai[0]===2)).sort((a,b)=>a.ai[0]-b.ai[0]).forEach(h=>{if(!['◎','○','▲'].includes(h.mark))star.set(+h.no,h.ai[0]===1?'☆':'★')});
+  const L=['◎','○','▲','△','注'].map(m=>{const n=r.horses.filter(h=>h.mark===m&&!star.has(+h.no)).map(h=>+h.no);return n.length?m+n.join('-'):''}).filter(Boolean);
+  for(const [no,s] of star)L.push(s+no);
+  const pace=r.pace?{'ハイ':'ハイ','ミドル':'ミドル','平均':'ミドル','スロー':'スロー'}[r.pace.replace('(自信あり)','')]||r.pace.replace('(自信あり)',''):'—',gap=parseFloat(r.gap);
+  $('abar').innerHTML=`<div class="abar"><span>${/^[SABCDE]$/.test(r.grade||'')?`<span class="agr" aria-label="おすすめ度${r.grade}">${r.grade}</span>`:''}</span><span class="amk">${L.map(t=>`<span>${esc(t)}</span>`).join(' ')}</span><div class="arow"><span>ペース <b>${esc(pace)}</b></span><span>先行 <b>${r.lead.map(n=>+n).join(' → ')||'—'}</b></span><span>1−2位差 <b>${isNaN(gap)?'-':esc(r.gap)}</b>${gap<3?'(拮抗)':''}</span></div></div>`;
+}
 /* グラフ: 選んだ並び(総合・能力・血統)の上位6頭。全幅は総合が25ポイント、能力・血統が40ポイント。指数がないデータは書き出し済みの棒の長さを使う */
 function graph(r,idx,list){
   if(SK==='ai'){const t=list.filter(h=>okai(h)&&h.ai[2]!=='').slice(0,6),m=t.length?parseFloat(t[0].ai[2]):0;
@@ -138,13 +162,14 @@ function tables(){
   const keys=(idx?[['t','総合'],['a','能力'],['b','血統']]:ai?[['t','印順']]:[]).concat(ai?[['ai','AI']]:[]);
   $('sort').hidden=!keys.length;$('sort').innerHTML=keys.map(([k,n])=>`<button data-s="${k}" aria-pressed="${cur===k}">${n}</button>`).join('');
   const top=ai&&r.horses.find(h=>okai(h)&&h.ai[0]===1);
-  $('aisum').innerHTML=top?`AI推奨度 ${stars(r.ai.s)} <b>AI◎ ${+top.no} ${esc(top.name)}</b> ${badges(r.ai)}`:'';
+  $('aisum').innerHTML=top?`AI推奨度 ${stars(r.ai.s)} <b>AI◎ ${+top.no} ${esc(top.name)}</b> ${badges(r.ai)}${holeLines(r)}`:'';
+  $('holenote').hidden=!(ai&&okhole(r));summary(r);
   $('ainote').hidden=!A;
   const keep=SK;SK=cur;graph(r,idx,list);blood(r);SK=keep;
   $('anabox').hidden=!ana;
   $('ana').innerHTML=ana?'<tr><th>番</th><th class="l">馬名</th><th class="l">型</th><th>左</th><th>中</th><th>右</th><th>想定</th></tr>'+list.map(h=>`<tr${h.mark==='◎'?' class="hon"':''}><td>${+h.no}</td><td class="l">${esc(h.name)}</td><td class="l">${esc(val(h.k))}</td><td>${esc(val(h.l))}</td><td>${esc(val(h.m))}</td><td>${esc(val(h.r))}</td><td>${esc(val(h.e))}</td></tr>`).join(''):'';
   if(A){const score=list.some(h=>okai(h)&&h.ai[2]!=='');$('tbl').className='ai';
-    $('tbl').innerHTML=`<tr><th>AI順</th><th>印</th><th>番</th><th class="l">馬名 / AI判定・総合順位</th>${score?'<th>AI指数</th>':''}</tr>`+list.map(h=>{const q=okai(h)?h.ai:null,j=q&&AJ[q[3]]?+q[3]:null;return `<tr${q&&q[1]==='◎'?' class="hon"':''}><td class="rk">${q?+q[0]:'-'}</td><td class="mk">${q?esc(q[1]):''}</td><td>${+h.no}</td><td class="l">${esc(h.name)}<br>${j===null?'<span class="sub">対象外</span>':`<span class="aj aj${j}">${AJ[j]}</span>`} <span class="sub">総合${h.rank?+h.rank+'位':'-'}</span></td>${score?`<td><b>${q?esc(q[2]):'-'}</b></td>`:''}</tr>`}).join('');return}
+    $('tbl').innerHTML=`<tr><th>AI順</th><th>印</th><th>番</th><th class="l">馬名 / AI判定・総合順位</th>${score?'<th>AI指数</th>':''}</tr>`+list.map(h=>{const q=okai(h)?h.ai:null,j=q&&AJ[q[3]]?+q[3]:null;return `<tr${q&&q[1]==='◎'?' class="hon"':''}><td class="rk">${q?+q[0]:'-'}</td><td class="mk">${q?esc(q[1]):''}</td><td>${+h.no}</td><td class="l">${holeOf(r,h.no)}${esc(h.name)}<br>${j===null?'<span class="sub">対象外</span>':`<span class="aj aj${j}">${AJ[j]}</span>`} <span class="sub">総合${h.rank?+h.rank+'位':'-'}${holeOf(r,h.no)?`・予想${+r.hole[r.hole[0]===h.no?1:3]}番人気`:''}</span></td>${score?`<td><b>${q?esc(q[2]):'-'}</b></td>`:''}</tr>`}).join('');return}
   $('tbl').className=idx?'idx':'';
   $('tbl').innerHTML=`<tr><th>${idx?'順':'順位'}</th><th>印</th><th>${idx?'番':'馬番'}</th><th class="l">馬名</th>${idx?'<th>能力</th><th>血統</th><th>総合</th>':''}</tr>`+list.map(h=>`<tr${h.mark==='◎'?' class="hon"':''}><td class="rk">${h.rank?+h.rank:'-'}</td><td class="mk">${esc(h.mark)}</td><td>${+h.no}</td><td class="l">${esc(h.name)}</td>${idx?`<td>${esc(val(h.a))}</td><td>${esc(val(h.b))}</td><td><b>${esc(val(h.t))}</b></td>`:''}</tr>`).join('');
 }
