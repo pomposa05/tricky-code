@@ -118,7 +118,8 @@ function open1(i){const r=D.races[i];V=r.venue;draw();
   const idx=r.horses.some(h=>h.t!==undefined);
   $('title').innerHTML=`${esc(r.venue)}${+r.no}R ${esc(r.name)} ${grade(r.grade)}`;
   $('cond').textContent=[dayText(),r.time,cond(r),r.going?'馬場 '+r.going+'の想定':''].filter(Boolean).join(' / ');
-  $('pace').textContent=r.pace?'予測ペース '+r.pace.replace('(自信あり)','★'):'';
+  /* 予測ペースはまとめ欄に出す。まとめ欄がないデータだけ、この行に出す */
+  $('pace').textContent=r.pace&&!Array.isArray(r.lead)?'予測ペース '+r.pace.replace('(自信あり)','★'):'';$('pace').hidden=!$('pace').textContent;
   CURR=r;tables();show(true)}
 let CURR=null;
 const val=x=>x===undefined?'-':x;
@@ -148,8 +149,8 @@ function summary(r){
   const star=new Map();if(hasai(r))r.horses.filter(h=>okai(h)&&(h.ai[0]===1||h.ai[0]===2)).sort((a,b)=>a.ai[0]-b.ai[0]).forEach(h=>{if(!['◎','○','▲'].includes(h.mark))star.set(+h.no,h.ai[0]===1?'☆':'★')});
   const L=['◎','○','▲','△','注'].map(m=>{const n=r.horses.filter(h=>h.mark===m&&!star.has(+h.no)).map(h=>+h.no);return n.length?m+n.join('-'):''}).filter(Boolean);
   for(const [no,s] of star)L.push(s+no);
-  const pace=r.pace?{'ハイ':'ハイ','ミドル':'ミドル','平均':'ミドル','スロー':'スロー'}[r.pace.replace('(自信あり)','')]||r.pace.replace('(自信あり)',''):'—',gap=parseFloat(r.gap);
-  $('abar').innerHTML=`<div class="abar"><span>${/^[SABCDE]$/.test(r.grade||'')?`<span class="agr" aria-label="おすすめ度${r.grade}">${r.grade}</span>`:''}</span><span class="amk">${L.map(t=>`<span>${esc(t)}</span>`).join(' ')}</span><div class="arow"><span>ペース <b>${esc(pace)}</b></span><span>先行 <b>${r.lead.map(n=>+n).join(' → ')||'—'}</b></span><span>1−2位差 <b>${isNaN(gap)?'-':esc(r.gap)}</b>${gap<3?'(拮抗)':''}</span></div></div>`;
+  const pace=r.pace?{'ハイ':'ハイ','ミドル':'ミドル','平均':'ミドル','スロー':'スロー'}[r.pace.replace('(自信あり)','')]||r.pace.replace('(自信あり)',''):'—',sure=/自信あり/.test(r.pace||'')?'★':'',gap=parseFloat(r.gap);
+  $('abar').innerHTML=`<div class="abar"><span>${/^[SABCDE]$/.test(r.grade||'')?`<span class="agr" aria-label="おすすめ度${r.grade}">${r.grade}</span>`:''}</span><span class="amk">${L.map(t=>`<span>${esc(t)}</span>`).join(' ')}</span><div class="arow"><span>予測ペース <b>${esc(pace)}${sure}</b></span><span>先行 <b>${r.lead.map(n=>+n).join(' → ')||'—'}</b></span><span>1−2位差 <b>${isNaN(gap)?'-':esc(r.gap)}</b>${gap<3?'(拮抗)':''}</span></div></div>`;
 }
 /* グラフ: 選んだ並び(総合・能力・血統)の上位6頭。全幅は総合が25ポイント、能力・血統が40ポイント。指数がないデータは書き出し済みの棒の長さを使う */
 function graph(r,idx,list){
