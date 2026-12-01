@@ -10,7 +10,7 @@
 @media (prefers-color-scheme:dark){:root{--head:#0f2a3a;--sel:#4a68b0;--link:#9dbbf0;--sat:#7fb0ff;--sun:#ff8a96;--done:#9c4a38;--bg:#121513;--card:#1b201d;--ink:#e8ede9;--sub:#98a39c;--line:#2f3732;--acc:#4cb782;--accink:#08130d;--hl:#1f3327;--warn:#ffb266}}
 :root[data-theme="light"]{--head:#173a4f;--sel:#2d4a8a;--link:#173f7a;--sat:#1a56c4;--sun:#c22b3c;--done:#a8452f;--bg:#f6f7f5;--card:#fff;--ink:#1c211d;--sub:#66706a;--line:#dde2dd;--acc:#17663f;--accink:#fff;--hl:#e7f2ea;--warn:#9a4d00}
 :root[data-theme="dark"]{--head:#0f2a3a;--sel:#4a68b0;--link:#9dbbf0;--sat:#7fb0ff;--sun:#ff8a96;--done:#9c4a38;--bg:#121513;--card:#1b201d;--ink:#e8ede9;--sub:#98a39c;--line:#2f3732;--acc:#4cb782;--accink:#08130d;--hl:#1f3327;--warn:#ffb266}
-*{box-sizing:border-box}
+*{box-sizing:border-box}.topbar{display:flex;justify-content:flex-end;margin-bottom:8px}.topbar button{border:1.5px solid var(--sel);border-radius:8px;background:var(--card);color:var(--ink);padding:7px 16px;font:600 14px/1.4 inherit}html:has(#help[open]){overflow:hidden}#help{width:min(440px,94vw);max-height:90vh;max-height:90dvh;padding:0;border:0;border-radius:12px;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}#help::backdrop{background:rgba(0,0,0,.6)}#help .hbar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:var(--head);color:#fff}#help .hbar button{border:1px solid #fff;border-radius:8px;background:transparent;color:#fff;padding:5px 14px}#help img{display:block;width:100%;height:auto;min-height:40px;margin:0 0 10px}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif}
 main{max-width:920px;margin:0 auto;padding:12px}
 button,select,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
@@ -55,13 +55,14 @@ main{max-width:920px;margin:0 auto;padding:10px 10px 30px}
 </style>
 </head>
 <body>
-<header class="top"><h1>Tricky Code</h1></header>
 <main>
+<div class="topbar"><button id="helpbtn" aria-haspopup="dialog">説明書</button></div>
 <p id="msg" class="sub" role="status">読み込み中…</p>
 <div id="list" hidden><div id="dates" class="tabs days" role="group" aria-label="開催日"></div><div id="week"></div><div class="row"><button id="topbtn" aria-expanded="false">この日のTOP5</button></div><div id="top" hidden></div><div id="venues" class="tabs" role="group" aria-label="競馬場"></div><div id="dayhead"></div><div id="races"></div></div>
 <div id="detail" hidden><div class="row"><button id="back">レース一覧へ戻る</button></div><div class="row rnav"></div><div class="dayhead" id="title"></div><p class="sub" id="cond"></p><div id="abar"></div><p class="pace" id="pace"></p><div id="aisum"></div><div class="tabs sort" id="sort" role="group" aria-label="並び順"></div><div id="graph" class="graph"></div><div class="scroll"><table id="tbl"></table></div><p class="sub" id="holenote" hidden>穴は推奨穴馬(予想8番人気以下)、大穴は大穴候補(予想10番人気以下)です。当日のオッズを使わずに人気を予想し、その中でAIの見込みが高い1頭を選びます。見込みが低いレースは該当なしです。予想人気は実際の人気とずれます。好走や回収を保証しません。</p><p class="sub" id="ainote" hidden>AI予想は、過去走を読んで同じレースの馬どうしを比べるAIによる別の予想です。AI指数は大きいほど高評価で、勝率ではありません。AI判定は、元の指数の見込みからAIが上げ下げした度合いです。★はAI◎の推奨度で、的中や回収を保証しません。W推しは★4以上で総合の◎(おすすめ度S・A)と同じ馬、AI独自は★3以上で別の指数の1位と違う馬です。</p><div id="bloodbox" hidden></div><div id="anabox"><h2 class="sec">分析結果</h2><div class="scroll"><table id="ana"></table></div></div><div class="row rnav" style="margin-top:12px"></div></div>
 <p class="sub" id="note" hidden>予想は的中や回収を保証しません。</p>
 </main>
+<dialog id="help" aria-labelledby="helptitle"><div class="hbar"><b id="helptitle">画面の説明</b><button id="helpclose">閉じる</button></div><div id="helppages"></div></dialog>
 <script>
 (function(){
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -191,6 +192,10 @@ $('sort').onclick=e=>{const b=e.target.closest('button[data-s]');if(b){SK=b.data
 $('races').onclick=e=>{const b=e.target.closest('button[data-i]');if(b&&!b.disabled)open1(+b.dataset.i)};
 document.addEventListener('click',e=>{const b=e.target.closest('.rnav button[data-go]');if(b&&b.dataset.go!=='')open1(+b.dataset.go)});
 $('back').onclick=()=>show(false);
+/* 説明書: 画面の説明の画像をポップアップで出す(画像は開いたときに読み込む)。外側を押すか閉じるで戻る */
+const HELP=['一覧画面','レース画面の上部','指数の並びと表(総合)','指数の並びと表(AI)','この日のTOP5と穴馬一覧'];
+$('helpbtn').onclick=()=>{if(!$('helppages').firstChild)$('helppages').innerHTML=HELP.map((n,i)=>`<img src="manual${i+1}.png?v=1" alt="画面の説明 ${i+1}: ${n}">`).join('');$('help').showModal();$('help').scrollTop=0};
+$('helpclose').onclick=()=>$('help').close();$('help').onclick=e=>{if(e.target===$('help'))$('help').close()};
 /* 最初に開く開催日(日本時間): 今日までで一番新しい開催日。開催日がまだ先のものしかないときは一番近い日 */
 const today=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10),pick=t=>ALL.filter(d=>d.date<=t).pop()||ALL[0];
 let TODAY=today();
