@@ -43,6 +43,7 @@ button:disabled .rname{color:var(--sub)}.rcond{display:block;font-size:12px;colo
 .gr{display:inline-block;font-size:11px;border:1px solid var(--sel);border-radius:3px;padding:0 4px;margin-left:6px;color:var(--sel);vertical-align:middle}
 .rhead{align-self:center;padding:0 8px;font-size:12px;color:var(--sub);white-space:nowrap}.rg .gbig{width:30px;min-width:0;box-sizing:border-box;padding-left:0;padding-right:0}.rn{display:inline-block;width:38px;text-align:right;font-variant-numeric:tabular-nums}.rg{display:inline-block;width:30px;margin-right:6px;text-align:center;font-size:15px;color:var(--ink,inherit)}.rg .gbig.gB{border-width:2px}.gnone{color:var(--sub)}
 [hidden]{display:none!important}
+.rai{display:inline-block;width:36px;box-sizing:border-box;text-align:center;font-size:12px;font-weight:700;color:var(--warn);border:1px solid currentColor;border-radius:4px;padding:1px 0;margin-left:4px}.rai:empty{border:0}
 .gbig{display:inline-block;min-width:1.7em;text-align:center;font-weight:700;border-radius:4px;padding:1px 4px;border:1px solid currentColor}
 .gbig.gS,.gbig.gA{background:var(--sel);color:#fff;border-color:var(--sel)}
 main{max-width:920px;margin:0 auto;padding:10px 10px 30px}
@@ -97,7 +98,7 @@ function draw(){
   topList();
   $('dayhead').innerHTML=`<div class="dayhead">${esc(dayText())} ${esc(V)}</div>`;
   $('races').innerHTML='<div class="rlist">'+D.races.map((r,i)=>[r,i]).filter(x=>x[0].venue===V).sort((a,b)=>a[0].no-b[0].no).map(([r,i])=>{const off=r.off||!r.horses.length;
-    return `<button data-i="${i}"${off?' disabled':''}><span class="rno">${+r.no}R${r.time?`<small>${esc(r.time)}</small>`:''}</span><span class="stat${off?' off':' pre'}">${off?'対象外':'予想'}</span><span class="rbody"><span class="rname">${esc(r.name)}</span><span class="rcond"><span class="sf ${r.surf==='芝'?'t':r.surf==='ダ'?'d':''}"></span>${esc(cond(r))}</span></span><span class="rhead"><span class="rg">${off?'':grade(r.grade)}</span><span class="rn">${+r.n}頭</span></span></button>`}).join('')+'</div>';
+    return `<button data-i="${i}"${off?' disabled':''}><span class="rno">${+r.no}R${r.time?`<small>${esc(r.time)}</small>`:''}</span><span class="stat${off?' off':' pre'}">${off?'対象外':'予想'}</span><span class="rbody"><span class="rname">${esc(r.name)}</span><span class="rcond"><span class="sf ${r.surf==='芝'?'t':r.surf==='ダ'?'d':''}"></span>${esc(cond(r))}</span></span><span class="rhead"><span class="rg">${off?'':grade(r.grade)}</span><span class="rai"${off||!r.ai?'':` aria-label="AIおすすめ度${Math.min(5,Math.max(1,Math.round(+r.ai.s)||1))}"`}>${off||!r.ai?'':'★'+Math.min(5,Math.max(1,Math.round(+r.ai.s)||1))}</span><span class="rn">${+r.n}頭</span></span></button>`}).join('')+'</div>';
 }
 /* この日のTOP5: 全レースから、総合・能力・血統の値が大きい順(5位が同じ値なら全員) */
 function topList(){
