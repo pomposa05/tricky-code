@@ -139,7 +139,7 @@ function drawRes(){
     const bl=r.horses.filter(h=>h.rank!==null&&!isNaN(parseFloat(h.b))).sort((a,b)=>parseFloat(b.b)-parseFloat(a.b)||a.no-b.no).slice(0,5).map((h,k)=>[h.no,MK[k]]),bm=new Map(bl);
     const rows=r.fin.map((no,k)=>{const h=r.horses.find(h=>h.no===no);if(!h)return '';
       return `<tr><td class="f">${k+1}</td><td>${esc(h.mark||'')} ${h.t!==undefined?esc(h.t):''}</td><td class="mk">${okai(h)?esc(h.ai[1]):''}</td><td class="mk">${esc(bm.get(h.no)||'')}</td><td>${+h.no}</td><td class="l">${esc(h.name)}</td></tr>`}).join('');
-    return `<section class="rr"><h3><button data-i="${i}">${+r.no}R ${esc(r.name)}</button><small>${esc(cond(r))}${r.time?' '+esc(r.time):''}</small></h3><div class="scroll"><table><tr><th>着</th><th>指数</th><th class="mk">AI</th><th class="mk">血統</th><th>番</th><th class="l">馬名</th></tr>${rows}</table></div></section>`}).join('')||'<p class="sub">結果はまだありません。</p>'}
+    return `<section class="rr"><h3><button data-i="${i}">${+r.no}R ${esc(r.name)}</button>${/^[SABCDE]$/.test(r.grade||'')?` ${grade(r.grade)}`:''}<small>${esc(cond(r))}${r.time?' '+esc(r.time):''}</small></h3><div class="scroll"><table><tr><th>着</th><th>指数</th><th class="mk">AI</th><th class="mk">血統</th><th>番</th><th class="l">馬名</th></tr>${rows}</table></div></section>`}).join('')||'<p class="sub">結果はまだありません。</p>'}
 $('resvn').onclick=e=>{const b=e.target.closest('button[data-rv]');if(b){RV=b.dataset.rv;drawRes();scrollTo(0,0)}};
 $('resbody').onclick=e=>{const b=e.target.closest('button[data-i]');if(b)open1(+b.dataset.i)};
 $('resback').onclick=()=>show(false);
