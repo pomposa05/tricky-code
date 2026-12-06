@@ -61,7 +61,7 @@ main{max-width:920px;margin:0 auto;padding:10px 10px 30px}
 <div class="topbar"><button id="helpbtn" aria-haspopup="dialog">説明書</button></div>
 <p id="msg" class="sub" role="status">読み込み中…</p>
 <div id="list" hidden><div id="soon" class="soon" hidden></div><div id="dates" class="tabs days" role="group" aria-label="開催日"></div><div id="week"></div><div class="row"><button id="topbtn" aria-expanded="false">この日のTOP5</button></div><div id="top" hidden></div><div id="venues" class="tabs" role="group" aria-label="競馬場"></div><div id="dayhead"></div><div id="races"></div></div>
-<div id="resv" hidden><div class="row"><button id="resback">レース一覧へ戻る</button></div><div class="dayhead" id="restitle"></div><div id="resvn" class="tabs" role="group" aria-label="競馬場"></div><div id="resbody"></div><p class="sub">着順と、予想時点の指数・印です。血統の印は、血統指数の上位5頭に◎○▲△△を付けています。人気は確定した人気順です。配当・オッズは載せません。</p></div>
+<div id="resv" hidden><div class="row"><button id="resback">レース一覧へ戻る</button></div><div id="resdays" class="tabs" role="group" aria-label="開催日" hidden></div><div class="dayhead" id="restitle"></div><div id="resvn" class="tabs" role="group" aria-label="競馬場"></div><div id="resbody"></div><p class="sub">着順と、予想時点の指数・印です。血統の印は、血統指数の上位5頭に◎○▲△△を付けています。人気は確定した人気順です。配当・オッズは載せません。</p></div>
 <div id="detail" hidden><div class="row"><button id="back">レース一覧へ戻る</button></div><div class="row rnav"></div><div class="dayhead" id="title"></div><p class="sub" id="cond"></p><div id="abar"></div><p class="pace" id="pace"></p><div id="aisum"></div><div class="tabs sort" id="sort" role="group" aria-label="並び順"></div><div id="graph" class="graph"></div><div class="scroll"><table id="tbl"></table></div><p class="sub" id="holenote" hidden>穴は推奨穴馬(予想8番人気以下)、大穴は大穴候補(予想10番人気以下)です。当日のオッズを使わずに人気を予想し、その中でAIの見込みが高い1頭を選びます。見込みが低いレースは該当なしです。予想人気は実際の人気とずれます。好走や回収を保証しません。</p><p class="sub" id="ainote" hidden>AI予想は、過去走を読んで同じレースの馬どうしを比べるAIによる別の予想です。AI指数は大きいほど高評価で、勝率ではありません。AI判定は、元の指数の見込みからAIが上げ下げした度合いです。★はAI◎の推奨度で、的中や回収を保証しません。W推しは★4以上で総合の◎(おすすめ度S・A)と同じ馬、AI独自は★3以上で別の指数の1位と違う馬です。</p><div id="bloodbox" hidden></div><div id="anabox"><h2 class="sec">分析結果</h2><div class="scroll"><table id="ana"></table></div></div><div class="row rnav" style="margin-top:12px"></div></div>
 <p class="sub" id="note" hidden>予想は的中や回収を保証しません。</p>
 </main>
@@ -128,10 +128,16 @@ $('topbtn').onclick=()=>{TOP=!TOP;topList()};
 $('top').onclick=e=>{const b=e.target.closest('button[data-t]'),t=e.target.closest('tr[data-i]'),h=e.target.closest('button[data-hi]');if(h)open1(+h.dataset.hi);else if(b){TK=b.dataset.t;topList()}else if(t)open1(+t.dataset.i)};
 function show(on){$('list').hidden=on;$('detail').hidden=!on;$('resv').hidden=true;scrollTo(0,0)}
 let RV=null;
+/* 結果だけの表示: 公開している最後の開催日(土日なら日曜、3日間なら3日目)の結果が全部の競馬場でそろったら、次の週の予想を公開するまで結果一覧だけを見せる。それまでは、時刻に関係なく通常の画面 */
+function resOnly(){const last=ALL[ALL.length-1],L=ALL.filter(d=>d.races.some(r=>Array.isArray(r.fin)));if(!last||!L.length||L[L.length-1]!==last)return null;
+  return [...new Set(last.races.map(r=>r.venue))].every(v=>last.races.some(r=>r.venue===v&&Array.isArray(r.fin)))?L:null}
+let RO=null;
 /* 結果一覧: 1〜5着と、予想時点の指数・印(総合・AI・血統)。配当やオッズは載せない */
-function showRes(){$('list').hidden=true;$('detail').hidden=true;$('resv').hidden=false;drawRes();scrollTo(0,0)}
+function showRes(){$('resback').parentNode.hidden=!!RO;$('list').hidden=true;$('detail').hidden=true;$('resv').hidden=false;drawRes();scrollTo(0,0)}
 function drawRes(){
   const R=D.races.map((r,i)=>[r,i]).filter(x=>Array.isArray(x[0].fin)&&x[0].horses.length),names=[...new Set(R.map(x=>x[0].venue))];if(!names.includes(RV))RV=names[0];
+  $('resdays').hidden=!RO||RO.length<2;
+  $('resdays').innerHTML=RO?RO.map(d=>`<button data-rd="${esc(d.date)}" aria-pressed="${d===D}">${+d.date.slice(5,7)}/${+d.date.slice(8)}(${'日月火水木金土'[wd(d.date)]})</button>`).join(''):'';
   $('restitle').textContent=dayText()+' 結果';
   $('resvn').innerHTML=names.map(v=>`<button data-rv="${esc(v)}" aria-pressed="${v===RV}">${esc(v)}</button>`).join('');
   const MK=['◎','○','▲','△','△'];
@@ -139,7 +145,8 @@ function drawRes(){
     const bl=r.horses.filter(h=>h.rank!==null&&!isNaN(parseFloat(h.b))).sort((a,b)=>parseFloat(b.b)-parseFloat(a.b)||a.no-b.no).slice(0,5).map((h,k)=>[h.no,MK[k]]),bm=new Map(bl);
     const rows=r.fin.map((no,k)=>{const h=r.horses.find(h=>h.no===no);if(!h)return '';
       return `<tr><td class="f${k<3?k+1:''}">${k+1}</td><td>${esc(h.mark||'')} ${h.t!==undefined?esc(h.t):''}</td><td class="mk">${okai(h)?esc(h.ai[1]):''}</td><td class="mk">${esc(bm.get(h.no)||'')}</td><td>${+h.no}</td><td>${Array.isArray(r.pop)&&r.pop[k]?+r.pop[k]:''}</td><td class="l">${esc(h.name)}</td></tr>`}).join('');
-    return `<section class="rr"><h3><button data-i="${i}">${+r.no}R ${esc(r.name)}</button>${/^[SABCDE]$/.test(r.grade||'')?` ${grade(r.grade)}`:''}<small>${esc(cond(r))}${r.time?' '+esc(r.time):''}</small></h3><div class="scroll"><table><tr><th>着</th><th>指数</th><th class="mk">AI</th><th class="mk">血統</th><th>番</th><th>人気</th><th class="l">馬名</th></tr>${rows}</table></div></section>`}).join('')||'<p class="sub">結果はまだありません。</p>'}
+    return `<section class="rr"><h3>${RO?`<span>${+r.no}R ${esc(r.name)}</span>`:`<button data-i="${i}">${+r.no}R ${esc(r.name)}</button>`}${/^[SABCDE]$/.test(r.grade||'')?` ${grade(r.grade)}`:''}<small>${esc(cond(r))}${r.time?' '+esc(r.time):''}</small></h3><div class="scroll"><table><tr><th>着</th><th>指数</th><th class="mk">AI</th><th class="mk">血統</th><th>番</th><th>人気</th><th class="l">馬名</th></tr>${rows}</table></div></section>`}).join('')||'<p class="sub">結果はまだありません。</p>'}
+$('resdays').onclick=e=>{const b=e.target.closest('button[data-rd]');if(b){D=ALL.find(d=>d.date===b.dataset.rd);drawRes();scrollTo(0,0)}};
 $('resvn').onclick=e=>{const b=e.target.closest('button[data-rv]');if(b){RV=b.dataset.rv;drawRes();scrollTo(0,0)}};
 $('resbody').onclick=e=>{const b=e.target.closest('button[data-i]');if(b)open1(+b.dataset.i)};
 $('resback').onclick=()=>show(false);
@@ -238,9 +245,9 @@ $('helpclose').onclick=()=>$('help').close();$('help').onclick=e=>{if(e.target==
 const today=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10),pick=t=>ALL.filter(d=>d.date<=t).pop()||ALL[0];
 let TODAY=today();
 /* ページを開いたままで日付が変わったら、一覧に戻ってきたときに選び直す */
-document.addEventListener('visibilitychange',()=>{if(document.hidden||!ALL.length||$('list').hidden||today()===TODAY)return;TODAY=today();D=pick(TODAY);draw()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ALL.length&&!!resOnly()!==!!RO){location.reload();return}if(document.hidden||!ALL.length||$('list').hidden||today()===TODAY)return;TODAY=today();D=pick(TODAY);draw()});
 fetch('published.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status===404?0:'net';return r.json()}).then(d=>{/* 1日分の形式(date,races)と複数日(days)の両方を読む */
-const L=(d.days||[d]).filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Array.isArray(x.races)&&x.races.length).sort((a,b)=>a.date<b.date?-1:1);if(d.v!==1||!L.length)throw 0;ALL=L;D=pick(TODAY);$('msg').hidden=true;$('list').hidden=$('note').hidden=false;draw()}).catch(e=>{$('msg').textContent=e==='net'||e instanceof TypeError&&/fetch|network|load/i.test(e.message)?'読み込めませんでした。通信を確認して、ページを開き直してください。':'公開されている予想はまだありません。'});
+const L=(d.days||[d]).filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Array.isArray(x.races)&&x.races.length).sort((a,b)=>a.date<b.date?-1:1);if(d.v!==1||!L.length)throw 0;ALL=L;D=pick(TODAY);$('msg').hidden=true;RO=resOnly();if(RO){D=RO[RO.length-1];RV=null;$('note').hidden=true;showRes()}else{$('list').hidden=$('note').hidden=false;draw()}}).catch(e=>{$('msg').textContent=e==='net'||e instanceof TypeError&&/fetch|network|load/i.test(e.message)?'読み込めませんでした。通信を確認して、ページを開き直してください。':'公開されている予想はまだありません。'});
 })();
 </script>
 </body>
