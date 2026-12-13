@@ -17,3 +17,6 @@ AI予想では、推奨穴馬と大穴候補(当日のオッズを使わない�
 開いたときは、今日(日本時間)までで一番新しい開催日を選びます。開催前で先の日だけのときは、一番近い日を選びます。
 
 右上の「説明書」ボタンで、画面の説明(画像)を開きます。画面を変えたら画像も作り直します。
+
+## 12/13 のみ旧画面
+12/13 だけ、トップ(index.html)を指数予想ツールの画面にしています(データは published.json)。Tricky Code は tricky.html(データは published-tricky.json)に残しています。戻すときは index.html を tricky.html の内容に、published.json を published-tricky.json の内容に戻します。
