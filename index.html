@@ -143,12 +143,6 @@ function drawRes(){
   $('resdays').hidden=!RO||RO.length<2;
   $('resdays').innerHTML=RO?RO.map(d=>`<button data-rd="${esc(d.date)}" aria-pressed="${d===D}">${+d.date.slice(5,7)}/${+d.date.slice(8)}(${'日月火水木金土'[wd(d.date)]})</button>`).join(''):'';
   $('restitle').textContent=dayText()+' 結果';
-  /* この日の成績: ◎(指数1位)・AI◎・おすすめ・穴馬の1着と3着内 */
-  {const Q=D.races.filter(r=>!r.off&&r.horses.length&&resOk(r)),pc=(a,n)=>n?Math.round(100*a/n):0,hon=r=>r.horses.find(h=>h.mark==='◎'),ait=r=>r.horses.find(h=>okai(h)&&h.ai[0]===1);
-   const row=(n,L)=>{if(!L.length)return '';const w=L.filter(x=>x.r.res[0]===+x.no).length,t=L.filter(x=>x.r.res.includes(+x.no)).length;return `<tr><td class="l">${n}</td><td>${L.length}</td><td>${w}(${pc(w,L.length)}%)</td><td>${t}(${pc(t,L.length)}%)</td></tr>`};
-   const A=Q.filter(r=>hon(r)).map(r=>({r,no:hon(r).no})),B=Q.filter(r=>ait(r)).map(r=>({r,no:ait(r).no})),C=Q.filter(r=>/^[SA]$/.test(r.rec||'')&&hon(r)).map(r=>({r,no:hon(r).no})),H=Q.filter(okhole).flatMap(r=>[r.hole[0],r.hole[2]].filter(n=>n>0).map(no=>({r,no})));
-   const body=row('◎(指数1位)',A)+row('AI◎',B)+row('おすすめ',C)+row('穴馬',H);
-   $("ressum").innerHTML=""
   $('resvn').innerHTML=names.map(v=>`<button data-rv="${esc(v)}" aria-pressed="${v===RV}">${esc(v)}</button>`).join('');
   const MK=['◎','○','▲','△','△'];
   $('resbody').innerHTML=R.filter(x=>x[0].venue===RV).sort((a,b)=>a[0].no-b[0].no).map(([r,i])=>{
