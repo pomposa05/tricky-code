@@ -202,7 +202,8 @@ function akDay(){
   return `<p class="sub">全レースで、想定${AKMIN}番人気以下の馬のうち、AI指数が一番高い1頭です。穴・大穴の印がある馬は、その判定も重なっています。好走や回収を保証しません。</p><div class="holes" id="hole-k"><h2 class="sec">穴予想 ${R.length}レース</h2>${R.map(([r,i,h])=>`<button data-hi="${i}">${holeOf(r,h.no)} <b>${esc(r.venue)}${+r.no}R</b> ${esc(r.time||'')}${finTagK(r,h)}<br>${+h.no} ${esc(h.name)} <span class="sub">想定${+h.pp}番人気・AI${+h.ai[0]}位</span></button>`).join('')||'<p class="sub">該当するレースはありません。</p>'}</div>`}
 const finTagK=(r,h)=>{const i=resOk(r)?r.res.indexOf(+h.no):-1;return i<0?'':` <span class="fin f${i+1}">${i+1}着</span>`};
 function holeLines(r){
-  return okhole(r)?HOLE.map((k,i)=>{const h=r.horses.find(h=>h.no===r.hole[i*2]);return `<br>${holeTag(k)} ${k[2]}: ${h?`<b>${+h.no} ${esc(h.name)}</b> <span class="sub">予想${+r.hole[i*2+1]}番人気</span>`:'<span class="sub">該当なし</span>'}`}).join(''):'';
+  const ak=akOf(r),akl=ak?`<br>${akTag} 穴候補: <b>${+ak.no} ${esc(ak.name)}</b> <span class="sub">想定${+ak.pp}番人気</span>`:'';
+  return (okhole(r)?HOLE.map((k,i)=>{const h=r.horses.find(h=>h.no===r.hole[i*2]);return `<br>${holeTag(k)} ${k[2]}: ${h?`<b>${+h.no} ${esc(h.name)}</b> <span class="sub">予想${+r.hole[i*2+1]}番人気</span>`:'<span class="sub">該当なし</span>'}`}).join(''):'')+akl;
 }
 function holeDay(){
   const R=D.races.map((r,i)=>[r,i]).filter(x=>okhole(x[0])).sort((a,b)=>(a[0].time||'99:99').padStart(5,'0').localeCompare((b[0].time||'99:99').padStart(5,'0'))||a[0].venue.localeCompare(b[0].venue)||a[0].no-b[0].no);
