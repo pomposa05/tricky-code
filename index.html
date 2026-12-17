@@ -137,7 +137,7 @@ $('top').onclick=e=>{const b=e.target.closest('button[data-t]'),t=e.target.close
 function show(on){$('list').hidden=on;$('detail').hidden=!on;$('resv').hidden=true;scrollTo(0,0)}
 let RV=null;
 /* 結果だけの表示: 公開している最後の開催日(土日なら日曜、3日間なら3日目)の結果が全部の競馬場でそろったら、次の週の予想を公開するまで結果一覧だけを見せる。それまでは、時刻に関係なく通常の画面 */
-function resOnly(){const last=ALL[ALL.length-1],L=ALL.filter(d=>d.races.some(r=>Array.isArray(r.fin)));if(!last||!L.length||L[L.length-1]!==last)return null;
+function resOnly(){if(Date.now()<Date.parse('2026-12-18T02:30:00+09:00'))return null;/* 2時半まで一時的に予想画面を見せる */const last=ALL[ALL.length-1],L=ALL.filter(d=>d.races.some(r=>Array.isArray(r.fin)));if(!last||!L.length||L[L.length-1]!==last)return null;
   return [...new Set(last.races.map(r=>r.venue))].every(v=>last.races.some(r=>r.venue===v&&Array.isArray(r.fin)))?L:null}
 let RO=null;
 /* 結果一覧: 1〜5着と、予想時点の指数・印(総合・AI・血統)。配当やオッズは載せない */
