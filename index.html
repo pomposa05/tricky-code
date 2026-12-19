@@ -77,7 +77,7 @@ const wd=d=>new Date(d+'T00:00:00Z').getUTCDay(),dayText=()=>D.date.replace(/-/g
 function week(){
   const L=[D].flatMap(d=>d.races.map((r,i)=>({d,r,i})).filter(x=>!x.r.off&&x.r.horses.length))
     .sort((a,b)=>a.d.date.localeCompare(b.d.date)||(a.r.time||'99:99').padStart(5,'0').localeCompare((b.r.time||'99:99').padStart(5,'0'))||a.r.venue.localeCompare(b.r.venue)||a.r.no-b.r.no);
-  const hon=r=>r.horses.find(h=>h.mark==='◎'),rec=L.filter(x=>/^[SA]$/.test(x.r.rec||'')),kj=L.filter(x=>x.r.kj===true&&hon(x.r));
+  const hon=r=>r.horses.find(h=>h.mark==='◎'),rec=L.filter(x=>/^[SA]$/.test(x.r.rec||'')||x.r.rn===1),kj=L.filter(x=>x.r.kj===true&&hon(x.r));
   const box=(id,title,list,tail,sub,u='R')=>list.length?`<div class="wk" id="${id}"><h2>${title} ${list.length}${u}</h2>${list.map(x=>{const h=hon(x.r);return `<button data-wd="${esc(x.d.date)}" data-wi="${x.i}"><span><b>${+x.d.date.slice(5,7)}/${+x.d.date.slice(8)}(${'日月火水木金土'[wd(x.d.date)]}) ${esc(x.r.venue)}${+x.r.no}R</b>${x.r.time?` <small>${esc(x.r.time)}</small>`:''}<br><small>${sub(x,h)}</small></span>${tail(x)}</button>`}).join('')}</div>`:'';
   const dn=L.filter(x=>resOk(x.r)&&hon(x.r)),ad=L.filter(x=>resOk(x.r)&&hasai(x.r)&&x.r.horses.some(h=>okai(h)&&h.ai[0]===1));
   const aiTop=r=>r.horses.find(h=>okai(h)&&h.ai[0]===1),pc=(a,n)=>n?Math.round(100*a/n):0,h3=dn.filter(x=>x.r.res.includes(+hon(x.r).no)).length,h1=dn.filter(x=>x.r.res[0]===+hon(x.r).no).length,a3=ad.filter(x=>x.r.res.includes(+aiTop(x.r).no)).length;
@@ -92,7 +92,7 @@ function week(){
   const md=`${+D.date.slice(5,7)}/${+D.date.slice(8)}`;
   const hs=L.some(x=>okhole(x.r)),holes=hs?L.flatMap(x=>HOLE.map((k,j)=>({...x,k,j,h:x.r.horses.find(h=>h.no===x.r.hole?.[j*2])})).filter(y=>okhole(y.r)&&y.h)):[],A=hs&&WT==='hole';
   const tabs=hs?`<div class="tabs sort" id="wktab" role="group" aria-label="この日の表示">${[['rec','おすすめ',rec.length],['hole','穴馬',holes.length]].map(([k,n,c])=>`<button data-wt="${k}" aria-pressed="${(A?'hole':'rec')===k}">${n} ${c}</button>`).join('')}</div>`:'';
-  const main=A?box('wkhole',md+'の穴馬',holes,x=>holeTag(x.k),x=>`${+x.h.no} ${esc(x.h.name)} / ${x.k[2]}・予想${+x.r.hole[x.j*2+1]}番人気`,'頭'):box('wkrec',md+'のおすすめ',rec,x=>grade(x.r.grade),(x,h)=>`${who(h)} / ◎Lv ${esc(x.r.rec)}`);
+  const main=A?box('wkhole',md+'の穴馬',holes,x=>holeTag(x.k),x=>`${+x.h.no} ${esc(x.h.name)} / ${x.k[2]}・予想${+x.r.hole[x.j*2+1]}番人気`,'頭'):box('wkrec',md+'のおすすめ',rec,x=>grade(x.r.grade),(x,h)=>`${who(h)} / ${x.r.rn===1?'◎指数上位':'◎Lv '+esc(x.r.rec)}`);
   $('week').innerHTML=daySum+sum2+tabs+(main||(hs?`<p class="sub" id="wknone">${md}の${A?'穴馬':'おすすめ'}に該当するレースはありません。</p>`:''))+box('wkkj',md+'の堅軸',kj,()=>'',(x,h)=>who(h));
 }
 const md0=D=>`${+D.date.slice(5,7)}/${+D.date.slice(8)}`;
@@ -154,7 +154,7 @@ function drawRes(){
     const bl=r.horses.filter(h=>h.rank!==null&&!isNaN(parseFloat(h.b))).sort((a,b)=>parseFloat(b.b)-parseFloat(a.b)||a.no-b.no).slice(0,5).map((h,k)=>[h.no,MK[k]]),bm=new Map(bl);
     const rows=r.fin.map((no,k)=>{const h=r.horses.find(h=>h.no===no);if(!h)return '';
       return `<tr><td class="f${k<3?k+1:''}">${k+1}</td><td>${esc(h.mark||'')} ${h.t!==undefined?esc(h.t):''}</td><td class="mk">${okai(h)?esc(h.ai[1]):''}</td><td class="mk">${esc(bm.get(h.no)||'')}</td><td>${+h.no}</td><td>${Array.isArray(r.pop)&&r.pop[k]?+r.pop[k]:''}</td><td class="l">${holeOf(r,h.no)}${esc(h.name)}</td></tr>`}).join('');
-    return `<section class="rr"><h3>${RO?`<span>${+r.no}R ${esc(r.name)}</span>`:`<button data-i="${i}">${+r.no}R ${esc(r.name)}</button>`}${/^[SABCDE]$/.test(r.grade||'')?` ${grade(r.grade)}`:''}${/^[SA]$/.test(r.rec||'')?` <span class="aihole e">おすすめ</span>`:''}<small>${esc(cond(r))}${r.time?' '+esc(r.time):''}</small></h3><div class="scroll"><table><tr><th>着</th><th>指数</th><th class="mk">AI</th><th class="mk">血統</th><th>番</th><th>人気</th><th class="l">馬名</th></tr>${rows}</table></div></section>`}).join('')||'<p class="sub">結果はまだありません。</p>'}
+    return `<section class="rr"><h3>${RO?`<span>${+r.no}R ${esc(r.name)}</span>`:`<button data-i="${i}">${+r.no}R ${esc(r.name)}</button>`}${/^[SABCDE]$/.test(r.grade||'')?` ${grade(r.grade)}`:''}${/^[SA]$/.test(r.rec||'')||r.rn===1?` <span class="aihole e">おすすめ</span>`:''}<small>${esc(cond(r))}${r.time?' '+esc(r.time):''}</small></h3><div class="scroll"><table><tr><th>着</th><th>指数</th><th class="mk">AI</th><th class="mk">血統</th><th>番</th><th>人気</th><th class="l">馬名</th></tr>${rows}</table></div></section>`}).join('')||'<p class="sub">結果はまだありません。</p>'}
 $('resdays').onclick=e=>{const b=e.target.closest('button[data-rd]');if(b){D=ALL.find(d=>d.date===b.dataset.rd);drawRes();scrollTo(0,0)}};
 $('resvn').onclick=e=>{const b=e.target.closest('button[data-rv]');if(b){RV=b.dataset.rv;drawRes();scrollTo(0,0)}};
 $('resbody').onclick=e=>{const b=e.target.closest('button[data-i]');if(b)open1(+b.dataset.i)};
