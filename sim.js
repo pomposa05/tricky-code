@@ -195,7 +195,7 @@ function build(){
 #simov{position:fixed;inset:0;z-index:60;overflow:auto;background:var(--bg,#f4f1ea);color:var(--ink,#222);padding:10px 12px 30px;font:15px/1.5 -apple-system,"Hiragino Sans",sans-serif}
 #simov .in{max-width:780px;margin:0 auto}
 #simov h2{font-size:16px;margin:2px 0 2px}#simov h3{font-size:14px;margin:14px 0 4px}#simov .sub{color:var(--sub,#6b665c);font-size:12px;margin:0 0 6px}
-#simov .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#simov .top{display:flex;justify-content:space-between;align-items:center;gap:8px}#simov .top button.sb{border-color:#fff;color:#fff;background:#ffffff1f}
 #simov button.sb{font:inherit;font-weight:700;padding:8px 12px;border-radius:10px;border:2px solid #2f5d3a;background:none;color:#2f5d3a;min-height:44px}
 #sm-stage{margin-top:6px;border:3px solid #e2b948;border-radius:14px;overflow:hidden;background:#16284a}
 #sm-cv{display:block;width:100%;aspect-ratio:16/9;background:#8fd0f0}
@@ -208,7 +208,7 @@ function build(){
 #sm-hud{display:flex;justify-content:space-between;font:700 13px monospace;margin-top:6px}
 #sm-rank{font-size:13px;margin-top:2px;color:var(--sub,#6b665c);min-height:20px}
 #simov table{border-collapse:collapse;width:100%;background:var(--card,#fff);font-size:14px}
-#simov th,#simov td{padding:6px 5px;border-bottom:1px solid var(--line,#d9d3c4);text-align:right}#simov th{color:var(--sub,#6b665c);font-weight:600;font-size:12px}
+#simov table{table-layout:auto;border-collapse:collapse;min-width:0}#simov th,#simov td{position:static;height:auto;white-space:nowrap;background:none;box-shadow:none;border-right:0;padding:6px 5px;border-bottom:1px solid var(--line,#d9d3c4);text-align:right}#simov tr:nth-child(even) td,#simov tr:hover td{background:none}#simov th{color:var(--sub,#6b665c);font-weight:600;font-size:12px}
 #simov td.l,#simov th.l{text-align:left}
 .smw{display:inline-block;min-width:20px;height:20px;border-radius:5px;border:1px solid #000;text-align:center;font:700 12px/18px sans-serif}
 @media (prefers-reduced-motion:reduce){#simov *{animation:none!important;transition:none!important}}`;
