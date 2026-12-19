@@ -27,7 +27,7 @@ dialog{width:min(540px,calc(100% - 28px));padding:0;border:0;border-radius:12px;
 .top-inner{justify-content:flex-end}.top-inner{padding:10px 16px}
 .man h3{font-size:14px;margin:16px 0 6px;color:#075e54}.man h3:first-child{margin-top:0}.man table{table-layout:auto;width:100%;min-width:0}.man th,.man td{position:static;background:none;box-shadow:none;text-align:left;white-space:normal;font-size:13px;font-weight:400;padding:7px 6px;border-right:0;border-top:1px solid var(--line);border-bottom:0;height:auto;vertical-align:top}.man th{width:84px;white-space:nowrap;font-weight:700;color:#385457}.man ul{margin:4px 0;padding-left:18px;font-size:13px}.man p{margin:4px 0;font-size:13px}
 .hero-pick{border-bottom:1px solid var(--line)}.hero-pick:last-child{border-bottom:0}.restbl{table-layout:auto;width:100%;min-width:0}.restbl th,.restbl td{position:static;padding:8px 6px;height:auto;font-size:13px;box-shadow:none}.restbl td.f{font-weight:800}.restbl td.f1{color:#d3213a}.restbl td.f2{color:#e8820c}.restbl td.f3{color:#2b5fc7}.restbl td.l{text-align:left}
-</style>
+.soon-h{display:flex;align-items:baseline;gap:8px;padding:11px 14px 4px}.soon-h h2{margin:0;font-size:16px}.soon-h small{color:var(--muted);font-size:11px}.soon-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 12px 12px}.soon-g button{border:1px solid #cbd9d7;background:#fff;border-radius:8px;padding:8px 2px;text-align:center;min-width:0}.soon-g button:hover{background:#f0f8f5}.soon-g b{display:block;font-size:15px;color:#164e57}.soon-g i{display:block;font-style:normal;font-size:13px;color:#4c6166;font-variant-numeric:tabular-nums}.soon-g .sm{display:flex;justify-content:center;gap:4px;margin-top:5px;align-items:center}.soon-g .grade{min-width:24px;height:24px;font-size:13px}.soon-g .star-count{font-size:11px;padding:2px 4px}</style>
 </head>
 <body>
 <header class="top"><div class="top-inner"><button class="top-label" id="help">説明書</button></div></header>
@@ -37,6 +37,7 @@ dialog{width:min(540px,calc(100% - 28px));padding:0;border:0;border-radius:12px;
 <div class="navline"><h1>レース一覧</h1><span class="date" id="dayText"></span></div>
 <div class="switch" id="dates" style="margin-bottom:12px"></div>
 <div class="day-content"><div class="stack">
+<section class="dashboard-card" id="soon" hidden></section>
 <div class="switch" id="focusTabs"></div>
 <section class="dashboard-card" id="focusPanel"></section>
 <button class="ghost-btn" id="top5">この日のTOP5</button><button class="ghost-btn" id="resBtn" hidden>結果一覧</button>
@@ -145,7 +146,17 @@ function drawRes(){
   $('resBody').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openRace(DAY.races[+b.dataset.i]))
 }
 $('resBtn').onclick=showRes;$('resBack').onclick=home;
-function home(){$('resScreen').hidden=true;$('raceScreen').hidden=true;$('homeScreen').hidden=false;$('homeBody').hidden=false;$('msg').hidden=true;$('dayText').textContent=dtext(DAY.date);$('resBtn').hidden=!hasRes(DAY);dates();raceRows();showFocus();scrollTo(0,0)}
+function soon(){
+  const el=$('soon'),now=new Date(Date.now()+9*36e5),t=now.toISOString().slice(0,10),hm=now.toISOString().slice(11,16),d=ALL.find(x=>x.date===t);
+  const best=new Map();
+  if(d)d.races.forEach(r=>{if(!live(r)||!/^\d{1,2}:\d{2}$/.test(r.time||''))return;const tm=r.time.padStart(5,'0');if(tm<=hm)return;const b=best.get(r.venue);if(!b||tm<b.tm)best.set(r.venue,{r,tm})});
+  const L=[...best.values()].sort((a,b)=>a.tm.localeCompare(b.tm)||a.r.venue.localeCompare(b.r.venue)).slice(0,3);
+  el.hidden=!L.length;if(!L.length){el.innerHTML='';return}
+  el.innerHTML='<div class="soon-h"><h2>まもなく発走</h2><small>'+hm+'現在</small></div><div class="soon-g">'+L.map((x,i)=>'<button data-s="'+i+'"><b>'+esc(x.r.venue)+x.r.no+'R</b><i>'+esc(x.tm)+'</i><span class="sm">'+grade(x.r.grade)+star(x.r)+'</span></button>').join('')+'</div>';
+  el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{DAY=d;openRace(L[+b.dataset.s].r)})
+}
+setInterval(()=>{if(ALL.length&&!$('homeScreen').hidden)soon()},30000);
+function home(){$('resScreen').hidden=true;$('raceScreen').hidden=true;$('homeScreen').hidden=false;$('homeBody').hidden=false;$('msg').hidden=true;$('dayText').textContent=dtext(DAY.date);$('resBtn').hidden=!hasRes(DAY);dates();soon();raceRows();showFocus();scrollTo(0,0)}
 function modal(t,h){$('detailTitle').textContent=t;$('detailContent').innerHTML=h;$('detail').showModal()}
 const PCOLS=['前走','2走前','3走前','4走前','5走前'];
 const COLS=[['印','mark'],['総合','t'],['AI','ai'],['能力','a'],['血統','b'],['性齢','sa'],['騎手','jk'],['斤量','wt']];
