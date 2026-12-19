@@ -27,7 +27,16 @@ dialog{width:min(540px,calc(100% - 28px));padding:0;border:0;border-radius:12px;
 .top-inner{justify-content:flex-end}.top-inner{padding:10px 16px}
 .man h3{font-size:14px;margin:16px 0 6px;color:#075e54}.man h3:first-child{margin-top:0}.man table{table-layout:auto;width:100%;min-width:0}.man th,.man td{position:static;background:none;box-shadow:none;text-align:left;white-space:normal;font-size:13px;font-weight:400;padding:7px 6px;border-right:0;border-top:1px solid var(--line);border-bottom:0;height:auto;vertical-align:top}.man th{width:84px;white-space:nowrap;font-weight:700;color:#385457}.man ul{margin:4px 0;padding-left:18px;font-size:13px}.man p{margin:4px 0;font-size:13px}
 .hero-pick{border-bottom:1px solid var(--line)}.hero-pick:last-child{border-bottom:0}.restbl{table-layout:auto;width:100%;min-width:0}.restbl th,.restbl td{position:static;padding:8px 6px;height:auto;font-size:13px;box-shadow:none}.restbl td.f{font-weight:800}.restbl td.f1{color:#d3213a}.restbl td.f2{color:#e8820c}.restbl td.f3{color:#2b5fc7}.restbl td.l{text-align:left}
-.soon-h{display:flex;align-items:baseline;gap:8px;padding:11px 14px 4px}.soon-h h2{margin:0;font-size:16px}.soon-h small{color:var(--muted);font-size:11px}.soon-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 12px 12px}.soon-g button{border:1px solid #cbd9d7;background:#fff;border-radius:8px;padding:8px 2px;text-align:center;min-width:0}.soon-g button:hover{background:#f0f8f5}.soon-g b{display:block;font-size:15px;color:#164e57}.soon-g i{display:block;font-style:normal;font-size:13px;color:#4c6166;font-variant-numeric:tabular-nums}.soon-g .sm{display:flex;justify-content:center;gap:4px;margin-top:5px;align-items:center}.soon-g .grade{min-width:24px;height:24px;font-size:13px}.soon-g .star-count{font-size:11px;padding:2px 4px}</style>
+.soon-h{display:flex;align-items:baseline;gap:8px;padding:11px 14px 4px}.soon-h h2{margin:0;font-size:16px}.soon-h small{color:var(--muted);font-size:11px}.soon-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 12px 12px}.soon-g button{border:1px solid #cbd9d7;background:#fff;border-radius:8px;padding:8px 2px;text-align:center;min-width:0}.soon-g button:hover{background:#f0f8f5}.soon-g b{display:block;font-size:15px;color:#164e57}.soon-g i{display:block;font-style:normal;font-size:13px;color:#4c6166;font-variant-numeric:tabular-nums}.soon-g .sm{display:flex;justify-content:center;gap:4px;margin-top:5px;align-items:center}.soon-g .grade{min-width:24px;height:24px;font-size:13px}.soon-g .star-count{font-size:11px;padding:2px 4px}
+.navline{margin-bottom:8px}.navline h1{font-size:22px}#dates{margin-bottom:8px!important}.day-content,.day-content>.stack{display:block}.day-content>.stack>*+*{margin-top:8px}.screen#homeScreen{max-width:760px}main{padding:14px 12px}
+.quick{display:flex;gap:6px}.quick button{flex:1;height:38px;border:1px solid #d5dede;background:#f6f8f8;color:#34535a;border-radius:8px;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0}.quick button:hover{background:#eef3f3}.quick b{font-size:12px;background:#e1e9e8;color:#31545a;border-radius:10px;padding:1px 7px;min-width:20px;text-align:center}.quick button:disabled{opacity:.45}
+.soon-h{padding:8px 12px 2px}.soon-g{padding:6px 10px 10px;gap:6px}.soon-g button{padding:6px 2px}
+.race-row{min-height:60px}
+#sheetBg{position:fixed;inset:0;background:#102d3780;z-index:60;opacity:0;transition:opacity .2s}#sheetBg.open{opacity:1}
+#sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:640px;max-height:80vh;max-height:80dvh;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -8px 40px #102d3840;z-index:61;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .22s ease;overscroll-behavior:contain}#sheet.open{transform:translateY(0)}#sheet.drag{transition:none}
+.sh-top{touch-action:none;flex-shrink:0}.sh-grip{width:40px;height:4px;border-radius:2px;background:#c3d0d0;margin:8px auto 2px}.sh-head{display:flex;align-items:center;justify-content:space-between;padding:4px 14px 8px;border-bottom:1px solid var(--line)}.sh-head h2{margin:0;font-size:16px}.sh-head button{border:1px solid #cbd7d7;background:#fff;border-radius:6px;font-size:20px;line-height:1;padding:3px 10px;color:#4c6166}
+.sh-body{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;flex:1;min-height:0;padding-bottom:max(10px,env(safe-area-inset-bottom))}.sh-body .hero-pick{padding:11px 14px;border-bottom:1px solid var(--line)}.sh-body .hero-pick:last-child{border-bottom:0}.sh-body .hero-pick .grade{width:40px;height:40px;font-size:22px}.sh-body .hero-copy b{font-size:16px}.sh-body .hero-copy p{margin:3px 0 0}
+</style>
 </head>
 <body>
 <header class="top"><div class="top-inner"><button class="top-label" id="help">説明書</button></div></header>
@@ -38,9 +47,7 @@ dialog{width:min(540px,calc(100% - 28px));padding:0;border:0;border-radius:12px;
 <div class="switch" id="dates" style="margin-bottom:12px"></div>
 <div class="day-content"><div class="stack">
 <section class="dashboard-card" id="soon" hidden></section>
-<div class="switch" id="focusTabs"></div>
-<section class="dashboard-card" id="focusPanel"></section>
-<button class="ghost-btn" id="top5">この日のTOP5</button><button class="ghost-btn" id="resBtn" hidden>結果一覧</button>
+<div class="quick" id="quick"><button id="qRec" type="button">おすすめ <b id="qRecN">0</b></button><button id="qHole" type="button">穴馬 <b id="qHoleN">0</b></button><button id="top5" type="button">TOP5</button><button id="resBtn" type="button" hidden>結果</button></div>
 </div><div class="stack">
 <div class="switch" id="venues"></div>
 <section class="dashboard-card"><div class="dash-head"><h2 id="venueTitle"></h2><span class="muted" id="venueDate"></span></div><div class="race-list" id="raceList"></div></section>
@@ -61,6 +68,8 @@ dialog{width:min(540px,calc(100% - 28px));padding:0;border:0;border-radius:12px;
 <p class="note">指数の背景色は、このレースの項目別の上位3頭です（同値は同順位）。「—」は未取得です。</p>
 </div></main>
 <main id="resScreen" class="screen" hidden><button class="ghost-btn back-btn" id="resBack">‹ レース一覧へ戻る</button><div class="navline"><h1 id="resTitle">結果一覧</h1></div><div id="resSum" class="small-note"></div><div class="switch" id="resVenues" style="margin:10px 0"></div><div id="resBody"></div><p class="small-note">着順と、予想時点の指数・印です。血統の印は、血統指数の上位5頭に◎○▲△△を付けています。人気は確定した人気順です。配当・オッズは載せません。</p></main>
+<div id="sheetBg" hidden></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" hidden><div class="sh-top" id="shTop"><div class="sh-grip"></div><div class="sh-head"><h2 id="shTitle"></h2><button id="shClose" type="button" aria-label="閉じる">×</button></div></div><div class="sh-body" id="shBody"></div></div>
 <dialog id="detail"><header><h2 id="detailTitle"></h2><button id="close" aria-label="閉じる">×</button></header><div id="detailContent" class="details"></div></dialog>
 <dialog id="manual"><header><h2>説明書</h2><button id="manClose" aria-label="閉じる">×</button></header><div class="details man">
 <h3>1. 画面の見方</h3><table>
@@ -104,19 +113,22 @@ const venues=()=>[...new Set(DAY.races.map(r=>r.venue))];
 const idxOf=r=>DAY.races.indexOf(r);
 function venueButtons(box,sel,cb){box.replaceChildren();venues().forEach(v=>{const b=document.createElement('button');b.textContent=v;b.className=v===sel?'active':'';b.onclick=()=>cb(v);box.append(b)})}
 function holesOf(){return DAY.races.filter(r=>live(r)&&okhole(r)).flatMap(r=>[0,1].map(j=>({r,j,h:r.horses.find(h=>h.no===r.hole[j*2])})).filter(y=>y.h))}
-function showFocus(){
-  const rec=DAY.races.filter(r=>live(r)&&isRec(r)&&hon(r)).sort((a,b)=>(a.time||'').localeCompare(b.time||'')||a.venue.localeCompare(b.venue)||a.no-b.no),holes=holesOf();
-  if(focus==='hole'&&!holes.length)focus='rec';
-  $('focusTabs').innerHTML='<button data-f="rec" class="'+(focus==='rec'?'active':'')+'">おすすめ <span class="count">'+rec.length+'</span></button>'+(holes.length?'<button data-f="hole" class="'+(focus==='hole'?'active':'')+'">穴馬 <span class="count">'+holes.length+'</span></button>':'');
-  const P=$('focusPanel');
-  if(focus==='rec'){
-    P.innerHTML='<div class="dash-head"><h2>おすすめ '+rec.length+'R</h2></div>'+(rec.length?rec.map(r=>{const h=hon(r);return '<button class="hero-pick" data-i="'+idxOf(r)+'">'+grade(r.grade).replace('class="grade ','class="grade ')+'<span class="hero-copy"><b>'+esc(r.venue)+' '+r.no+'R <span class="time">'+esc(r.time||'')+'</span></b><p>◎'+h.no+' '+esc(h.name)+' ／ '+(r.rn===1?'◎指数上位':'◎Lv '+esc(r.rec))+'</p></span><span class="arrow">›</span></button>'}).join(''):'<div class="callout">この日のおすすめはありません。</div>')
-  }else{
-    P.innerHTML='<div class="dash-head"><h2>穴馬 '+holes.length+'頭</h2></div>'+holes.map(y=>'<button class="hero-pick" data-i="'+idxOf(y.r)+'"><span class="hole-tag '+(y.j?'major':'')+'">'+HOLE[y.j][0]+'</span><span class="hero-copy"><b>'+y.h.no+' '+esc(y.h.name)+'</b><p>'+esc(y.r.venue)+y.r.no+'R ／ 想定'+y.r.hole[y.j*2+1]+'番人気</p></span><span class="arrow">›</span></button>').join('')
-  }
-  P.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openRace(DAY.races[+b.dataset.i]));
-  document.querySelectorAll('#focusTabs button').forEach(b=>b.onclick=()=>{focus=b.dataset.f;showFocus()});
-}
+const recList=()=>DAY.races.filter(r=>live(r)&&isRec(r)&&hon(r)).sort((a,b)=>(a.time||'').localeCompare(b.time||'')||a.venue.localeCompare(b.venue)||a.no-b.no);
+function showFocus(){const n=recList().length,m=holesOf().length;$('qRecN').textContent=n;$('qHoleN').textContent=m;$('qRec').disabled=!n;$('qHole').disabled=!m}
+let SHEETOPEN=false;
+function openSheet(title,html){$('shTitle').textContent=title;$('shBody').innerHTML=html;$('shBody').scrollTop=0;$('sheetBg').hidden=false;$('sheet').hidden=false;document.documentElement.style.overflow='hidden';requestAnimationFrame(()=>{$('sheetBg').classList.add('open');$('sheet').classList.add('open')});SHEETOPEN=true;
+  $('shBody').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{closeSheet(true);openRace(DAY.races[+b.dataset.i])})}
+function closeSheet(now){if(!SHEETOPEN)return;SHEETOPEN=false;const sh=$('sheet');sh.classList.remove('drag');sh.style.transform='';$('sheetBg').classList.remove('open');sh.classList.remove('open');document.documentElement.style.overflow='';const fin=()=>{if(!SHEETOPEN){$('sheetBg').hidden=true;sh.hidden=true}};if(now)fin();else setTimeout(fin,230)}
+$('sheetBg').onclick=()=>closeSheet();$('shClose').onclick=()=>closeSheet();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+/* 下方向へのスワイプで閉じる(見出し部分、または一覧が一番上のとき) */
+(function(){let y0=null,dy=0;const sh=$('sheet'),body=$('shBody');
+  const start=e=>{y0=e.touches[0].clientY;dy=0};
+  const move=e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;const fromBody=body.contains(e.target);if(fromBody&&(body.scrollTop>0||dy<=0)){return}if(dy>0){sh.classList.add('drag');sh.style.transform='translateY('+dy+'px)';if(e.cancelable)e.preventDefault()}};
+  const end=()=>{if(y0==null)return;const d=dy;y0=null;sh.classList.remove('drag');if(d>90)closeSheet();else sh.style.transform=''};
+  sh.addEventListener('touchstart',start,{passive:true});sh.addEventListener('touchmove',move,{passive:false});sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end)})();
+$('qRec').onclick=()=>{const L=recList();openSheet('おすすめ '+L.length+'R',L.map(r=>{const h=hon(r);return '<button class="hero-pick" data-i="'+idxOf(r)+'">'+grade(r.grade)+'<span class="hero-copy"><b>'+esc(r.venue)+' '+r.no+'R <span class="time">'+esc(r.time||'')+'</span></b><p>◎'+h.no+' '+esc(h.name)+' ／ '+(r.rn===1?'◎指数上位':'◎Lv '+esc(r.rec))+'</p></span><span class="arrow">›</span></button>'}).join(''))};
+$('qHole').onclick=()=>{const L=holesOf();openSheet('穴馬 '+L.length+'頭',L.map(y=>'<button class="hero-pick" data-i="'+idxOf(y.r)+'"><span class="hole-tag '+(y.j?'major':'')+'">'+HOLE[y.j][0]+'</span><span class="hero-copy"><b>'+y.h.no+' '+esc(y.h.name)+'</b><p>'+esc(y.r.venue)+y.r.no+'R ／ 想定'+y.r.hole[y.j*2+1]+'番人気</p></span><span class="arrow">›</span></button>').join(''))};
 function raceRows(){
   const names=venues();if(!names.includes(venue))venue=names[0];
   $('venueTitle').textContent=venue+'競馬場';$('venueDate').textContent=dtext(DAY.date);
@@ -224,8 +236,7 @@ $('backHome').onclick=home;$('jumpTable').onclick=()=>$('tableArea').scrollIntoV
 $('close').onclick=()=>$('detail').close();$('detail').onclick=e=>{if(e.target===$('detail'))$('detail').close()};
 $('help').onclick=()=>$('manual').showModal();$('manClose').onclick=()=>$('manual').close();$('manual').onclick=e=>{if(e.target===$('manual'))$('manual').close()};
 $('top5').onclick=()=>{const L=DAY.races.filter(live).flatMap(r=>r.horses.filter(h=>num(h.t)!=null).map(h=>({r,h,v:num(h.t)}))).sort((a,b)=>b.v-a.v);const top=L.filter(x=>x.v>=L[Math.min(4,L.length-1)].v);
-  modal('この日のTOP5（総合）','<p class="small-note" style="margin-top:0">総合指数の高い順です。レース内の評価を含み、レースをまたいだ力の比較ではありません。</p>'+top.map(x=>'<button class="hero-pick" data-i="'+idxOf(x.r)+'" style="border-bottom:1px solid var(--line)"><span class="grade '+(x.r.grade||'')+'">'+esc(x.r.grade||'-')+'</span><span class="hero-copy"><b>'+esc(x.r.venue)+x.r.no+'R '+x.h.no+' '+esc(x.h.name)+'</b><p>総合 '+x.h.t+'</p></span></button>').join(''));
-  $('detailContent').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{$('detail').close();openRace(DAY.races[+b.dataset.i])})};
+  openSheet('この日のTOP5（総合）','<p class="small-note" style="margin:10px 14px 4px">総合指数の高い順です。レース内の評価を含み、レースをまたいだ力の比較ではありません。</p>'+top.map(x=>'<button class="hero-pick" data-i="'+idxOf(x.r)+'"><span class="grade '+(x.r.grade||'')+'">'+esc(x.r.grade||'-')+'</span><span class="hero-copy"><b>'+esc(x.r.venue)+x.r.no+'R '+x.h.no+' '+esc(x.h.name)+'</b><p>総合 '+x.h.t+'</p></span></button>').join(''))};
 fetch('published.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{ALL=(j.days||[]).filter(d=>d.races&&d.races.length);if(!ALL.length){$('msg').textContent='公開しているレースはありません。';return}
   const t=new Date(Date.now()+9*36e5).toISOString().slice(0,10);DAY=ALL.find(d=>d.date===t)||ALL[0];home()}).catch(()=>{$('msg').textContent='読み込めませんでした。'});
 
