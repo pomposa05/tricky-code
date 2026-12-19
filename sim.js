@@ -9,7 +9,7 @@ const COAT={'鹿毛':[0,1],'黒鹿毛':[0,.62],'青鹿毛':[0,.46],'青毛':[0,.
 const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
 function hsv(r,g,b){r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;let h=0;if(d){h=M===r?((g-b)/d)%6:M===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}return[h,M?d/M:0,M]}
 
-let H=[],N=0,L=1600,DIRX=1,GOAL=1600,LANE=10,cv=null,g=null,ov=null,IMG=null,imgOk=false,imgLoading=false,gateO=0;
+let H=[],N=0,L=1600,DIRX=1,GOAL=1600,LANE=10,cv=null,g=null,ov=null,IMG=null,imgOk=false,imgLoading=false,gateO=0,DIRT=false;
 const INSIDE_BOTTOM=false,W=640,HH=360,PPM=5.2,VIEW=W/PPM,TOP=122,BOT=312;
 const RIGHT=['中山','阪神','京都','札幌','函館','福島','小倉'];
 const PRE=[];
@@ -69,8 +69,9 @@ function bg(cam){
   g.fillStyle='#d6b98e';g.fillRect(0,106,W,16);g.fillStyle='rgba(120,90,50,.12)';for(let m=Math.floor(cam/4)*4;m<cam+VIEW+4;m+=4){g.fillRect(S(m),110+hash(m)*8,2,1)}
   for(let m=Math.floor(cam/8)*8;m<cam+VIEW+8;m+=8){const x=S(m);g.fillStyle='#fff';g.fillRect(x-2,98,4,22);g.fillStyle='#c5ccd6';g.fillRect(x+1,98,1.5,22)}
   g.fillStyle='#fff';g.fillRect(0,100,W,5);g.fillRect(0,109,W,4);g.fillStyle='#c5ccd6';g.fillRect(0,105,W,1);g.fillRect(0,113,W,1);
-  // 芝(縞)
-  for(let m=Math.floor(cam/8)*8-8;m<cam+VIEW+8;m+=8){const x=bx(m,8*PPM),k=Math.round(m/8)%2;g.fillStyle=k?'#3f9a2f':'#52b03e';g.fillRect(x,122,8*PPM+1,HH-122)}
+  // 芝(縞)/ダート(砂色)
+  for(let m=Math.floor(cam/8)*8-8;m<cam+VIEW+8;m+=8){const x=bx(m,8*PPM),k=Math.round(m/8)%2;g.fillStyle=DIRT?(k?'#bf9763':'#cba876'):(k?'#3f9a2f':'#52b03e');g.fillRect(x,122,8*PPM+1,HH-122)}
+  if(DIRT){g.fillStyle='rgba(90,60,30,.16)';for(let m=Math.floor(cam/3)*3-3;m<cam+VIEW+3;m+=3){const x=bx(m,2);for(let j=0;j<7;j++){g.fillRect(x+hash(m*7+j)*8,124+hash(m*13+j*5)*(HH-126),2,1.5)}}g.fillStyle='rgba(255,240,210,.14)';for(let m=Math.floor(cam/4)*4-4;m<cam+VIEW+4;m+=4){const x=bx(m,2);for(let j=0;j<4;j++){g.fillRect(x+hash(m*5+j)*10,124+hash(m*11+j*3)*(HH-126),2,1.5)}}}
   g.fillStyle='rgba(0,0,0,.05)';for(let i=0;i<N;i+=2)g.fillRect(0,TOP+i*LANE,W,LANE);
   // 手前の柵・花壇・芝
   g.fillStyle='#2e8a3a';g.fillRect(0,BOT+22,W,HH-BOT-22);
@@ -130,7 +131,26 @@ function draw(run,t,cam,moving){
     const fr=moving&&t<run.T[i]+4?Math.floor(p0/1.7)%3:0;horse(x,by,h,fr,i)});
   g.fillStyle='#16284a';rr(8,8,104,44,6);g.fill();g.strokeStyle='#e2b948';g.lineWidth=2;g.stroke();
   g.font='700 12px monospace';g.textAlign='left';ord.slice(0,3).forEach((i,r)=>{g.fillStyle=['#ffd54a','#d8dde8','#e6a46a'][r];g.fillText((r+1)+'位',14,24+r*12);g.fillStyle='#fff';g.fillText(String(H[i].no).padStart(2,' ')+' '+H[i].name.slice(0,4),42,24+r*12)});
+  miniMap(run,t);
   return ord;
+}
+/* 上から見たコース図(右上)。周長は共通の2000mとして、ゴール(下の中央)からの距離で点を置く。右回り=時計回り、左回り=反時計回り */
+function miniMap(run,t){
+  const bx0=W-122,by0=8,bw=114,bh=54,cx=bx0+bw/2,cy=by0+bh/2,R=17,Ls=bw-2*R-16,Lh=Ls/2,P=2*Ls+2*Math.PI*R,K=P/2000,mir=DIRX>0?-1:1;
+  const pos=a=>{a=((a%P)+P)%P;let x,y;
+    if(a<Lh){x=cx-a;y=cy+R}
+    else if((a-=Lh)<Math.PI*R){const th=a/R;x=cx-Lh-R*Math.sin(th);y=cy+R*Math.cos(th)}
+    else if((a-=Math.PI*R)<Ls){x=cx-Lh+a;y=cy-R}
+    else if((a-=Ls)<Math.PI*R){const th=a/R;x=cx+Lh+R*Math.sin(th);y=cy-R*Math.cos(th)}
+    else{a-=Math.PI*R;x=cx+Lh-a;y=cy+R}
+    return [cx+(x-cx)*mir,y]};
+  g.save();g.fillStyle='rgba(22,40,74,.78)';rr(bx0,by0,bw,bh,6);g.fill();g.strokeStyle='#e2b948';g.lineWidth=1.5;g.stroke();
+  g.beginPath();for(let a=0;a<=P;a+=3){const [x,y]=pos(a);a?g.lineTo(x,y):g.moveTo(x,y)}g.closePath();
+  g.strokeStyle='#d6b98e';g.lineWidth=8;g.stroke();g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=.8;g.stroke();
+  {const [x,y]=pos(0);g.fillStyle='#fff';g.fillRect(x-1,y-5,2,10)}
+  const arr=H.map((h,i)=>[i,posAt(run,i,t)]).sort((a,b)=>a[1]-b[1]);
+  for(const [i,p] of arr){const [x,y]=pos((p-GOAL)*K);g.beginPath();g.arc(x,y,2.6,0,7);g.fillStyle=WAKU[H[i].waku-1]||'#ccc';g.fill();g.strokeStyle='#111';g.lineWidth=.8;g.stroke()}
+  g.restore()
 }
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -224,7 +244,7 @@ function open(r){
   const hs=(r.horses||[]).filter(h=>Number.isFinite(+h.w));
   if(hs.length<2||hs.length!==r.horses.length)return false;
   if(!ov)build();loadImg();
-  cur=r;N=hs.length;L=+r.dist||1600;GOAL=L;DIRX=RIGHT.includes(r.venue)?-1:1;LANE=(BOT-TOP)/N;SC=N>14?0.54:N>10?0.64:0.72;
+  cur=r;DIRT=r.surf!=='芝';N=hs.length;L=+r.dist||1600;GOAL=L;DIRX=RIGHT.includes(r.venue)?-1:1;LANE=(BOT-TOP)/N;SC=N>14?0.54:N>10?0.64:0.72;
   H=hs.map(h=>({no:+h.no,name:String(h.name),mk:h.mark||'',w:+h.w,ctr:Number.isFinite(+h.sp)?clamp(+h.sp/100,0,1):.45,coat:h.c||'鹿毛',waku:wakuOf(r.horses.length,+h.no)})).sort((a,b)=>a.no-b.no);
   honI=Math.max(0,H.findIndex(h=>h.mk==='◎'));
   $('sm-ttl').textContent=r.venue+(+r.no)+'R '+(r.name||'');

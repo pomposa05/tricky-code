@@ -176,7 +176,7 @@ function open1(i){const r=D.races[i];V=r.venue;draw();
 let CURR=null;
 /* レースシミュレーション: 各馬の勝率(w)がそろったレースだけ。画面は必要になったときに読み込む */
 const canSim=r=>r.horses.length>1&&r.horses.every(h=>Number.isFinite(+h.w));
-$('simbtn').onclick=()=>{const go=()=>window.RaceSim&&window.RaceSim.open(CURR);if(window.RaceSim){go();return}const s=document.createElement('script');s.src='sim.js?v=1';s.onload=go;s.onerror=()=>{$('simbtn').textContent='読み込めませんでした'};document.head.appendChild(s)};
+$('simbtn').onclick=()=>{const go=()=>window.RaceSim&&window.RaceSim.open(CURR);if(window.RaceSim){go();return}const s=document.createElement('script');s.src='sim.js?v=3';s.onload=go;s.onerror=()=>{$('simbtn').textContent='読み込めませんでした'};document.head.appendChild(s)};
 const val=x=>x===undefined?'-':x;
 /* AI予想: 管理版で計算した結果を表示するだけ */
 const AJ=['上昇','やや上昇','平行','やや下降','下降'];
