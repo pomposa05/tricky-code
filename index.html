@@ -222,7 +222,9 @@ function draw(){
 }
 function detail(h){const f=(n,v)=>'<div><small>'+n+'</small><b>'+(v==null?'—':v.toFixed(1))+'</b></div>';
   modal(h.no+'番 '+h.name,'<p class="detail-meta">'+esc(h.mark||'')+'　'+esc(h.sa||'—')+'　'+esc(h.jk||'—')+'　'+(h.wt==null?'—':h.wt+'kg')+(h.k?'　脚質 '+esc(h.k):'')+'</p><div class="metric-grid">'+f('総合',num(h.t))+f('AI',okai(h)?num(h.ai[2]):null)+f('能力',num(h.a))+f('血統',num(h.b)===0?null:num(h.b))+'</div><section class="detail-history"><h3>過去5走</h3>'+Array.from({length:5},(_,i)=>'<div class="detail-race"><div class="past-date">'+PCOLS[i]+'</div>'+pastHTML((h.pr||[])[i])+'</div>').join('')+'</section>')}
+let chartRace=null;
 function drawChart(){
+  const cb0=$('chartBody');if(chartRace!==current){cb0.style.minHeight='';chartRace=current}else cb0.style.minHeight=cb0.offsetHeight+'px';
   const tabs=$('chartTabs');tabs.replaceChildren();const hs=holesOf().filter(y=>y.r===current);
   [['t','総合'],['a','能力'],['b','血統'],['ai','AI'],['holes','穴予想']].forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.className=chartMode===v?'active':'';b.onclick=()=>{chartMode=v;drawChart()};tabs.append(b)});
   if(chartMode==='holes'){const ak=akOf(current);const L=hs.map(y=>'<div class="hole-row"><span class="hole-tag '+(y.j?'major':'')+'">'+HOLE[y.j][0]+'</span>'+y.h.no+' '+esc(y.h.name)+'　想定'+current.hole[y.j*2+1]+'番人気</div>');if(ak)L.push('<div class="hole-row"><span class="hole-tag candidate">候補</span>'+ak.no+' '+esc(ak.name)+'　想定'+ak.pp+'番人気</div>');$('chartBody').innerHTML=L.join('')||'<div class="callout">穴予想はありません。</div>';return}
