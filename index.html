@@ -67,7 +67,7 @@ dialog{width:min(540px,calc(100% - 28px));padding:0;border:0;border-radius:12px;
 <div class="panel"><div class="scroll" id="scroll" tabindex="0" aria-label="馬柱の横スクロール領域"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div><div class="foot"><span id="position">指数比較を表示中</span><div class="scroll-btns"><button id="prev" aria-label="左へスクロール">‹</button><button id="next" aria-label="右へスクロール">›</button></div></div></div>
 <p class="note">指数の背景色は、このレースの項目別の上位3頭です（同値は同順位）。「—」は未取得です。</p>
 </div></main>
-<main id="resScreen" class="screen" hidden><button class="ghost-btn back-btn" id="resBack">‹ レース一覧へ戻る</button><div class="navline"><h1 id="resTitle">結果一覧</h1></div><div id="resSum" class="small-note"></div><div class="switch" id="resVenues" style="margin:10px 0"></div><div id="resBody"></div><p class="small-note">着順と、予想時点の指数・印です。血統の印は、血統指数の上位5頭に◎○▲△△を付けています。人気は確定した人気順です。配当・オッズは載せません。</p></main>
+<main id="resScreen" class="screen" hidden><button class="ghost-btn back-btn" id="resBack">‹ レース一覧へ戻る</button><div class="navline"><h1 id="resTitle">結果一覧</h1></div><div id="resSum" class="small-note"></div><div class="switch" id="resVenues" style="margin:10px 0"></div><div id="resBody"></div><p class="small-note">着順と、予想時点の指数・印です。人気は確定した人気順です。配当・オッズは載せません。</p></main>
 <div id="sheetBg" hidden></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" hidden><div class="sh-top" id="shTop"><div class="sh-grip"></div><div class="sh-head"><h2 id="shTitle"></h2><button id="shClose" type="button" aria-label="閉じる">×</button></div></div><div class="sh-body" id="shBody"></div></div>
 <dialog id="detail"><header><h2 id="detailTitle"></h2><button id="close" aria-label="閉じる">×</button></header><div id="detailContent" class="details"></div></dialog>
@@ -77,17 +77,17 @@ dialog{width:min(540px,calc(100% - 28px));padding:0;border:0;border-radius:12px;
 <tr><th>レース詳細</th><td>レースを選ぶと、印・予測ペース・AIの見立て・出馬表が出ます。前後のレースへは上のボタンで移ります。</td></tr>
 <tr><th>並べ替え</th><td>項目名をタップ、または「並べ替え」で選びます。もう一度押すと順が逆になります。馬名は左に固定されます。</td></tr>
 <tr><th>過去5走</th><td>「過去5走」ボタンか横スクロールで、前走〜5走前を見られます。着順、人気、上がり、騎手、その走の指数が出ます。騎手が変わった馬は乗り替わりと分かります。</td></tr><tr><th>結果一覧</th><td>結果が出たレースの着順と、予想時点の指数・印を並べます。</td></tr><tr><th>色</th><td>各指数の上位3頭に色が付きます。緑が1位、青が2位、橙が3位です。</td></tr>
-<tr><th>シミュレーション</th><td>勝つ確率をもとに、レースの流れを動かして見せます。毎回少し違う結果になります。</td></tr></table>
+<tr><th>シミュレーション</th><td>レースの流れを、絵で動かして見せます。毎回少し違う結果になります。</td></tr></table>
 <h3>2. 指数の意味</h3><table>
-<tr><th>総合</th><td>能力・血統・AIをまとめた基本の指数です。大きいほど上位です。</td></tr>
-<tr><th>AI</th><td>AIが出した指数です。人の評価とずれた馬を探すときに使います。</td></tr>
-<tr><th>能力</th><td>過去の走りから見た力です。</td></tr>
-<tr><th>血統</th><td>血筋から見た、そのコースや距離への向き不向きです。「—」は未取得です。</td></tr></table>
+<tr><th>総合</th><td>総合的な評価の指数です。大きいほど上位です。</td></tr>
+<tr><th>AI</th><td>AIの指数です。</td></tr>
+<tr><th>能力</th><td>能力面の指数です。</td></tr>
+<tr><th>血統</th><td>血統面の指数です。「—」は未取得です。</td></tr></table>
 <h3>3. 印</h3><table>
-<tr><th>◎</th><td>総合指数の1位です。</td></tr>
-<tr><th>○ ▲ △</th><td>順に、2位、3位、4位以降の注意馬です。</td></tr></table>
+<tr><th>◎</th><td>最も評価の高い馬です。</td></tr>
+<tr><th>○ ▲ △</th><td>順に、評価の高い注意馬です。</td></tr></table>
 <h3>4. 穴馬</h3>
-<p>指数の割に人気が低いと見られる馬です。想定人気は、オッズが出る前の予想です。</p>
+<p>人気の割に注目したい馬です。</p>
 <h3>5. 注意</h3>
 <ul><li>掲載はその週の分だけです。</li><li>馬場の状態はデータを作った時点のものです。</li><li>新馬戦と障害レースは対象外です。</li><li>予想は的中や回収を保証しません。馬券の購入はご自身の判断で行ってください。</li></ul>
 </div></dialog>
@@ -187,7 +187,7 @@ function openRace(r){
   const hl=[0,1].map(j=>{const h=okhole(r)&&r.hole[j*2]>0?r.horses.find(x=>x.no===r.hole[j*2]):null;return '<div class="hole-row"><span class="hole-tag '+(j?'':'major')+'">'+HOLE[j][0]+'</span>'+(h?'<span>'+h.no+' '+esc(h.name)+' <span class="muted">想定'+r.hole[j*2+1]+'番人気</span></span>':HOLE[j][1]+'：該当なし')+'</div>'}).join('');
   $('raceAnalytics').innerHTML='<div class="dashboard-card"><div class="analytics-title">レース評価・予想印</div><div class="prediction-line">'+grade(r.grade)+'<div class="marks-line">'+mk+'</div></div><div class="metrics-line"><div><small>予測ペース</small><b>'+esc((r.pace||'—').replace('(自信あり)','★'))+'</b></div><div><small>先行</small><b>'+esc(lead)+'</b></div><div><small>1–2位差</small><b>'+(gp==null?'—':gp)+'</b></div></div></div>'+
   '<div class="dashboard-card"><div class="analytics-title">AI推奨度 <span class="ai-stars">'+(r.ai&&r.ai.s!=null?'★'.repeat(Math.min(5,Math.max(1,Math.round(+r.ai.s)||1))):'')+'</span></div><div class="ai-top">'+(aiTop?'<b>AI◎ '+aiTop.no+' '+esc(aiTop.name)+'</b>':'AI予想なし')+'</div>'+hl+(ak?'<div class="hole-row"><span class="hole-tag candidate">候補</span><span>'+ak.no+' '+esc(ak.name)+' <span class="muted">想定'+ak.pp+'番人気</span></span></div>':'')+(r.horses.length>1&&r.horses.every(h=>Number.isFinite(+h.w))?'<button class="sim-btn" id="simulation">▶ シミュレーション</button>':'')+'</div>';
-  const sb=$('simulation');if(sb)sb.onclick=()=>{const go=()=>window.RaceSim&&window.RaceSim.open(current);if(window.RaceSim){go();return}const s=document.createElement('script');s.src='sim.js?v=5';s.onload=go;s.onerror=()=>{sb.textContent='読み込めませんでした'};document.head.appendChild(s)};
+  const sb=$('simulation');if(sb)sb.onclick=()=>{const go=()=>window.RaceSim&&window.RaceSim.open(current);if(window.RaceSim){go();return}const s=document.createElement('script');s.src='sim.js?v=6';s.onload=go;s.onerror=()=>{sb.textContent='読み込めませんでした'};document.head.appendChild(s)};
   $('sort').replaceChildren();[['印順','mark'],['番順','no'],['馬名順','name'],['総合順','t'],['AI順','ai'],['能力順','a'],['血統順','b'],['性齢順','sa'],['騎手順','jk'],['斤量順','wt']].forEach(([n,k])=>{const o=document.createElement('option');o.value=k;o.textContent=n;$('sort').append(o)});
   draw();drawChart();scroll.scrollLeft=0;updateScroll();scrollTo(0,0)
 }

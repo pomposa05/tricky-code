@@ -1,4 +1,4 @@
-/* レースシミュレーション(公開版): 各馬の勝率(w)と脚質の位置(sp)から、走るたびに着順を抽選して絵で見せる。結果や配当の予想ではない */
+/* レースシミュレーション(公開版): レースの流れを絵で見せる演出。結果や配当の予想ではない */
 (function(){
 'use strict';
 const ATLAS={fw:82,fh:79,bib:[{x:32,y:44,w:13,h:12},{x:28,y:41,w:12,h:12},{x:25,y:42,w:13,h:12},{x:31,y:44,w:13,h:13},{x:26,y:40,w:13,h:12},{x:26,y:42,w:12,h:12},{x:32,y:43,w:12,h:12},{x:29,y:41,w:14,h:12},{x:28,y:44,w:13,h:12}]};
@@ -224,8 +224,8 @@ function build(){
 <div id="sm-hud"><span id="sm-dist"></span><span id="sm-clock"></span></div><div id="sm-rank"></div>
 <div style="margin:10px 0"><button class="sb" id="sm-again">もう一度シミュレーション</button></div>
 <div id="sm-res"></div>
-<h3>出走表(勝率は予想の指数から)</h3><div style="overflow-x:auto"><table id="sm-card"></table></div>
-<p class="sub">各馬の勝率と、過去の位置取り(脚質)の傾向から、走るたびに着順を抽選して見せる絵です。実際の結果、配当、的中を保証するものではありません。馬の毛色と帽子の色(枠色)は出馬表に合わせています。</p></div>`;
+<h3>出走表</h3><div style="overflow-x:auto"><table id="sm-card"></table></div>
+<p class="sub">走るたびに着順が変わる、レースの動きを見せる絵です。実際の結果、配当、的中を保証するものではありません。馬の毛色と帽子の色(枠色)は出馬表に合わせています。</p></div>`;
   document.body.appendChild(ov);
   cv=$('sm-cv');g=cv.getContext('2d');
   $('sm-close').onclick=close;
