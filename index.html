@@ -61,7 +61,7 @@ dialog{width:min(540px,calc(100% - 28px));padding:0;border:0;border-radius:12px;
 <div id="raceAnalytics" class="analysis-grid"></div>
 <section id="chartCard" class="dashboard-card analysis-chart"><div class="dash-head"><h2>上位6頭の指数</h2><button class="ghost-btn" id="jumpTable">馬柱へ</button></div><div class="chart-tabs" id="chartTabs"></div><div class="chart-body" id="chartBody"></div></section>
 <div id="tableArea">
-<div class="section"><div><h2>出馬表</h2><p>馬名をタップすると詳細を確認できます</p></div></div>
+<div class="section"><div><h2>出馬表</h2><p id="tblNote">馬名をタップすると詳細を確認できます</p></div></div>
 <div class="controls"><div class="tabs" role="group" aria-label="表示位置"><button id="indexTab" class="active" aria-pressed="true">指数比較</button><button id="historyTab" aria-pressed="false">過去5走</button></div><div class="options"><label class="sortlabel" for="sort">並べ替え</label><select id="sort" aria-label="並べ替え"></select><button id="direction" class="dir" aria-label="並べ替え順">降順</button></div></div>
 <div class="legend"><span><i class="sw one"></i>1位</span><span><i class="sw two"></i>2位</span><span><i class="sw three"></i>3位</span><span class="scrolltext">横スクロールで全項目</span></div>
 <div class="panel"><div class="scroll" id="scroll" tabindex="0" aria-label="馬柱の横スクロール領域"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div><div class="foot"><span id="position">指数比較を表示中</span><div class="scroll-btns"><button id="prev" aria-label="左へスクロール">‹</button><button id="next" aria-label="右へスクロール">›</button></div></div></div>
@@ -204,10 +204,11 @@ function sortBy(k){if(key===k)dir*=-1;else{key=k;dir=['no','name','sa','jk'].inc
 function rankOf(rows,k,v){return v==null?0:1+rows.filter(h=>val(h,k)!=null&&val(h,k)>v).length}
 function draw(){
   const r=current,rows=r.horses.slice();
+  const tn=$('tblNote');if(tn)tn.textContent='馬名をタップすると詳細を確認できます'+(DAY&&DAY.odt&&rows.some(h=>h.od!=null)?'　オッズは'+DAY.odt+'時点':'');
   rows.sort((a,b)=>{const x=val(a,key),y=val(b,key);if(x==null||y==null)return x===y?0:x==null?1:-1;const c=typeof x==='string'?x.localeCompare(y,'ja'):x-y;return c*dir||a.no-b.no});
   const head=$('head');head.replaceChildren();
   const th0=document.createElement('th');th0.className='horsecol'+(key==='no'||key==='name'?' active':'');th0.innerHTML='<button type="button">番 / 馬名 <span class="sort-icon">'+(key==='name'?(dir===1?'▲':'▼'):'↕')+'</span></button>';th0.querySelector('button').onclick=()=>sortBy('name');head.append(th0);
-  const CL=COLS.concat(rows.some(h=>h.od!=null)?[['想定オッズ','od']]:[]);CL.forEach(([n,k])=>{const th=document.createElement('th');th.style.width=({mark:52,t:82,ai:70,a:70,b:70,sa:60,jk:96,wt:62,od:78})[k]+'px';th.className=key===k?'active':'';th.innerHTML='<button type="button">'+n+' <span class="sort-icon">'+(key===k?(dir===-1?'▼':'▲'):'↕')+'</span></button>';th.querySelector('button').onclick=()=>sortBy(k);head.append(th)});
+  const CL=rows.some(h=>h.od!=null)?[COLS[0],['オッズ','od']].concat(COLS.slice(1)):COLS;CL.forEach(([n,k])=>{const th=document.createElement('th');th.style.width=({mark:52,t:82,ai:70,a:70,b:70,sa:60,jk:96,wt:62,od:78})[k]+'px';th.className=key===k?'active':'';th.innerHTML='<button type="button">'+n+' <span class="sort-icon">'+(key===k?(dir===-1?'▼':'▲'):'↕')+'</span></button>';th.querySelector('button').onclick=()=>sortBy(k);head.append(th)});
   const body=$('body');body.replaceChildren();
   rows.forEach(h=>{const tr=document.createElement('tr');const nm=document.createElement('td');nm.className='horsecol';
     nm.innerHTML='<button class="horse"><span class="num" style="'+(w=>'background:'+WKC[w-1]+';color:'+WKT[w-1]+';border:1px solid #111')(wakuOf(Math.max(current.n||0,rows.length,...rows.map(x=>x.no)),h.no))+'">'+h.no+'</span><span class="horse-data"><span class="horse-name">'+esc(h.name)+'</span><span class="horse-meta">'+esc((h.sa||'—')+' ・ '+(h.jk||'—')+' '+(h.wt==null?'—':h.wt+'kg'))+'</span></span></button>';nm.querySelector('button').onclick=()=>detail(h);tr.append(nm);
