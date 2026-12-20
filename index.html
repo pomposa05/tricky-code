@@ -36,7 +36,8 @@ dialog{width:min(540px,calc(100% - 28px));padding:0;border:0;border-radius:12px;
 #sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:640px;max-height:80vh;max-height:80dvh;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -8px 40px #102d3840;z-index:61;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .22s ease;overscroll-behavior:contain}#sheet.open{transform:translateY(0)}#sheet.drag{transition:none}
 .sh-top{touch-action:none;flex-shrink:0}.sh-grip{width:40px;height:4px;border-radius:2px;background:#c3d0d0;margin:8px auto 2px}.sh-head{display:flex;align-items:center;justify-content:space-between;padding:4px 14px 8px;border-bottom:1px solid var(--line)}.sh-head h2{margin:0;font-size:16px}.sh-head button{border:1px solid #cbd7d7;background:#fff;border-radius:6px;font-size:20px;line-height:1;padding:3px 10px;color:#4c6166}
 .sh-body{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;flex:1;min-height:0;padding-bottom:max(10px,env(safe-area-inset-bottom))}.sh-body .hero-pick{padding:11px 14px;border-bottom:1px solid var(--line)}.sh-body .hero-pick:last-child{border-bottom:0}.sh-body .hero-pick .grade{width:40px;height:40px;font-size:22px}.sh-body .hero-copy b{font-size:16px}.sh-body .hero-copy p{margin:3px 0 0}
-.metric-grid .mrank{display:block;font-size:13px;font-weight:800;color:#5b6b70;margin-top:3px}.metric-grid .mrank.first{color:#1f6f50}.metric-grid .mrank small{display:inline;font-weight:500;font-size:11px;color:#8a979b}</style>
+.metric-grid .mrank{display:block;font-size:13px;font-weight:800;color:#5b6b70;margin-top:3px}.metric-grid .mrank.first{color:#1f6f50}.metric-grid .mrank small{display:inline;font-weight:500;font-size:11px;color:#8a979b}.ak-b{display:inline-block;background:#d9480f;color:#fff;font-size:11px;font-weight:800;border-radius:4px;padding:0 5px;margin-left:3px;line-height:16px}
+</style>
 </head>
 <body>
 <header class="top"><div class="top-inner"><button class="top-label" id="help">説明書</button></div></header>
@@ -152,9 +153,10 @@ function drawRes(){
   $('resSum').innerHTML=(hd.length?'◎ '+hd.length+'R: 1着 '+h1+'・3着内 '+h3+'（'+Math.round(100*h3/hd.length)+'%）':'')+(K.length?'<br>穴候補 '+K.length+'R: 1着 '+k1+'・3着内 '+k3+'（'+Math.round(100*k3/K.length)+'%）':'');
   venueButtons($('resVenues'),RV,v=>{RV=v;drawRes();scrollTo(0,0)});
   const MK=['◎','○','▲','△','△'];
-  $('resBody').innerHTML=R.filter(r=>r.venue===RV).sort((a,b)=>a.no-b.no).map(r=>{
+      $('resBody').innerHTML=R.filter(r=>r.venue===RV).sort((a,b)=>a.no-b.no).map(r=>{
+    const ak=new Set(ak3(r).map(h=>h.no));
     const bm=new Map(r.horses.filter(h=>num(h.b)!=null).sort((a,b)=>num(b.b)-num(a.b)||a.no-b.no).slice(0,5).map((h,k)=>[h.no,MK[k]]));
-    const rows=r.fin.map((no,k)=>{const h=r.horses.find(h=>h.no===no);if(!h)return '';return '<tr><td class="f'+(k<3?k+1:'')+'">'+(k+1)+'</td><td>'+esc(h.mark||'')+' '+esc(h.t??'')+'</td><td>'+(okai(h)?esc(h.ai[1]):'')+'</td><td>'+esc(bm.get(h.no)||'')+'</td><td>'+h.no+'</td><td>'+(Array.isArray(r.pop)&&r.pop[k]?r.pop[k]:'')+'</td><td class="l">'+esc(h.name)+'</td></tr>'}).join('');
+    const rows=r.fin.map((no,k)=>{const h=r.horses.find(h=>h.no===no);if(!h)return '';return '<tr><td class="f'+(k<3?k+1:'')+'">'+(k+1)+'</td><td>'+esc(h.mark||'')+' '+esc(h.t??'')+'</td><td>'+(okai(h)?esc(h.ai[1]):'')+'</td><td>'+esc(bm.get(h.no)||'')+'</td><td>'+h.no+'</td><td>'+(Array.isArray(r.pop)&&r.pop[k]?r.pop[k]:'')+'</td><td class="l">'+esc(h.name)+(ak.has(h.no)?' <span class="ak-b">穴</span>':'')+'</td></tr>'}).join('');
     return '<section class="dashboard-card" id="rs'+idxOf(r)+'" style="margin-bottom:12px"><div class="dash-head"><h3><button class="ghost-btn" data-i="'+idxOf(r)+'" style="border:0;padding:0;font-size:15px;font-weight:800">'+r.no+'R '+esc(r.name)+'</button> '+(isRec(r)?'<span class="status" style="color:#087c6e;font-size:12px">おすすめ</span>':'')+'</h3><span class="muted">'+cond(r)+(r.time?' '+esc(r.time):'')+'</span></div><div class="scroll" style="max-height:none"><table class="restbl"><tr><th>着</th><th>指数</th><th>AI</th><th>血統</th><th>番</th><th>人気</th><th style="text-align:left">馬名</th></tr>'+rows+'</table></div>'+payHTML(r)+'</section>'}).join('')||'<p class="small-note">結果はまだありません。</p>';
   $('resBody').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openRace(DAY.races[+b.dataset.i]))
 }
