@@ -86,11 +86,9 @@ dialog{width:min(540px,calc(100% - 28px));padding:0;border:0;border-radius:12px;
 <h3>3. 印</h3><table>
 <tr><th>◎</th><td>総合指数の1位です。</td></tr>
 <tr><th>○ ▲ △</th><td>順に、2位、3位、4位以降の注意馬です。</td></tr></table>
-<h3>4. おすすめレース</h3>
-<ul><li>◎のレベルが高く、レース全体のおすすめ度も高いレース</li><li>◎がクラスの中で飛び抜けて高く、未勝利戦のダート、または1位と2位の差が大きいレース（「◎指数上位」と表示）</li></ul>
-<h3>5. 穴馬</h3>
+<h3>4. 穴馬</h3>
 <p>指数の割に人気が低いと見られる馬です。想定人気は、オッズが出る前の予想です。</p>
-<h3>6. 注意</h3>
+<h3>5. 注意</h3>
 <ul><li>掲載はその週の分だけです。</li><li>馬場の状態はデータを作った時点のものです。</li><li>新馬戦と障害レースは対象外です。</li><li>予想は的中や回収を保証しません。馬券の購入はご自身の判断で行ってください。</li></ul>
 </div></dialog>
 
@@ -127,7 +125,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
   const move=e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;const fromBody=body.contains(e.target);if(fromBody&&(body.scrollTop>0||dy<=0)){return}if(dy>0){sh.classList.add('drag');sh.style.transform='translateY('+dy+'px)';if(e.cancelable)e.preventDefault()}};
   const end=()=>{if(y0==null)return;const d=dy;y0=null;sh.classList.remove('drag');if(d>90)closeSheet();else sh.style.transform=''};
   sh.addEventListener('touchstart',start,{passive:true});sh.addEventListener('touchmove',move,{passive:false});sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end)})();
-$('qRec').onclick=()=>{const L=recList();openSheet('おすすめ '+L.length+'R',L.map(r=>{const h=hon(r);return '<button class="hero-pick" data-i="'+idxOf(r)+'">'+grade(r.grade)+'<span class="hero-copy"><b>'+esc(r.venue)+' '+r.no+'R <span class="time">'+esc(r.time||'')+'</span></b><p>◎'+h.no+' '+esc(h.name)+' ／ '+(r.rn===1?'◎指数上位':'◎Lv '+esc(r.rec))+'</p></span><span class="arrow">›</span></button>'}).join(''))};
+$('qRec').onclick=()=>{const L=recList();openSheet('おすすめ '+L.length+'R',L.map(r=>{const h=hon(r);return '<button class="hero-pick" data-i="'+idxOf(r)+'">'+grade(r.grade)+'<span class="hero-copy"><b>'+esc(r.venue)+' '+r.no+'R <span class="time">'+esc(r.time||'')+'</span></b><p>◎'+h.no+' '+esc(h.name)+'</p></span><span class="arrow">›</span></button>'}).join(''))};
 $('qHole').onclick=()=>{const L=holesOf();openSheet('穴馬 '+L.length+'頭',L.map(y=>'<button class="hero-pick" data-i="'+idxOf(y.r)+'"><span class="hole-tag '+(y.j?'major':'')+'">'+HOLE[y.j][0]+'</span><span class="hero-copy"><b>'+y.h.no+' '+esc(y.h.name)+'</b><p>'+esc(y.r.venue)+y.r.no+'R ／ 想定'+y.r.hole[y.j*2+1]+'番人気</p></span><span class="arrow">›</span></button>').join(''))};
 function raceRows(){
   const names=venues();if(!names.includes(venue))venue=names[0];
