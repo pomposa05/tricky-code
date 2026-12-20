@@ -76,7 +76,7 @@ dialog{width:min(540px,calc(100% - 28px));padding:0;border:0;border-radius:12px;
 <div class="panel"><div class="scroll" id="scroll" tabindex="0" aria-label="馬柱の横スクロール領域"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div><div class="foot"><span id="position">指数比較を表示中</span><div class="scroll-btns"><button id="prev" aria-label="左へスクロール">‹</button><button id="next" aria-label="右へスクロール">›</button></div></div></div>
 <p class="note">指数の背景色は、このレースの項目別の上位3頭です（同値は同順位）。「—」は未取得です。</p>
 </div></main>
-<main id="resScreen" class="screen" hidden><button class="ghost-btn back-btn" id="resBack">‹ レース一覧へ戻る</button><div class="navline"><h1 id="resTitle">結果一覧</h1></div><div id="resSum" class="small-note"></div><div class="switch" id="resVenues" style="margin:10px 0"></div><div id="resBody"></div><p class="small-note">着順と、予想時点の指数・印です。人気は確定した人気順です。</p></main>
+<main id="resScreen" class="screen" hidden><button class="ghost-btn back-btn" id="resBack">‹ レース一覧へ戻る</button><div class="navline"><h1 id="resTitle">結果一覧</h1></div><div id="resSum" class="small-note"></div><div class="switch" id="resDates" style="margin:10px 0 0" hidden></div><div class="switch" id="resVenues" style="margin:10px 0"></div><div id="resBody"></div><p class="small-note">着順と、予想時点の指数・印です。人気は確定した人気順です。</p></main>
 <div id="sheetBg" hidden></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" hidden><div class="sh-top" id="shTop"><div class="sh-grip"></div><div class="sh-head"><h2 id="shTitle"></h2><button id="shClose" type="button" aria-label="閉じる">×</button></div></div><div class="sh-body" id="shBody"></div></div>
 <dialog id="detail"><header><h2 id="detailTitle"></h2><button id="close" aria-label="閉じる">×</button></header><div id="detailContent" class="details"></div></dialog>
@@ -151,7 +151,7 @@ function dates(){const el=$('dates');el.hidden=ALL.length<2;el.innerHTML=ALL.map
 const hasRes=d=>d.races.some(r=>Array.isArray(r.fin)&&r.horses.length);
 const PAYN=[['tan','単勝'],['fuku','複勝'],['waku','枠連'],['uma','馬連'],['wide','ワイド'],['utan','馬単'],['s3','3連複'],['s3t','3連単']];
 function payHTML(r){const p=r.pay;if(!p)return '';const y=n=>Number(n).toLocaleString('ja-JP')+'円';return '<details class="pay"><summary>払戻</summary><table class="paytbl">'+PAYN.filter(([k])=>p[k]&&p[k].length).map(([k,n])=>'<tr><th>'+n+'</th><td>'+p[k].map(a=>'<div><span class="pc">'+esc(String(a[0]).replace(/-/g,k==='utan'||k==='s3t'?'→':'-'))+'</span><b>'+y(a[1])+'</b></div>').join('')+'</td></tr>').join('')+'</table></details>'}
-let RV='';
+let RV='',RONLY=false;
 function showRes(){$('homeScreen').hidden=true;$('raceScreen').hidden=true;$('resScreen').hidden=false;drawRes();scrollTo(0,0)}
 function drawRes(){
   const R=DAY.races.filter(r=>Array.isArray(r.fin)&&r.horses.length),names=[...new Set(R.map(r=>r.venue))];if(!names.includes(RV))RV=names[0];
@@ -159,6 +159,7 @@ function drawRes(){
   const ok=r=>Array.isArray(r.res)&&r.res.length>=3,hd=R.filter(r=>ok(r)&&hon(r)),h3=hd.filter(r=>r.res.includes(+hon(r).no)).length,h1=hd.filter(r=>r.res[0]===+hon(r).no).length;
   const K=R.filter(r=>ok(r)&&akOf(r)),k3=K.filter(r=>r.res.includes(+akOf(r).no)).length,k1=K.filter(r=>r.res[0]===+akOf(r).no).length;
   $('resSum').innerHTML='';
+  const rd=$('resDates');rd.hidden=!RONLY||ALL.length<2;if(!rd.hidden){rd.innerHTML=ALL.map(d=>'<button data-d="'+d.date+'" class="'+(d===DAY?'active':'')+'">'+(+d.date.slice(5,7))+'/'+(+d.date.slice(8))+'（'+WD[wdOf(d.date)]+'）</button>').join('');rd.querySelectorAll('button').forEach(x=>x.onclick=()=>{DAY=ALL.find(d=>d.date===x.dataset.d);drawRes();scrollTo(0,0)})}
   venueButtons($('resVenues'),RV,v=>{RV=v;drawRes();scrollTo(0,0)});
   const MK=['◎','○','▲','△','△'];
       $('resBody').innerHTML=R.filter(r=>r.venue===RV).sort((a,b)=>a.no-b.no).map(r=>{
@@ -166,7 +167,7 @@ function drawRes(){
     const bm=new Map(r.horses.filter(h=>num(h.b)!=null).sort((a,b)=>num(b.b)-num(a.b)||a.no-b.no).slice(0,5).map((h,k)=>[h.no,MK[k]]));
     const rows=r.fin.map((no,k)=>{const h=r.horses.find(h=>h.no===no);if(!h)return '';return '<tr><td class="f'+(k<3?k+1:'')+'">'+(k+1)+'</td><td>'+esc(h.mark||'')+' '+esc(h.t??'')+'</td><td>'+(okai(h)?esc(h.ai[1]):'')+'</td><td>'+esc(bm.get(h.no)||'')+'</td><td>'+h.no+'</td><td>'+(Array.isArray(r.pop)&&r.pop[k]?r.pop[k]:'')+'</td><td class="l">'+esc(h.name)+(ak.has(h.no)?' <span class="ak-b">穴</span>':'')+'</td></tr>'}).join('');
     return '<section class="dashboard-card" id="rs'+idxOf(r)+'" style="margin-bottom:12px"><div class="dash-head"><h3><button class="ghost-btn" data-i="'+idxOf(r)+'" style="border:0;padding:0;font-size:15px;font-weight:800">'+r.no+'R '+esc(r.name)+'</button> '+(isRec(r)?'<span class="status" style="color:#087c6e;font-size:12px">おすすめ</span>':'')+'</h3><span class="muted">'+cond(r)+(r.time?' '+esc(r.time):'')+'</span></div><div class="scroll" style="max-height:none"><table class="restbl"><tr><th>着</th><th>指数</th><th>AI</th><th>血統</th><th>番</th><th>人気</th><th style="text-align:left">馬名</th></tr>'+rows+'</table></div>'+payHTML(r)+'</section>'}).join('')||'<p class="small-note">結果はまだありません。</p>';
-  $('resBody').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openRace(DAY.races[+b.dataset.i]))
+  $('resBody').querySelectorAll('[data-i]').forEach(b=>{if(RONLY){b.disabled=true;b.style.opacity='1';b.style.color='inherit';b.style.cursor='default'}else b.onclick=()=>openRace(DAY.races[+b.dataset.i])})
 }
 $('resBtn').onclick=showRes;$('resBack').onclick=home;
 function soon(){
@@ -268,7 +269,9 @@ $('help').onclick=()=>$('manual').showModal();$('manClose').onclick=()=>$('manua
 $('top5').onclick=()=>{const L=DAY.races.filter(live).flatMap(r=>r.horses.filter(h=>num(h.t)!=null).map(h=>({r,h,v:num(h.t)}))).sort((a,b)=>b.v-a.v);const top=L.filter(x=>x.v>=L[Math.min(4,L.length-1)].v);
   openSheet('この日のTOP5（総合）','<p class="small-note" style="margin:10px 14px 4px">総合指数の高い順です。レース内の評価を含み、レースをまたいだ力の比較ではありません。</p>'+top.map(x=>'<button class="hero-pick" data-i="'+idxOf(x.r)+'"><span class="grade '+(x.r.grade||'')+'">'+esc(x.r.grade||'-')+'</span><span class="hero-copy"><b>'+esc(x.r.venue)+x.r.no+'R '+x.h.no+' '+esc(x.h.name)+'</b><p>総合 '+x.h.t+'</p></span></button>').join(''))};
 fetch('published.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{ALL=(j.days||[]).filter(d=>d.races&&d.races.length);if(!ALL.length){$('msg').textContent='公開しているレースはありません。';return}
-  const t=new Date(Date.now()+9*36e5).toISOString().slice(0,10);DAY=ALL.find(d=>d.date===t)||ALL[0];home()}).catch(()=>{$('msg').textContent='読み込めませんでした。'});
+  const t=new Date(Date.now()+9*36e5).toISOString().slice(0,10);DAY=ALL.find(d=>d.date===t)||ALL[0];
+  RONLY=ALL.every(d=>d.races.filter(live).length&&d.races.filter(live).every(r=>Array.isArray(r.fin)));
+  if(RONLY){if(!ALL.some(d=>d.date===t))DAY=ALL[ALL.length-1];$('resBack').hidden=true;showRes();$('msg').hidden=true}else home()}).catch(()=>{$('msg').textContent='読み込めませんでした。'});
 
 </script>
 </body>
