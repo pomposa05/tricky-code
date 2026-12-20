@@ -104,9 +104,9 @@ const grade=g=>/^[SABCDE]$/.test(g||'')?'<span class="grade '+g+'">'+g+'</span>'
 const star=r=>r.ai&&r.ai.s!=null?'<span class="star-count">★'+Math.min(5,Math.max(1,Math.round(+r.ai.s)||1))+'</span>':'<span></span>';
 const isRec=r=>/^[SA]$/.test(r.rec||'')||r.rn===1;
 const hon=r=>r.horses.find(h=>h.mark==='◎');
-const AKMIN=7;
-const ak3=r=>r.horses.filter(h=>okai(h)&&num(h.ai[2])!=null&&Number.isInteger(h.pp)&&h.pp>=AKMIN&&h.pp<100).sort((a,b)=>num(b.ai[2])-num(a.ai[2])).slice(0,3);
-const akOf=r=>{const L=r.horses.filter(h=>okai(h)&&num(h.ai[2])!=null&&Number.isInteger(h.pp)&&h.pp>=AKMIN&&h.pp<100).sort((a,b)=>num(b.ai[2])-num(a.ai[2]));return L[0]||null};
+const akmin=r=>{const n=r.horses.length;return n<=12?n-Math.round(n*0.4)+1:7};
+const ak3=r=>r.horses.filter(h=>okai(h)&&num(h.ai[2])!=null&&Number.isInteger(h.pp)&&h.pp>=akmin(r)&&h.pp<100).sort((a,b)=>num(b.ai[2])-num(a.ai[2])).slice(0,r.horses.length<=10?1:r.horses.length<=12?2:3);
+const akOf=r=>{const L=r.horses.filter(h=>okai(h)&&num(h.ai[2])!=null&&Number.isInteger(h.pp)&&h.pp>=akmin(r)&&h.pp<100).sort((a,b)=>num(b.ai[2])-num(a.ai[2]));return L[0]||null};
 const HOLE=[['穴','推奨穴馬'],['大穴','大穴候補']];
 const venues=()=>[...new Set(DAY.races.map(r=>r.venue))];
 const idxOf=r=>DAY.races.indexOf(r);
