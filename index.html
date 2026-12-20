@@ -36,7 +36,7 @@ dialog{width:min(540px,calc(100% - 28px));padding:0;border:0;border-radius:12px;
 #sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:640px;max-height:80vh;max-height:80dvh;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -8px 40px #102d3840;z-index:61;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .22s ease;overscroll-behavior:contain}#sheet.open{transform:translateY(0)}#sheet.drag{transition:none}
 .sh-top{touch-action:none;flex-shrink:0}.sh-grip{width:40px;height:4px;border-radius:2px;background:#c3d0d0;margin:8px auto 2px}.sh-head{display:flex;align-items:center;justify-content:space-between;padding:4px 14px 8px;border-bottom:1px solid var(--line)}.sh-head h2{margin:0;font-size:16px}.sh-head button{border:1px solid #cbd7d7;background:#fff;border-radius:6px;font-size:20px;line-height:1;padding:3px 10px;color:#4c6166}
 .sh-body{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;flex:1;min-height:0;padding-bottom:max(10px,env(safe-area-inset-bottom))}.sh-body .hero-pick{padding:11px 14px;border-bottom:1px solid var(--line)}.sh-body .hero-pick:last-child{border-bottom:0}.sh-body .hero-pick .grade{width:40px;height:40px;font-size:22px}.sh-body .hero-copy b{font-size:16px}.sh-body .hero-copy p{margin:3px 0 0}
-</style>
+.metric-grid .mrank{display:block;font-size:13px;font-weight:800;color:#5b6b70;margin-top:3px}.metric-grid .mrank.first{color:#1f6f50}.metric-grid .mrank small{display:inline;font-weight:500;font-size:11px;color:#8a979b}</style>
 </head>
 <body>
 <header class="top"><div class="top-inner"><button class="top-label" id="help">説明書</button></div></header>
@@ -218,8 +218,9 @@ function draw(){
   PCOLS.forEach((n,i)=>{const th=document.createElement('th');th.className='pasthead';th.textContent=n;if(i===0)th.id='historyStart';head.append(th)});
   $('sort').value=key;updateScroll();$('direction').textContent=dir===-1?'降順 ▼':'昇順 ▲'
 }
-function detail(h){const f=(n,v)=>'<div><small>'+n+'</small><b>'+(v==null?'—':v.toFixed(1))+'</b></div>';
-  modal(h.no+'番 '+h.name,'<p class="detail-meta">'+esc(h.mark||'')+'　'+esc(h.sa||'—')+'　'+esc(h.jk||'—')+'　'+(h.wt==null?'—':h.wt+'kg')+(h.k?'　脚質 '+esc(h.k):'')+'</p><div class="metric-grid">'+f('総合',num(h.t))+f('AI',okai(h)?num(h.ai[2]):null)+f('能力',num(h.a))+f('血統',num(h.b)===0?null:num(h.b))+'</div><section class="detail-history"><h3>過去5走</h3>'+Array.from({length:5},(_,i)=>'<div class="detail-race"><div class="past-date">'+PCOLS[i]+'</div>'+pastHTML((h.pr||[])[i])+'</div>').join('')+'</section>')}
+function detail(h){const hs=(current&&current.horses)||[],rk=(get,v)=>{if(v==null)return '';const L=hs.map(get).filter(x=>x!=null&&isFinite(x));if(!L.length)return '';return '<span class="mrank'+((1+L.filter(x=>x>v).length)<=3?' first':'')+'">'+(1+L.filter(x=>x>v).length)+'位 <small>/ '+L.length+'頭</small></em>'};
+  const f=(n,v,g)=>'<div><small>'+n+'</small><b>'+(v==null?'—':v.toFixed(1))+'</b>'+(g?rk(g,v):'')+'</div>';
+  modal(h.no+'番 '+h.name,'<p class="detail-meta">'+esc(h.mark||'')+'　'+esc(h.sa||'—')+'　'+esc(h.jk||'—')+'　'+(h.wt==null?'—':h.wt+'kg')+(h.k?'　脚質 '+esc(h.k):'')+'</p><div class="metric-grid">'+f('総合',num(h.t),x=>num(x.t))+f('AI',okai(h)?num(h.ai[2]):null,x=>okai(x)?num(x.ai[2]):null)+f('能力',num(h.a),x=>num(x.a))+f('血統',num(h.b)===0?null:num(h.b),x=>num(x.b)===0?null:num(x.b))+'</div><section class="detail-history"><h3>過去5走</h3>'+Array.from({length:5},(_,i)=>'<div class="detail-race"><div class="past-date">'+PCOLS[i]+'</div>'+pastHTML((h.pr||[])[i])+'</div>').join('')+'</section>')}
 let chartRace=null;
 function drawChart(){
   const cb0=$('chartBody');if(chartRace!==current){cb0.style.minHeight='';chartRace=current}else cb0.style.minHeight=cb0.offsetHeight+'px';
