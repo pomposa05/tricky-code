@@ -1,0 +1,2898 @@
+{
+  "schema_version": "arima_delta_v2",
+  "as_of_jst": "2026-12-22（20:35公開記事まで確認）",
+  "race": "有馬記念2026",
+  "apply_mode": "merge_by_id_only",
+  "base_files": [
+    "arima2026_scoring_data.json",
+    "arima2026_horse_news.json"
+  ],
+  "instructions": "horse_patchはid単位で追加。race_idsからshared_racesを参照。既存の指数・点数・順序・元データを上書きしない。override_previousのみ古い記述と置換。source IDはadd_で始まる。空欄はnull。事実・陣営見解・計算・仮説を別表示。",
+  "sources": {
+    "add_goliath_work": {
+      "title": "12月22日外国馬調教状況",
+      "url": "https://jra.jp/news/202612/122202.html",
+      "publisher": "JRA",
+      "date": "2026-12-22",
+      "checked": "2026-12-22"
+    },
+    "add_goliath_clock": {
+      "title": "ゴリアット最終追い切り時計",
+      "url": "https://umanity.jp/racedata/race_newsdet.php?nid=11884755",
+      "publisher": "サンケイスポーツ／ウマニティ",
+      "date": "2026-12-22",
+      "checked": "2026-12-22"
+    },
+    "add_sanspo_late": {
+      "title": "12月22日栗東・美浦の調整状況（20:35）",
+      "url": "https://umanity.jp/racedata/race_newsdet.php?nid=11884787",
+      "publisher": "サンケイスポーツ／ウマニティ",
+      "date": "2026-12-22",
+      "checked": "2026-12-22"
+    },
+    "add_reg_work3y": {
+      "title": "レガレイラの日曜追い・3年比較",
+      "url": "https://app.jra-van.jp/PCWeb/Article0003.do?arg1=A001&id=202612200000986&service=web",
+      "publisher": "日刊スポーツ／JRA-VAN",
+      "date": "2026-12-20",
+      "checked": "2026-12-22"
+    },
+    "add_track": {
+      "title": "12月21日中山芝の現地取材",
+      "url": "https://www.nikkansports.com/keiba/news/202612210001055.html",
+      "publisher": "日刊スポーツ",
+      "date": "2026-12-21",
+      "checked": "2026-12-22"
+    },
+    "add_track12": {
+      "title": "12月20日中山12R（不良）",
+      "url": "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde1006202605061220261220/12",
+      "publisher": "JRA",
+      "date": "2026-12-20",
+      "checked": "2026-12-22"
+    },
+    "add_gate": {
+      "title": "有馬記念出馬表公開日",
+      "url": "https://www.jra.go.jp/keiba/g1/arima/syutsuba.html",
+      "publisher": "JRA",
+      "date": null,
+      "checked": "2026-12-22"
+    },
+    "add_steps": {
+      "title": "ステップレース別成績",
+      "url": "https://umanity.jp/racedata/race_newsdet.php?nid=11884654",
+      "publisher": "ウマニティ",
+      "date": "2026-12-22",
+      "checked": "2026-12-22"
+    },
+    "add_goliath_runs": {
+      "title": "ゴリアット競走馬情報",
+      "url": "https://app.jra.jp/JRADB/accessU.html?CNAME=sj01ude002020190005/B0",
+      "publisher": "JRA",
+      "date": null,
+      "checked": "2026-12-22"
+    },
+    "add_spring_rt": {
+      "title": "2026年5月G1レーティング",
+      "url": "https://www.jra.go.jp/datafile/ranking/jyusyo/2026/05-g1.html",
+      "publisher": "JRA",
+      "date": null,
+      "checked": "2026-12-22"
+    },
+    "add_takara_rt": {
+      "title": "2026年6月G1レーティング",
+      "url": "https://www.jra.go.jp/datafile/ranking/jyusyo/2026/06-g1.html",
+      "publisher": "JRA",
+      "date": null,
+      "checked": "2026-12-22"
+    },
+    "add_arc": {
+      "title": "2026凱旋門賞結果・関係者コメント",
+      "url": "https://www.jra.go.jp/keiba/overseas/race/2026arc/kaiko.html",
+      "publisher": "JRA",
+      "date": "2026-10-04",
+      "checked": "2026-12-22"
+    },
+    "add_history_index": {
+      "title": "有馬記念（過去G1成績）",
+      "url": "https://www.jra.go.jp/datafile/seiseki/g1/arima/index.html",
+      "publisher": "JRA",
+      "date": null,
+      "checked": "2026-12-22"
+    },
+    "add_arima2025": {
+      "title": "2025年有馬記念公式結果",
+      "url": "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde1006202505081120251228/24",
+      "publisher": "JRA",
+      "date": null,
+      "checked": "2026-12-22"
+    },
+    "add_arima2024": {
+      "title": "2024年有馬記念公式結果",
+      "url": "https://www.jra.go.jp/datafile/seiseki/g1/arima/result/arima2024.html",
+      "publisher": "JRA",
+      "date": null,
+      "checked": "2026-12-22"
+    },
+    "add_arima2023": {
+      "title": "2023年有馬記念公式結果",
+      "url": "https://www.jra.go.jp/datafile/seiseki/g1/arima/result/arima2023.html",
+      "publisher": "JRA",
+      "date": null,
+      "checked": "2026-12-22"
+    },
+    "add_arima2022": {
+      "title": "2022年有馬記念公式結果",
+      "url": "https://www.jra.go.jp/datafile/seiseki/g1/arima/result/arima2022.html",
+      "publisher": "JRA",
+      "date": null,
+      "checked": "2026-12-22"
+    },
+    "add_arima2021": {
+      "title": "2021年有馬記念公式結果",
+      "url": "https://www.jra.go.jp/datafile/seiseki/g1/arima/result/arima2021.html",
+      "publisher": "JRA",
+      "date": null,
+      "checked": "2026-12-22"
+    },
+    "add_arima2020": {
+      "title": "2020年有馬記念公式結果",
+      "url": "https://www.jra.go.jp/datafile/seiseki/g1/arima/result/arima2020.html",
+      "publisher": "JRA",
+      "date": null,
+      "checked": "2026-12-22"
+    },
+    "add_arima2019": {
+      "title": "2019年有馬記念公式結果",
+      "url": "https://www.jra.go.jp/datafile/seiseki/g1/arima/result/arima2019.html",
+      "publisher": "JRA",
+      "date": null,
+      "checked": "2026-12-22"
+    },
+    "add_arima2018": {
+      "title": "2018年有馬記念公式結果",
+      "url": "https://www.jra.go.jp/datafile/seiseki/g1/arima/result/arima2018.html",
+      "publisher": "JRA",
+      "date": null,
+      "checked": "2026-12-22"
+    },
+    "add_arima2017": {
+      "title": "2017年有馬記念公式結果",
+      "url": "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde1006201705081120171224/BB",
+      "publisher": "JRA",
+      "date": null,
+      "checked": "2026-12-22"
+    },
+    "add_arima2016": {
+      "title": "2016年有馬記念公式結果",
+      "url": "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde1006201605091020161225/2F",
+      "publisher": "JRA",
+      "date": null,
+      "checked": "2026-12-22"
+    },
+    "add_jc26": {
+      "title": "ジャパンカップ公式結果",
+      "url": "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde1005202605081220261129/D8",
+      "publisher": "JRA",
+      "date": "2026-11-29",
+      "checked": "2026-12-22"
+    },
+    "add_arima25": {
+      "title": "有馬記念公式結果",
+      "url": "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde1006202505081120251228/24",
+      "publisher": "JRA",
+      "date": "2025-12-28",
+      "checked": "2026-12-22"
+    },
+    "add_arima24": {
+      "title": "有馬記念公式結果",
+      "url": "https://www.jra.go.jp/datafile/seiseki/g1/arima/result/arima2024.html",
+      "publisher": "JRA",
+      "date": "2024-12-22",
+      "checked": "2026-12-22"
+    },
+    "add_akiten26": {
+      "title": "天皇賞（秋）公式結果",
+      "url": "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde1005202604111120261101/41",
+      "publisher": "JRA",
+      "date": "2026-11-01",
+      "checked": "2026-12-22"
+    },
+    "add_takara26": {
+      "title": "宝塚記念公式結果",
+      "url": "https://www.jra.go.jp/datafile/seiseki/g1/takara/result/takara2026.html",
+      "publisher": "JRA",
+      "date": "2026-06-14",
+      "checked": "2026-12-22"
+    },
+    "add_kikka26": {
+      "title": "菊花賞公式結果",
+      "url": "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde1008202604091120261025/D4",
+      "publisher": "JRA",
+      "date": "2026-10-25",
+      "checked": "2026-12-22"
+    },
+    "add_haruten26": {
+      "title": "天皇賞（春）公式結果",
+      "url": "https://www.jra.go.jp/datafile/seiseki/g1/haruten/result/haruten2026.html",
+      "publisher": "JRA",
+      "date": "2026-05-03",
+      "checked": "2026-12-22"
+    },
+    "add_osaka26": {
+      "title": "大阪杯公式結果",
+      "url": "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde0109202602041120260405/BE",
+      "publisher": "JRA",
+      "date": "2026-04-05",
+      "checked": "2026-12-22"
+    },
+    "add_kyoto26": {
+      "title": "京都大賞典公式結果",
+      "url": "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde0108202604021120261004/5F",
+      "publisher": "JRA",
+      "date": "2026-10-04",
+      "checked": "2026-12-22"
+    },
+    "add_arg26": {
+      "title": "アルゼンチン共和国杯公式結果",
+      "url": "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde1005202605021120261108/00",
+      "publisher": "JRA",
+      "date": "2026-11-08",
+      "checked": "2026-12-22"
+    },
+    "add_eliza26": {
+      "title": "エリザベス女王杯公式結果",
+      "url": "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde0108202605041120261115/08",
+      "publisher": "JRA",
+      "date": "2026-11-15",
+      "checked": "2026-12-22"
+    },
+    "add_derby26": {
+      "title": "日本ダービー公式結果",
+      "url": "https://www.jra.go.jp/datafile/seiseki/g1/derby/result/derby2026.html",
+      "publisher": "JRA",
+      "date": "2026-05-31",
+      "checked": "2026-12-22"
+    },
+    "add_satsuki26": {
+      "title": "皐月賞公式結果",
+      "url": "https://www.jra.go.jp/datafile/seiseki/g1/satsuki/result/satsuki2026.html",
+      "publisher": "JRA",
+      "date": "2026-04-19",
+      "checked": "2026-12-22"
+    },
+    "add_allcomer26": {
+      "title": "オールカマー公式結果",
+      "url": "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde1006202604061120260920/71",
+      "publisher": "JRA",
+      "date": "2026-09-20",
+      "checked": "2026-12-22"
+    }
+  },
+  "historical_arima_laps": [
+    {
+      "year": 2025,
+      "winner": "ミュージアムマイル",
+      "horse_no": 4,
+      "winner_c4": 11,
+      "winner_last3f": 34.6,
+      "ground": "良",
+      "winning_time_sec": 151.5,
+      "laps_sec": [
+        6.9,
+        11,
+        11.8,
+        12.2,
+        12.1,
+        12.6,
+        12.4,
+        12,
+        12.6,
+        12.3,
+        11.9,
+        11.6,
+        12.1
+      ],
+      "segment_m": [
+        100,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "first_1100_sec": 66.6,
+      "mid_400_sec": 24.4,
+      "last_1000_sec": 60.5,
+      "race_last3f_sec": 35.6,
+      "source": "add_arima2025"
+    },
+    {
+      "year": 2024,
+      "winner": "レガレイラ",
+      "horse_no": 8,
+      "winner_c4": 3,
+      "winner_last3f": 34.9,
+      "ground": "良",
+      "winning_time_sec": 151.8,
+      "laps_sec": [
+        6.8,
+        11.7,
+        12.9,
+        12.4,
+        12.4,
+        13.3,
+        12.4,
+        12,
+        11.3,
+        11.4,
+        11.6,
+        11.5,
+        12.1
+      ],
+      "segment_m": [
+        100,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "first_1100_sec": 69.5,
+      "mid_400_sec": 24.4,
+      "last_1000_sec": 57.9,
+      "race_last3f_sec": 35.2,
+      "source": "add_arima2024"
+    },
+    {
+      "year": 2023,
+      "winner": "ドウデュース",
+      "horse_no": 5,
+      "winner_c4": 3,
+      "winner_last3f": 34.3,
+      "ground": "良",
+      "winning_time_sec": 150.9,
+      "laps_sec": [
+        7,
+        11.3,
+        11.9,
+        12,
+        12,
+        12.2,
+        12.5,
+        11.9,
+        12.2,
+        12,
+        12,
+        11.7,
+        12.2
+      ],
+      "segment_m": [
+        100,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "first_1100_sec": 66.4,
+      "mid_400_sec": 24.4,
+      "last_1000_sec": 60.1,
+      "race_last3f_sec": 35.9,
+      "source": "add_arima2023"
+    },
+    {
+      "year": 2022,
+      "winner": "イクイノックス",
+      "horse_no": 9,
+      "winner_c4": 3,
+      "winner_last3f": 35.4,
+      "ground": "良",
+      "winning_time_sec": 152.4,
+      "laps_sec": [
+        7,
+        11.3,
+        11.7,
+        12.1,
+        12.5,
+        13.1,
+        12.7,
+        12.4,
+        11.8,
+        11.9,
+        12.2,
+        11.4,
+        12.3
+      ],
+      "segment_m": [
+        100,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "first_1100_sec": 67.7,
+      "mid_400_sec": 25.1,
+      "last_1000_sec": 59.6,
+      "race_last3f_sec": 35.9,
+      "source": "add_arima2022"
+    },
+    {
+      "year": 2021,
+      "winner": "エフフォーリア",
+      "horse_no": 10,
+      "winner_c4": 5,
+      "winner_last3f": 35.9,
+      "ground": "良",
+      "winning_time_sec": 152.0,
+      "laps_sec": [
+        6.9,
+        11.3,
+        11.6,
+        11.5,
+        11.9,
+        12.5,
+        12.6,
+        12.2,
+        12.4,
+        12.4,
+        12.2,
+        12,
+        12.5
+      ],
+      "segment_m": [
+        100,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "first_1100_sec": 65.7,
+      "mid_400_sec": 24.8,
+      "last_1000_sec": 61.5,
+      "race_last3f_sec": 36.7,
+      "source": "add_arima2021"
+    },
+    {
+      "year": 2020,
+      "winner": "クロノジェネシス",
+      "horse_no": 9,
+      "winner_c4": 3,
+      "winner_last3f": 36.2,
+      "ground": "良",
+      "winning_time_sec": 155.0,
+      "laps_sec": [
+        6.8,
+        11.8,
+        12.2,
+        12.5,
+        12.5,
+        12.8,
+        12.9,
+        12.8,
+        11.8,
+        12.3,
+        12.1,
+        11.9,
+        12.6
+      ],
+      "segment_m": [
+        100,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "first_1100_sec": 68.6,
+      "mid_400_sec": 25.7,
+      "last_1000_sec": 60.7,
+      "race_last3f_sec": 36.6,
+      "source": "add_arima2020"
+    },
+    {
+      "year": 2019,
+      "winner": "リスグラシュー",
+      "horse_no": 6,
+      "winner_c4": 9,
+      "winner_last3f": 34.7,
+      "ground": "良",
+      "winning_time_sec": 150.5,
+      "laps_sec": [
+        6.9,
+        11.1,
+        11.4,
+        11.4,
+        11.5,
+        12.2,
+        12.3,
+        12.1,
+        11.7,
+        12.3,
+        13.4,
+        12.2,
+        12
+      ],
+      "segment_m": [
+        100,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "first_1100_sec": 64.5,
+      "mid_400_sec": 24.4,
+      "last_1000_sec": 61.6,
+      "race_last3f_sec": 37.6,
+      "source": "add_arima2019"
+    },
+    {
+      "year": 2018,
+      "winner": "ブラストワンピース",
+      "horse_no": 8,
+      "winner_c4": 4,
+      "winner_last3f": 35.7,
+      "ground": "稍重",
+      "winning_time_sec": 152.2,
+      "laps_sec": [
+        6.8,
+        11.6,
+        11.8,
+        11.9,
+        12.2,
+        12.8,
+        12.6,
+        12.2,
+        11.6,
+        11.8,
+        11.8,
+        12.2,
+        12.9
+      ],
+      "segment_m": [
+        100,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "first_1100_sec": 67.1,
+      "mid_400_sec": 24.8,
+      "last_1000_sec": 60.3,
+      "race_last3f_sec": 36.9,
+      "source": "add_arima2018"
+    },
+    {
+      "year": 2017,
+      "winner": "キタサンブラック",
+      "horse_no": 2,
+      "winner_c4": 1,
+      "winner_last3f": 35.2,
+      "ground": "良",
+      "winning_time_sec": 153.6,
+      "laps_sec": [
+        6.8,
+        11.6,
+        11.9,
+        12.2,
+        12.3,
+        13.3,
+        13.2,
+        12.8,
+        12.2,
+        12.1,
+        11.7,
+        11.2,
+        12.3
+      ],
+      "segment_m": [
+        100,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "first_1100_sec": 68.1,
+      "mid_400_sec": 26.0,
+      "last_1000_sec": 59.5,
+      "race_last3f_sec": 35.2,
+      "source": "add_arima2017"
+    },
+    {
+      "year": 2016,
+      "winner": "サトノダイヤモンド",
+      "horse_no": 11,
+      "winner_c4": 3,
+      "winner_last3f": 35.5,
+      "ground": "良",
+      "winning_time_sec": 152.6,
+      "laps_sec": [
+        6.8,
+        11.3,
+        12,
+        11.9,
+        12.1,
+        13.4,
+        12.8,
+        12.9,
+        11.8,
+        11.7,
+        12.1,
+        11.7,
+        12.1
+      ],
+      "segment_m": [
+        100,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "first_1100_sec": 67.5,
+      "mid_400_sec": 25.7,
+      "last_1000_sec": 59.4,
+      "race_last3f_sec": 35.9,
+      "source": "add_arima2016"
+    }
+  ],
+  "historical_summary": {
+    "sample": "2016-2025年10開催",
+    "winner_c4_top5": 8,
+    "winner_c4_10_or_later": 1,
+    "winner_c4_median": 3.0,
+    "earliest_1100_range_sec": [
+      64.5,
+      69.5
+    ],
+    "last_1000_range_sec": [
+      57.9,
+      61.6
+    ],
+    "note": "勝馬10例の記述統計。4角順位別の勝率ではない。最初の区間は100m。"
+  },
+  "shared_races": {
+    "jc26": {
+      "name": "ジャパンカップ",
+      "date": "2026-11-29",
+      "course": "東京",
+      "distance_m": 2400,
+      "ground": "良",
+      "field": 18,
+      "winner": "オンブズマン",
+      "winning_time_sec": 142.7,
+      "laps_sec": [
+        12.5,
+        11.1,
+        11.6,
+        11.8,
+        11.9,
+        12.1,
+        12.1,
+        12,
+        11.7,
+        12,
+        12.1,
+        11.8
+      ],
+      "segment_m": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "race_last3f_sec": 35.9,
+      "source_ids": [
+        "add_jc26"
+      ],
+      "participants": [
+        {
+          "horse_id": "danon",
+          "finish": 3,
+          "time_sec": 143.1,
+          "behind_winner_sec": 0.4,
+          "c4": 13,
+          "positions_gained_from_c4": 10,
+          "last3f_sec": 34,
+          "relative_last3f_sec": -1.9,
+          "race_rating": 124,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "masq",
+          "finish": 4,
+          "time_sec": 143.2,
+          "behind_winner_sec": 0.5,
+          "c4": 5,
+          "positions_gained_from_c4": 1,
+          "last3f_sec": 35.1,
+          "relative_last3f_sec": -0.8,
+          "race_rating": 123,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "croix",
+          "finish": 5,
+          "time_sec": 143.2,
+          "behind_winner_sec": 0.5,
+          "c4": 3,
+          "positions_gained_from_c4": -2,
+          "last3f_sec": 35.4,
+          "relative_last3f_sec": -0.5,
+          "race_rating": 122,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "goliath",
+          "finish": 6,
+          "time_sec": 143.3,
+          "behind_winner_sec": 0.6,
+          "c4": 9,
+          "positions_gained_from_c4": 3,
+          "last3f_sec": 34.8,
+          "relative_last3f_sec": -1.1,
+          "race_rating": 121,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "tagano",
+          "finish": 7,
+          "time_sec": 143.5,
+          "behind_winner_sec": 0.8,
+          "c4": 7,
+          "positions_gained_from_c4": 0,
+          "last3f_sec": 35.2,
+          "relative_last3f_sec": -0.7,
+          "race_rating": 119,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "hedentor",
+          "finish": 8,
+          "time_sec": 143.5,
+          "behind_winner_sec": 0.8,
+          "c4": 11,
+          "positions_gained_from_c4": 3,
+          "last3f_sec": 34.6,
+          "relative_last3f_sec": -1.3,
+          "race_rating": 119,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "tabaru",
+          "finish": 11,
+          "time_sec": 144.1,
+          "behind_winner_sec": 1.4,
+          "c4": 2,
+          "positions_gained_from_c4": -9,
+          "last3f_sec": 36.4,
+          "relative_last3f_sec": 0.5,
+          "race_rating": 113,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "wert",
+          "finish": 14,
+          "time_sec": 144.8,
+          "behind_winner_sec": 2.1,
+          "c4": 15,
+          "positions_gained_from_c4": 1,
+          "last3f_sec": 35.4,
+          "relative_last3f_sec": -0.5,
+          "race_rating": 108,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "cosmo",
+          "finish": 15,
+          "time_sec": 144.9,
+          "behind_winner_sec": 2.2,
+          "c4": 1,
+          "positions_gained_from_c4": -14,
+          "last3f_sec": 38.1,
+          "relative_last3f_sec": 2.2,
+          "race_rating": 107,
+          "carried_kg": 58
+        }
+      ]
+    },
+    "arima25": {
+      "name": "有馬記念",
+      "date": "2025-12-28",
+      "course": "中山",
+      "distance_m": 2500,
+      "ground": "良",
+      "field": 16,
+      "winner": "ミュージアムマイル",
+      "winning_time_sec": 151.5,
+      "laps_sec": [
+        6.9,
+        11,
+        11.8,
+        12.2,
+        12.1,
+        12.6,
+        12.4,
+        12,
+        12.6,
+        12.3,
+        11.9,
+        11.6,
+        12.1
+      ],
+      "segment_m": [
+        100,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "race_last3f_sec": 35.6,
+      "source_ids": [
+        "add_arima25"
+      ],
+      "participants": [
+        {
+          "horse_id": "cosmo",
+          "finish": 2,
+          "time_sec": 151.6,
+          "behind_winner_sec": 0.1,
+          "c4": 2,
+          "positions_gained_from_c4": 0,
+          "last3f_sec": 35.5,
+          "relative_last3f_sec": -0.1,
+          "race_rating": 119,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "danon",
+          "finish": 3,
+          "time_sec": 151.6,
+          "behind_winner_sec": 0.1,
+          "c4": 7,
+          "positions_gained_from_c4": 4,
+          "last3f_sec": 35,
+          "relative_last3f_sec": -0.6,
+          "race_rating": 119,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "regaleira",
+          "finish": 4,
+          "time_sec": 151.7,
+          "behind_winner_sec": 0.2,
+          "c4": 12,
+          "positions_gained_from_c4": 8,
+          "last3f_sec": 34.6,
+          "relative_last3f_sec": -1.0,
+          "race_rating": 114,
+          "carried_kg": 56
+        },
+        {
+          "horse_id": "emperor",
+          "finish": 9,
+          "time_sec": 152.3,
+          "behind_winner_sec": 0.8,
+          "c4": 4,
+          "positions_gained_from_c4": -5,
+          "last3f_sec": 35.9,
+          "relative_last3f_sec": 0.3,
+          "race_rating": 112,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "terra",
+          "finish": 11,
+          "time_sec": 152.4,
+          "behind_winner_sec": 0.9,
+          "c4": 4,
+          "positions_gained_from_c4": -7,
+          "last3f_sec": 36.1,
+          "relative_last3f_sec": 0.5,
+          "race_rating": 111,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "tabaru",
+          "finish": 13,
+          "time_sec": 152.6,
+          "behind_winner_sec": 1.1,
+          "c4": 1,
+          "positions_gained_from_c4": -12,
+          "last3f_sec": 36.7,
+          "relative_last3f_sec": 1.1,
+          "race_rating": 109,
+          "carried_kg": 58
+        }
+      ]
+    },
+    "arima24": {
+      "name": "有馬記念",
+      "date": "2024-12-22",
+      "course": "中山",
+      "distance_m": 2500,
+      "ground": "良",
+      "field": 15,
+      "winner": "レガレイラ",
+      "winning_time_sec": 151.8,
+      "laps_sec": [
+        6.8,
+        11.7,
+        12.9,
+        12.4,
+        12.4,
+        13.3,
+        12.4,
+        12,
+        11.3,
+        11.4,
+        11.6,
+        11.5,
+        12.1
+      ],
+      "segment_m": [
+        100,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "race_last3f_sec": 35.2,
+      "source_ids": [
+        "add_arima24"
+      ],
+      "participants": [
+        {
+          "horse_id": "regaleira",
+          "finish": 1,
+          "time_sec": 151.8,
+          "behind_winner_sec": 0.0,
+          "c4": 3,
+          "positions_gained_from_c4": 2,
+          "last3f_sec": 34.9,
+          "relative_last3f_sec": -0.3,
+          "race_rating": null,
+          "carried_kg": 54
+        },
+        {
+          "horse_id": "danon",
+          "finish": 3,
+          "time_sec": 152,
+          "behind_winner_sec": 0.2,
+          "c4": 1,
+          "positions_gained_from_c4": -2,
+          "last3f_sec": 35.4,
+          "relative_last3f_sec": 0.2,
+          "race_rating": null,
+          "carried_kg": 56
+        }
+      ]
+    },
+    "akiten26": {
+      "name": "天皇賞（秋）",
+      "date": "2026-11-01",
+      "course": "東京",
+      "distance_m": 2000,
+      "ground": "良",
+      "field": 17,
+      "winner": "ダノンデサイル",
+      "winning_time_sec": 116.7,
+      "laps_sec": [
+        12.5,
+        11.2,
+        11,
+        11.8,
+        12.3,
+        12.1,
+        11.8,
+        11.4,
+        11.3,
+        11.3
+      ],
+      "segment_m": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "race_last3f_sec": 34.0,
+      "source_ids": [
+        "add_akiten26"
+      ],
+      "participants": [
+        {
+          "horse_id": "danon",
+          "finish": 1,
+          "time_sec": 116.7,
+          "behind_winner_sec": 0.0,
+          "c4": 16,
+          "positions_gained_from_c4": 15,
+          "last3f_sec": 32.9,
+          "relative_last3f_sec": -1.1,
+          "race_rating": 124,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "regaleira",
+          "finish": 3,
+          "time_sec": 117.2,
+          "behind_winner_sec": 0.5,
+          "c4": 10,
+          "positions_gained_from_c4": 7,
+          "last3f_sec": 33.8,
+          "relative_last3f_sec": -0.2,
+          "race_rating": 114,
+          "carried_kg": 56
+        },
+        {
+          "horse_id": "tagano",
+          "finish": 4,
+          "time_sec": 117.4,
+          "behind_winner_sec": 0.7,
+          "c4": 17,
+          "positions_gained_from_c4": 13,
+          "last3f_sec": 33.3,
+          "relative_last3f_sec": -0.7,
+          "race_rating": 116,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "croix",
+          "finish": 5,
+          "time_sec": 117.4,
+          "behind_winner_sec": 0.7,
+          "c4": 6,
+          "positions_gained_from_c4": 1,
+          "last3f_sec": 34.2,
+          "relative_last3f_sec": 0.2,
+          "race_rating": 116,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "cosmo",
+          "finish": 9,
+          "time_sec": 117.7,
+          "behind_winner_sec": 1.0,
+          "c4": 3,
+          "positions_gained_from_c4": -6,
+          "last3f_sec": 34.7,
+          "relative_last3f_sec": 0.7,
+          "race_rating": 112,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "masq",
+          "finish": 11,
+          "time_sec": 117.8,
+          "behind_winner_sec": 1.1,
+          "c4": 14,
+          "positions_gained_from_c4": 3,
+          "last3f_sec": 34.2,
+          "relative_last3f_sec": 0.2,
+          "race_rating": 111,
+          "carried_kg": 58
+        }
+      ]
+    },
+    "takara26": {
+      "name": "宝塚記念",
+      "date": "2026-06-14",
+      "course": "阪神",
+      "distance_m": 2200,
+      "ground": "重",
+      "field": 18,
+      "winner": "メイショウタバル",
+      "winning_time_sec": 132.1,
+      "laps_sec": [
+        12.4,
+        11.1,
+        11.9,
+        12.4,
+        12.5,
+        12,
+        12.1,
+        12.1,
+        11.8,
+        11.6,
+        12.2
+      ],
+      "segment_m": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "race_last3f_sec": 35.6,
+      "source_ids": [
+        "add_takara26",
+        "add_takara_rt"
+      ],
+      "participants": [
+        {
+          "horse_id": "tabaru",
+          "finish": 1,
+          "time_sec": 132.1,
+          "behind_winner_sec": 0.0,
+          "c4": 2,
+          "positions_gained_from_c4": 1,
+          "last3f_sec": 35.3,
+          "relative_last3f_sec": -0.3,
+          "race_rating": 123,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "croix",
+          "finish": 2,
+          "time_sec": 132.2,
+          "behind_winner_sec": 0.1,
+          "c4": 3,
+          "positions_gained_from_c4": 1,
+          "last3f_sec": 35.2,
+          "relative_last3f_sec": -0.4,
+          "race_rating": 122,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "danon",
+          "finish": 3,
+          "time_sec": 132.6,
+          "behind_winner_sec": 0.5,
+          "c4": 9,
+          "positions_gained_from_c4": 6,
+          "last3f_sec": 35,
+          "relative_last3f_sec": -0.6,
+          "race_rating": 118,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "cosmo",
+          "finish": 4,
+          "time_sec": 132.6,
+          "behind_winner_sec": 0.5,
+          "c4": 1,
+          "positions_gained_from_c4": -3,
+          "last3f_sec": 36.1,
+          "relative_last3f_sec": 0.5,
+          "race_rating": 118,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "tagano",
+          "finish": 5,
+          "time_sec": 133.5,
+          "behind_winner_sec": 1.4,
+          "c4": 16,
+          "positions_gained_from_c4": 11,
+          "last3f_sec": 35.2,
+          "relative_last3f_sec": -0.4,
+          "race_rating": 110,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "family",
+          "finish": 6,
+          "time_sec": 133.5,
+          "behind_winner_sec": 1.4,
+          "c4": 7,
+          "positions_gained_from_c4": 1,
+          "last3f_sec": 36.1,
+          "relative_last3f_sec": 0.5,
+          "race_rating": 110,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "regaleira",
+          "finish": 7,
+          "time_sec": 133.7,
+          "behind_winner_sec": 1.6,
+          "c4": 9,
+          "positions_gained_from_c4": 2,
+          "last3f_sec": 35.9,
+          "relative_last3f_sec": 0.3,
+          "race_rating": 104,
+          "carried_kg": 56
+        },
+        {
+          "horse_id": "emperor",
+          "finish": 10,
+          "time_sec": 133.8,
+          "behind_winner_sec": 1.7,
+          "c4": 3,
+          "positions_gained_from_c4": -7,
+          "last3f_sec": 36.9,
+          "relative_last3f_sec": 1.3,
+          "race_rating": 108,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "stinger",
+          "finish": 13,
+          "time_sec": 134.8,
+          "behind_winner_sec": 2.7,
+          "c4": 17,
+          "positions_gained_from_c4": 4,
+          "last3f_sec": 36.3,
+          "relative_last3f_sec": 0.7,
+          "race_rating": 98,
+          "carried_kg": 58
+        }
+      ]
+    },
+    "kikka26": {
+      "name": "菊花賞",
+      "date": "2026-10-25",
+      "course": "京都",
+      "distance_m": 3000,
+      "ground": "良",
+      "field": 18,
+      "winner": "ゴーイントゥスカイ",
+      "winning_time_sec": 184.5,
+      "laps_sec": [
+        13.1,
+        11.2,
+        11.1,
+        11.6,
+        11.4,
+        11.8,
+        12.3,
+        12.6,
+        12.7,
+        12.9,
+        13,
+        12.6,
+        13,
+        13.2,
+        12
+      ],
+      "segment_m": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "race_last3f_sec": 38.2,
+      "source_ids": [
+        "add_kikka26"
+      ],
+      "participants": [
+        {
+          "horse_id": "bastaire",
+          "finish": 2,
+          "time_sec": 184.5,
+          "behind_winner_sec": 0.0,
+          "c4": 12,
+          "positions_gained_from_c4": 10,
+          "last3f_sec": 34.9,
+          "relative_last3f_sec": -3.3,
+          "race_rating": 117,
+          "carried_kg": 57
+        },
+        {
+          "horse_id": "summit",
+          "finish": 5,
+          "time_sec": 184.8,
+          "behind_winner_sec": 0.3,
+          "c4": 2,
+          "positions_gained_from_c4": -3,
+          "last3f_sec": 36,
+          "relative_last3f_sec": -2.2,
+          "race_rating": 114,
+          "carried_kg": 57
+        },
+        {
+          "horse_id": "robchen",
+          "finish": 14,
+          "time_sec": 185.8,
+          "behind_winner_sec": 1.3,
+          "c4": 5,
+          "positions_gained_from_c4": -9,
+          "last3f_sec": 36.7,
+          "relative_last3f_sec": -1.5,
+          "race_rating": 108,
+          "carried_kg": 57
+        }
+      ]
+    },
+    "haruten26": {
+      "name": "天皇賞（春）",
+      "date": "2026-05-03",
+      "course": "京都",
+      "distance_m": 3200,
+      "ground": "良",
+      "field": 15,
+      "winner": "クロワデュノール",
+      "winning_time_sec": 193.7,
+      "laps_sec": [
+        12.9,
+        11.3,
+        11.8,
+        11.9,
+        12,
+        11.6,
+        11.8,
+        13.2,
+        13.1,
+        12,
+        12.6,
+        12.4,
+        11.7,
+        11.7,
+        11.6,
+        12.1
+      ],
+      "segment_m": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "race_last3f_sec": 35.4,
+      "source_ids": [
+        "add_haruten26",
+        "add_spring_rt"
+      ],
+      "participants": [
+        {
+          "horse_id": "croix",
+          "finish": 1,
+          "time_sec": 193.7,
+          "behind_winner_sec": 0.0,
+          "c4": 3,
+          "positions_gained_from_c4": 2,
+          "last3f_sec": 34.9,
+          "relative_last3f_sec": -0.5,
+          "race_rating": 117,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "wert",
+          "finish": 2,
+          "time_sec": 193.7,
+          "behind_winner_sec": 0.0,
+          "c4": 12,
+          "positions_gained_from_c4": 10,
+          "last3f_sec": 34.3,
+          "relative_last3f_sec": -1.1,
+          "race_rating": 116,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "terra",
+          "finish": 3,
+          "time_sec": 193.8,
+          "behind_winner_sec": 0.1,
+          "c4": 10,
+          "positions_gained_from_c4": 7,
+          "last3f_sec": 34.7,
+          "relative_last3f_sec": -0.7,
+          "race_rating": 115,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "aqua",
+          "finish": 4,
+          "time_sec": 193.9,
+          "behind_winner_sec": 0.2,
+          "c4": 6,
+          "positions_gained_from_c4": 2,
+          "last3f_sec": 35,
+          "relative_last3f_sec": -0.4,
+          "race_rating": 111,
+          "carried_kg": 56
+        },
+        {
+          "horse_id": "hedentor",
+          "finish": 5,
+          "time_sec": 194.1,
+          "behind_winner_sec": 0.4,
+          "c4": 8,
+          "positions_gained_from_c4": 3,
+          "last3f_sec": 35.1,
+          "relative_last3f_sec": -0.3,
+          "race_rating": 114,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "tagano",
+          "finish": 6,
+          "time_sec": 194.5,
+          "behind_winner_sec": 0.8,
+          "c4": 12,
+          "positions_gained_from_c4": 6,
+          "last3f_sec": 35.2,
+          "relative_last3f_sec": -0.2,
+          "race_rating": 111,
+          "carried_kg": 58
+        }
+      ]
+    },
+    "osaka26": {
+      "name": "大阪杯",
+      "date": "2026-04-05",
+      "course": "阪神",
+      "distance_m": 2000,
+      "ground": "良",
+      "field": 15,
+      "winner": "クロワデュノール",
+      "winning_time_sec": 117.6,
+      "laps_sec": [
+        12.4,
+        11,
+        11.5,
+        11.7,
+        11.5,
+        12.1,
+        11.9,
+        11.8,
+        11.6,
+        12.1
+      ],
+      "segment_m": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "race_last3f_sec": 35.5,
+      "source_ids": [
+        "add_osaka26"
+      ],
+      "participants": [
+        {
+          "horse_id": "croix",
+          "finish": 1,
+          "time_sec": 117.6,
+          "behind_winner_sec": 0.0,
+          "c4": 4,
+          "positions_gained_from_c4": 3,
+          "last3f_sec": 34.9,
+          "relative_last3f_sec": -0.6,
+          "race_rating": 122,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "tabaru",
+          "finish": 2,
+          "time_sec": 117.7,
+          "behind_winner_sec": 0.1,
+          "c4": 1,
+          "positions_gained_from_c4": -1,
+          "last3f_sec": 35.6,
+          "relative_last3f_sec": 0.1,
+          "race_rating": 120,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "danon",
+          "finish": 3,
+          "time_sec": 117.9,
+          "behind_winner_sec": 0.3,
+          "c4": 7,
+          "positions_gained_from_c4": 4,
+          "last3f_sec": 34.9,
+          "relative_last3f_sec": -0.6,
+          "race_rating": 118,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "tagano",
+          "finish": 4,
+          "time_sec": 117.9,
+          "behind_winner_sec": 0.3,
+          "c4": 7,
+          "positions_gained_from_c4": 3,
+          "last3f_sec": 34.8,
+          "relative_last3f_sec": -0.7,
+          "race_rating": 117,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "ecolo",
+          "finish": 15,
+          "time_sec": 128.4,
+          "behind_winner_sec": 10.8,
+          "c4": 13,
+          "positions_gained_from_c4": -2,
+          "last3f_sec": 45.4,
+          "relative_last3f_sec": 9.9,
+          "race_rating": 6,
+          "carried_kg": 58
+        }
+      ]
+    },
+    "kyoto26": {
+      "name": "京都大賞典",
+      "date": "2026-10-04",
+      "course": "京都",
+      "distance_m": 2400,
+      "ground": "稍重",
+      "field": 18,
+      "winner": "エコロディノス",
+      "winning_time_sec": 144,
+      "laps_sec": [
+        12.8,
+        10.9,
+        11.3,
+        12.2,
+        12.5,
+        12.2,
+        12.6,
+        12.8,
+        11.8,
+        11.7,
+        11.4,
+        11.8
+      ],
+      "segment_m": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "race_last3f_sec": 34.9,
+      "source_ids": [
+        "add_kyoto26"
+      ],
+      "participants": [
+        {
+          "horse_id": "ecolo",
+          "finish": 1,
+          "time_sec": 144,
+          "behind_winner_sec": 0,
+          "c4": 2,
+          "positions_gained_from_c4": 1,
+          "last3f_sec": 34.9,
+          "relative_last3f_sec": 0.0,
+          "race_rating": 114,
+          "carried_kg": 57
+        },
+        {
+          "horse_id": "emperor",
+          "finish": 2,
+          "time_sec": 144.1,
+          "behind_winner_sec": 0.1,
+          "c4": 3,
+          "positions_gained_from_c4": 1,
+          "last3f_sec": 34.7,
+          "relative_last3f_sec": -0.2,
+          "race_rating": 112,
+          "carried_kg": 57
+        },
+        {
+          "horse_id": "aqua",
+          "finish": 3,
+          "time_sec": 144.2,
+          "behind_winner_sec": 0.2,
+          "c4": 3,
+          "positions_gained_from_c4": 0,
+          "last3f_sec": 34.7,
+          "relative_last3f_sec": -0.2,
+          "race_rating": 108,
+          "carried_kg": 55
+        },
+        {
+          "horse_id": "hedentor",
+          "finish": 5,
+          "time_sec": 144.3,
+          "behind_winner_sec": 0.3,
+          "c4": 17,
+          "positions_gained_from_c4": 12,
+          "last3f_sec": 34.2,
+          "relative_last3f_sec": -0.7,
+          "race_rating": 113,
+          "carried_kg": 58
+        },
+        {
+          "horse_id": "wert",
+          "finish": 7,
+          "time_sec": 144.7,
+          "behind_winner_sec": 0.7,
+          "c4": 7,
+          "positions_gained_from_c4": 0,
+          "last3f_sec": 34.9,
+          "relative_last3f_sec": 0.0,
+          "race_rating": 107,
+          "carried_kg": 57
+        },
+        {
+          "horse_id": "family",
+          "finish": 12,
+          "time_sec": 145,
+          "behind_winner_sec": 1,
+          "c4": 12,
+          "positions_gained_from_c4": 0,
+          "last3f_sec": 35.1,
+          "relative_last3f_sec": 0.2,
+          "race_rating": 104,
+          "carried_kg": 57
+        },
+        {
+          "horse_id": "kings",
+          "finish": 16,
+          "time_sec": 145.3,
+          "behind_winner_sec": 1.3,
+          "c4": 3,
+          "positions_gained_from_c4": -13,
+          "last3f_sec": 36.1,
+          "relative_last3f_sec": 1.2,
+          "race_rating": 102,
+          "carried_kg": 57
+        }
+      ]
+    },
+    "arg26": {
+      "name": "アルゼンチン共和国杯",
+      "date": "2026-11-08",
+      "course": "東京",
+      "distance_m": 2500,
+      "ground": "良",
+      "field": 18,
+      "winner": "ファミリータイム",
+      "winning_time_sec": 150.9,
+      "laps_sec": [
+        7.2,
+        11.2,
+        11.2,
+        12.5,
+        12,
+        12.3,
+        12.5,
+        12.5,
+        12.4,
+        12.2,
+        11.5,
+        11.6,
+        11.8
+      ],
+      "segment_m": [
+        100,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "race_last3f_sec": 34.9,
+      "source_ids": [
+        "add_arg26"
+      ],
+      "participants": [
+        {
+          "horse_id": "family",
+          "finish": 1,
+          "time_sec": 150.9,
+          "behind_winner_sec": 0.0,
+          "c4": 4,
+          "positions_gained_from_c4": 3,
+          "last3f_sec": 33.9,
+          "relative_last3f_sec": -1.0,
+          "race_rating": 110,
+          "carried_kg": 56
+        },
+        {
+          "horse_id": "emperor",
+          "finish": 4,
+          "time_sec": 151,
+          "behind_winner_sec": 0.1,
+          "c4": 5,
+          "positions_gained_from_c4": 1,
+          "last3f_sec": 33.7,
+          "relative_last3f_sec": -1.2,
+          "race_rating": 113,
+          "carried_kg": 58.5
+        },
+        {
+          "horse_id": "kings",
+          "finish": 12,
+          "time_sec": 151.7,
+          "behind_winner_sec": 0.8,
+          "c4": 13,
+          "positions_gained_from_c4": 1,
+          "last3f_sec": 33.5,
+          "relative_last3f_sec": -1.4,
+          "race_rating": 102,
+          "carried_kg": 55
+        }
+      ]
+    },
+    "eliza26": {
+      "name": "エリザベス女王杯",
+      "date": "2026-11-15",
+      "course": "京都",
+      "distance_m": 2200,
+      "ground": "重",
+      "field": 18,
+      "winner": "ラフターラインズ",
+      "winning_time_sec": 134.7,
+      "laps_sec": [
+        12.7,
+        11.4,
+        12.6,
+        13,
+        12.5,
+        13.1,
+        13,
+        11.8,
+        11.4,
+        11.5,
+        11.7
+      ],
+      "segment_m": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "race_last3f_sec": 34.6,
+      "source_ids": [
+        "add_eliza26"
+      ],
+      "participants": [
+        {
+          "horse_id": "aqua",
+          "finish": 3,
+          "time_sec": 135.1,
+          "behind_winner_sec": 0.4,
+          "c4": 3,
+          "positions_gained_from_c4": 0,
+          "last3f_sec": 34.5,
+          "relative_last3f_sec": -0.1,
+          "race_rating": 111,
+          "carried_kg": 56
+        },
+        {
+          "horse_id": "pierrot",
+          "finish": 11,
+          "time_sec": 135.3,
+          "behind_winner_sec": 0.6,
+          "c4": 16,
+          "positions_gained_from_c4": 5,
+          "last3f_sec": 33.6,
+          "relative_last3f_sec": -1.0,
+          "race_rating": 108,
+          "carried_kg": 54
+        }
+      ]
+    },
+    "derby26": {
+      "name": "日本ダービー",
+      "date": "2026-05-31",
+      "course": "東京",
+      "distance_m": 2400,
+      "ground": "良",
+      "field": 18,
+      "winner": "ロブチェン",
+      "winning_time_sec": 142.7,
+      "laps_sec": [
+        12.3,
+        10.9,
+        12.4,
+        12.6,
+        12.5,
+        12.2,
+        12.1,
+        11.9,
+        11.6,
+        11.2,
+        11.5,
+        11.5
+      ],
+      "segment_m": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "race_last3f_sec": 34.2,
+      "source_ids": [
+        "add_derby26",
+        "add_spring_rt"
+      ],
+      "participants": [
+        {
+          "horse_id": "robchen",
+          "finish": 1,
+          "time_sec": 142.7,
+          "behind_winner_sec": 0.0,
+          "c4": 8,
+          "positions_gained_from_c4": 7,
+          "last3f_sec": 33.2,
+          "relative_last3f_sec": -1.0,
+          "race_rating": 119,
+          "carried_kg": 57
+        },
+        {
+          "horse_id": "bastaire",
+          "finish": 3,
+          "time_sec": 142.8,
+          "behind_winner_sec": 0.1,
+          "c4": 2,
+          "positions_gained_from_c4": -1,
+          "last3f_sec": 34,
+          "relative_last3f_sec": -0.2,
+          "race_rating": 117,
+          "carried_kg": 57
+        }
+      ]
+    },
+    "satsuki26": {
+      "name": "皐月賞",
+      "date": "2026-04-19",
+      "course": "中山",
+      "distance_m": 2000,
+      "ground": "良",
+      "field": 18,
+      "winner": "ロブチェン",
+      "winning_time_sec": 116.5,
+      "laps_sec": [
+        12.4,
+        10.5,
+        12.2,
+        12.1,
+        11.7,
+        11.6,
+        11.8,
+        11.4,
+        11.1,
+        11.7
+      ],
+      "segment_m": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "race_last3f_sec": 34.2,
+      "source_ids": [
+        "add_satsuki26"
+      ],
+      "participants": [
+        {
+          "horse_id": "robchen",
+          "finish": 1,
+          "time_sec": 116.5,
+          "behind_winner_sec": 0.0,
+          "c4": 1,
+          "positions_gained_from_c4": 0,
+          "last3f_sec": 34.2,
+          "relative_last3f_sec": 0.0,
+          "race_rating": null,
+          "carried_kg": 57
+        },
+        {
+          "horse_id": "bastaire",
+          "finish": 11,
+          "time_sec": 117.5,
+          "behind_winner_sec": 1.0,
+          "c4": 17,
+          "positions_gained_from_c4": 6,
+          "last3f_sec": 33.6,
+          "relative_last3f_sec": -0.6,
+          "race_rating": null,
+          "carried_kg": 57
+        }
+      ]
+    },
+    "allcomer26": {
+      "name": "オールカマー",
+      "date": "2026-09-20",
+      "course": "中山",
+      "distance_m": 2200,
+      "ground": "重",
+      "field": 12,
+      "winner": "メイショウゲキリン",
+      "winning_time_sec": 136.9,
+      "laps_sec": [
+        12.8,
+        11.8,
+        13,
+        12.3,
+        12.5,
+        12.5,
+        12.4,
+        12.5,
+        12.3,
+        12.1,
+        12.7
+      ],
+      "segment_m": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "race_last3f_sec": 37.1,
+      "source_ids": [
+        "add_allcomer26"
+      ],
+      "participants": [
+        {
+          "horse_id": "regaleira",
+          "finish": 4,
+          "time_sec": 137.4,
+          "behind_winner_sec": 0.5,
+          "c4": 3,
+          "positions_gained_from_c4": -1,
+          "last3f_sec": 37.3,
+          "relative_last3f_sec": 0.2,
+          "race_rating": 104,
+          "carried_kg": 56
+        },
+        {
+          "horse_id": "cosmo",
+          "finish": 11,
+          "time_sec": 141.9,
+          "behind_winner_sec": 5.0,
+          "c4": 10,
+          "positions_gained_from_c4": -1,
+          "last3f_sec": 41.6,
+          "relative_last3f_sec": 4.5,
+          "race_rating": 65,
+          "carried_kg": 57
+        }
+      ]
+    }
+  },
+  "horse_patch": {
+    "danon": {
+      "name": "ダノンデサイル",
+      "race_ids": [
+        "jc26",
+        "arima25",
+        "arima24",
+        "akiten26",
+        "takara26",
+        "osaka26"
+      ],
+      "domestic_position_metrics": {
+        "n": 6,
+        "sample_scope": "元ファイル収録の国内完走分のみ。ジュウリョクピエロの芝ダ未明の2025年2走を除外。海外は含めない。",
+        "median_first_listed_corner_fraction": 0.56,
+        "median_c4_fraction": 0.49,
+        "median_first_to_c4_places_gained": -1.0,
+        "median_c4_to_finish_places_gained": 6.0,
+        "c4_top_5_count": 0,
+        "c4_10_or_later_count": 2,
+        "gain_3_or_more_after_c4_count": 6,
+        "lose_3_or_more_after_c4_count": 0
+      },
+      "additional_analysis": "JCは4角13番手から3着、秋天は16番手から1着。上がりの速さに加え、2024年有馬では逃げて3着。位置取りに幅があるが後方固定は危険。",
+      "new_news": []
+    },
+    "croix": {
+      "name": "クロワデュノール",
+      "race_ids": [
+        "jc26",
+        "akiten26",
+        "takara26",
+        "haruten26",
+        "osaka26"
+      ],
+      "domestic_position_metrics": {
+        "n": 6,
+        "sample_scope": "元ファイル収録の国内完走分のみ。ジュウリョクピエロの芝ダ未明の2025年2走を除外。海外は含めない。",
+        "median_first_listed_corner_fraction": 0.27,
+        "median_c4_fraction": 0.18,
+        "median_first_to_c4_places_gained": 1.0,
+        "median_c4_to_finish_places_gained": 1.0,
+        "c4_top_5_count": 5,
+        "c4_10_or_later_count": 0,
+        "gain_3_or_more_after_c4_count": 1,
+        "lose_3_or_more_after_c4_count": 0
+      },
+      "additional_analysis": "春の大阪杯・天皇賞（春）勝利、重の宝塚は勝馬0.1秒差。JCは国内上位3頭が0.1秒以内に集中し、秋の5着を着順だけで強く減点しない。",
+      "new_news": [
+        {
+          "source": "add_sanspo_late",
+          "summary": "22日坂路。調教師は前走より身体の動きが良化し、中山向きとの見解。"
+        }
+      ]
+    },
+    "regaleira": {
+      "name": "レガレイラ",
+      "race_ids": [
+        "arima25",
+        "arima24",
+        "akiten26",
+        "takara26",
+        "allcomer26"
+      ],
+      "domestic_position_metrics": {
+        "n": 6,
+        "sample_scope": "元ファイル収録の国内完走分のみ。ジュウリョクピエロの芝ダ未明の2025年2走を除外。海外は含めない。",
+        "median_first_listed_corner_fraction": 0.58,
+        "median_c4_fraction": 0.49,
+        "median_first_to_c4_places_gained": 1.5,
+        "median_c4_to_finish_places_gained": 6.0,
+        "c4_top_5_count": 1,
+        "c4_10_or_later_count": 2,
+        "gain_3_or_more_after_c4_count": 4,
+        "lose_3_or_more_after_c4_count": 0
+      },
+      "additional_analysis": "24年有馬は4角3番手で優勝、25年は12番手から4着（0.2秒差）。今年の重オールカマーは4着0.5秒差、宝塚は7着1.6秒差。好位確保と馬場が重要。",
+      "new_news": [
+        {
+          "source": "add_reg_work3y",
+          "summary": "日曜追いの3年比較：24年53.4-11.6（末強め）、25年53.0-11.7（いっぱい）、26年53.2-11.7（強め）。同一馬・同時期の参考比較で状態差は断定不可。"
+        }
+      ],
+      "sunday_work_comparison": [
+        {
+          "year": 2024,
+          "4f": 53.4,
+          "1f": 11.6,
+          "effort": "末強め",
+          "arima_finish": 1
+        },
+        {
+          "year": 2025,
+          "4f": 53,
+          "1f": 11.7,
+          "effort": "いっぱい",
+          "arima_finish": 4
+        },
+        {
+          "year": 2026,
+          "4f": 53.2,
+          "1f": 11.7,
+          "effort": "強め",
+          "arima_finish": null
+        }
+      ]
+    },
+    "robchen": {
+      "name": "ロブチェン",
+      "race_ids": [
+        "kikka26",
+        "derby26",
+        "satsuki26"
+      ],
+      "domestic_position_metrics": {
+        "n": 6,
+        "sample_scope": "元ファイル収録の国内完走分のみ。ジュウリョクピエロの芝ダ未明の2025年2走を除外。海外は含めない。",
+        "median_first_listed_corner_fraction": 0.39,
+        "median_c4_fraction": 0.34,
+        "median_first_to_c4_places_gained": 0.5,
+        "median_c4_to_finish_places_gained": 2.0,
+        "c4_top_5_count": 4,
+        "c4_10_or_later_count": 0,
+        "gain_3_or_more_after_c4_count": 3,
+        "lose_3_or_more_after_c4_count": 1
+      },
+      "additional_analysis": "皐月賞逃げ切り、ダービー差し切り。菊花賞では4角5番手から14着、勝馬差1.3秒。距離短縮は検証ポイント。",
+      "new_news": [
+        {
+          "source": "add_sanspo_late",
+          "summary": "22日坂路。助手は菊花賞時の調整を見直し、従来通りに戻したと説明。"
+        }
+      ]
+    },
+    "masq": {
+      "name": "マスカレードボール",
+      "race_ids": [
+        "jc26",
+        "akiten26"
+      ],
+      "domestic_position_metrics": {
+        "n": 6,
+        "sample_scope": "元ファイル収録の国内完走分のみ。ジュウリョクピエロの芝ダ未明の2025年2走を除外。海外は含めない。",
+        "median_first_listed_corner_fraction": 0.58,
+        "median_c4_fraction": 0.52,
+        "median_first_to_c4_places_gained": 1.0,
+        "median_c4_to_finish_places_gained": 6.0,
+        "c4_top_5_count": 1,
+        "c4_10_or_later_count": 2,
+        "gain_3_or_more_after_c4_count": 5,
+        "lose_3_or_more_after_c4_count": 0
+      },
+      "additional_analysis": "JCは勝馬0.5秒差、ダノンとは0.1秒差。12/22夜に左チークを着け木曜追い予定と報道。右回り改善は陣営の見解で実戦未確認。",
+      "new_news": [
+        {
+          "source": "add_sanspo_late",
+          "summary": "22日坂路4F64.3。調教師は背腰の強化で右回り時の外への振れが改善したと説明。木曜に左チーク付きで追い切る予定。"
+        }
+      ]
+    },
+    "aqua": {
+      "name": "アクアヴァーナル",
+      "race_ids": [
+        "haruten26",
+        "kyoto26",
+        "eliza26"
+      ],
+      "domestic_position_metrics": {
+        "n": 6,
+        "sample_scope": "元ファイル収録の国内完走分のみ。ジュウリョクピエロの芝ダ未明の2025年2走を除外。海外は含めない。",
+        "median_first_listed_corner_fraction": 0.33,
+        "median_c4_fraction": 0.12,
+        "median_first_to_c4_places_gained": 2.0,
+        "median_c4_to_finish_places_gained": 0.5,
+        "c4_top_5_count": 4,
+        "c4_10_or_later_count": 0,
+        "gain_3_or_more_after_c4_count": 1,
+        "lose_3_or_more_after_c4_count": 0
+      },
+      "additional_analysis": "春天0.2秒差4着、京都大賞典0.2秒差3着、重のエリ女0.4秒差3着。出走可否確定待ち。",
+      "new_news": []
+    },
+    "cosmo": {
+      "name": "コスモキュランダ",
+      "race_ids": [
+        "jc26",
+        "arima25",
+        "akiten26",
+        "takara26",
+        "allcomer26"
+      ],
+      "domestic_position_metrics": {
+        "n": 6,
+        "sample_scope": "元ファイル収録の国内完走分のみ。ジュウリョクピエロの芝ダ未明の2025年2走を除外。海外は含めない。",
+        "median_first_listed_corner_fraction": 0.1,
+        "median_c4_fraction": 0.1,
+        "median_first_to_c4_places_gained": 0.0,
+        "median_c4_to_finish_places_gained": -3.5,
+        "c4_top_5_count": 5,
+        "c4_10_or_later_count": 1,
+        "gain_3_or_more_after_c4_count": 0,
+        "lose_3_or_more_after_c4_count": 4
+      },
+      "additional_analysis": "25年有馬2着、重の宝塚4着（0.5秒差）。重のオールカマーは11着で5.0秒差、JC逃げて15着。道悪を一律加点せず当日の走り・展開を評価。",
+      "new_news": [
+        {
+          "source": "add_sanspo_late",
+          "summary": "22日坂路後にEコースで軽い運動。助手は先週末に肩・後肢の動きと歩様が良化したとの見解。"
+        }
+      ]
+    },
+    "ecolo": {
+      "name": "エコロディノス",
+      "race_ids": [
+        "osaka26",
+        "kyoto26"
+      ],
+      "domestic_position_metrics": {
+        "n": 6,
+        "sample_scope": "元ファイル収録の国内完走分のみ。ジュウリョクピエロの芝ダ未明の2025年2走を除外。海外は含めない。",
+        "median_first_listed_corner_fraction": 0.16,
+        "median_c4_fraction": 0.07,
+        "median_first_to_c4_places_gained": 0.0,
+        "median_c4_to_finish_places_gained": 0.0,
+        "c4_top_5_count": 5,
+        "c4_10_or_later_count": 1,
+        "gain_3_or_more_after_c4_count": 0,
+        "lose_3_or_more_after_c4_count": 1
+      },
+      "additional_analysis": "京都大賞典は稍重2番手から勝利・Rt114。一方大阪杯は大差15着（10.8秒差）。G2勝ちとG1極端な敗戦を同時に提示。",
+      "new_news": []
+    },
+    "hedentor": {
+      "name": "ヘデントール",
+      "race_ids": [
+        "jc26",
+        "haruten26",
+        "kyoto26"
+      ],
+      "domestic_position_metrics": {
+        "n": 6,
+        "sample_scope": "元ファイル収録の国内完走分のみ。ジュウリョクピエロの芝ダ未明の2025年2走を除外。海外は含めない。",
+        "median_first_listed_corner_fraction": 0.64,
+        "median_c4_fraction": 0.54,
+        "median_first_to_c4_places_gained": 1.0,
+        "median_c4_to_finish_places_gained": 3.0,
+        "c4_top_5_count": 2,
+        "c4_10_or_later_count": 3,
+        "gain_3_or_more_after_c4_count": 5,
+        "lose_3_or_more_after_c4_count": 0
+      },
+      "additional_analysis": "京都大賞典で4角17番手から5着0.3秒差、JC8着0.8秒差・Rt119。位置取り負担は大きいが着順だけで消すのは危険。",
+      "new_news": []
+    },
+    "tabaru": {
+      "name": "メイショウタバル",
+      "race_ids": [
+        "jc26",
+        "arima25",
+        "takara26",
+        "osaka26"
+      ],
+      "domestic_position_metrics": {
+        "n": 6,
+        "sample_scope": "元ファイル収録の国内完走分のみ。ジュウリョクピエロの芝ダ未明の2025年2走を除外。海外は含めない。",
+        "median_first_listed_corner_fraction": 0.03,
+        "median_c4_fraction": 0.0,
+        "median_first_to_c4_places_gained": 0.0,
+        "median_c4_to_finish_places_gained": -3.0,
+        "c4_top_5_count": 6,
+        "c4_10_or_later_count": 0,
+        "gain_3_or_more_after_c4_count": 0,
+        "lose_3_or_more_after_c4_count": 3
+      },
+      "additional_analysis": "重の宝塚1着では2番手から差し切れた一方、JC11着・25年有馬13着。逃げ必須ではないが同型との競合・終盤の消耗が鍵。",
+      "new_news": [
+        {
+          "source": "add_sanspo_late",
+          "summary": "22日CWで1周。助手はJC時より体調と走行バランスが良化したとの見解。"
+        }
+      ],
+      "arc_detail": {
+        "date": "2026-10-04",
+        "ground": "稍重",
+        "distance_m": 2400,
+        "field": 16,
+        "finish": 14,
+        "carried_kg": 59.5,
+        "popularity_japan": 2,
+        "time_sec": null,
+        "source": "add_arc",
+        "comment_summary": "騎手は折り合いと道中の感触は良かったが直線で反応を欠き、消耗の可能性を述べた。"
+      }
+    },
+    "terra": {
+      "name": "アドマイヤテラ",
+      "race_ids": [
+        "arima25",
+        "haruten26"
+      ],
+      "domestic_position_metrics": {
+        "n": 5,
+        "sample_scope": "元ファイル収録の国内完走分のみ。ジュウリョクピエロの芝ダ未明の2025年2走を除外。海外は含めない。",
+        "median_first_listed_corner_fraction": 0.47,
+        "median_c4_fraction": 0.2,
+        "median_first_to_c4_places_gained": 3,
+        "median_c4_to_finish_places_gained": -1,
+        "c4_top_5_count": 4,
+        "c4_10_or_later_count": 1,
+        "gain_3_or_more_after_c4_count": 1,
+        "lose_3_or_more_after_c4_count": 2
+      },
+      "additional_analysis": "春天は0.1秒差3着。凱旋門賞11着は陣営が瞬発力勝負を敗因として指摘。長距離実績と有馬での11着を両方保持。",
+      "new_news": [],
+      "arc_detail": {
+        "date": "2026-10-04",
+        "ground": "稍重",
+        "distance_m": 2400,
+        "field": 16,
+        "finish": 11,
+        "carried_kg": 59.5,
+        "popularity_japan": 9,
+        "time_sec": null,
+        "source": "add_arc",
+        "comment_summary": "陣営は希望位置を取れたもののスローからの瞬発力勝負が不利だったと説明。"
+      }
+    },
+    "stinger": {
+      "name": "スティンガーグラス",
+      "race_ids": [
+        "takara26"
+      ],
+      "domestic_position_metrics": {
+        "n": 6,
+        "sample_scope": "元ファイル収録の国内完走分のみ。ジュウリョクピエロの芝ダ未明の2025年2走を除外。海外は含めない。",
+        "median_first_listed_corner_fraction": 0.46,
+        "median_c4_fraction": 0.44,
+        "median_first_to_c4_places_gained": 1.0,
+        "median_c4_to_finish_places_gained": 3.0,
+        "c4_top_5_count": 2,
+        "c4_10_or_later_count": 1,
+        "gain_3_or_more_after_c4_count": 3,
+        "lose_3_or_more_after_c4_count": 0
+      },
+      "additional_analysis": "宝塚は重で13着2.7秒差。休養明けで当週追いと当日馬体・気配の確認が必要。",
+      "new_news": []
+    },
+    "bastaire": {
+      "name": "バステール",
+      "race_ids": [
+        "kikka26",
+        "derby26",
+        "satsuki26"
+      ],
+      "domestic_position_metrics": {
+        "n": 6,
+        "sample_scope": "元ファイル収録の国内完走分のみ。ジュウリョクピエロの芝ダ未明の2025年2走を除外。海外は含めない。",
+        "median_first_listed_corner_fraction": 0.91,
+        "median_c4_fraction": 0.71,
+        "median_first_to_c4_places_gained": 1.0,
+        "median_c4_to_finish_places_gained": 6.0,
+        "c4_top_5_count": 1,
+        "c4_10_or_later_count": 3,
+        "gain_3_or_more_after_c4_count": 4,
+        "lose_3_or_more_after_c4_count": 0
+      },
+      "additional_analysis": "菊花賞はハナ差2着、ダービーも0.1秒差3着。皐月賞17番手から11着、ダービーは早め進出の極端な位置差。途中で位置を上げるかが重要。",
+      "new_news": [
+        {
+          "source": "add_sanspo_late",
+          "summary": "22日CWで運動。調教師は距離・重い芝への対応に前向き、道中のリズムが鍵と説明。"
+        }
+      ]
+    },
+    "emperor": {
+      "name": "マイネルエンペラー",
+      "race_ids": [
+        "arima25",
+        "takara26",
+        "kyoto26",
+        "arg26"
+      ],
+      "domestic_position_metrics": {
+        "n": 6,
+        "sample_scope": "元ファイル収録の国内完走分のみ。ジュウリョクピエロの芝ダ未明の2025年2走を除外。海外は含めない。",
+        "median_first_listed_corner_fraction": 0.32,
+        "median_c4_fraction": 0.21,
+        "median_first_to_c4_places_gained": 2.0,
+        "median_c4_to_finish_places_gained": -0.5,
+        "c4_top_5_count": 5,
+        "c4_10_or_later_count": 1,
+        "gain_3_or_more_after_c4_count": 0,
+        "lose_3_or_more_after_c4_count": 2
+      },
+      "additional_analysis": "京都大賞典0.1秒差2着、アル共0.1秒差4着（58.5kg）、25年有馬0.8秒差9着。出走可否確定待ち。",
+      "new_news": []
+    },
+    "wert": {
+      "name": "ヴェルテンベルク",
+      "race_ids": [
+        "jc26",
+        "haruten26",
+        "kyoto26"
+      ],
+      "domestic_position_metrics": {
+        "n": 6,
+        "sample_scope": "元ファイル収録の国内完走分のみ。ジュウリョクピエロの芝ダ未明の2025年2走を除外。海外は含めない。",
+        "median_first_listed_corner_fraction": 0.83,
+        "median_c4_fraction": 0.78,
+        "median_first_to_c4_places_gained": 2.5,
+        "median_c4_to_finish_places_gained": 4.0,
+        "c4_top_5_count": 0,
+        "c4_10_or_later_count": 4,
+        "gain_3_or_more_after_c4_count": 3,
+        "lose_3_or_more_after_c4_count": 0
+      },
+      "additional_analysis": "春天は勝馬と同時計のハナ差2着。京都大賞典7着0.7秒差、JC14着2.1秒差。持久力と後方位置取りを分離評価。",
+      "new_news": []
+    },
+    "tagano": {
+      "name": "タガノデュード",
+      "race_ids": [
+        "jc26",
+        "akiten26",
+        "takara26",
+        "haruten26",
+        "osaka26"
+      ],
+      "domestic_position_metrics": {
+        "n": 6,
+        "sample_scope": "元ファイル収録の国内完走分のみ。ジュウリョクピエロの芝ダ未明の2025年2走を除外。海外は含めない。",
+        "median_first_listed_corner_fraction": 0.86,
+        "median_c4_fraction": 0.79,
+        "median_first_to_c4_places_gained": 1.0,
+        "median_c4_to_finish_places_gained": 4.5,
+        "c4_top_5_count": 0,
+        "c4_10_or_later_count": 4,
+        "gain_3_or_more_after_c4_count": 4,
+        "lose_3_or_more_after_c4_count": 0
+      },
+      "additional_analysis": "秋天0.7秒差4着、JC0.8秒差7着・Rt119。宝塚重5着、後方からの位置上げがポイント。出走可否確定待ち。",
+      "new_news": []
+    },
+    "family": {
+      "name": "ファミリータイム",
+      "race_ids": [
+        "takara26",
+        "kyoto26",
+        "arg26"
+      ],
+      "domestic_position_metrics": {
+        "n": 6,
+        "sample_scope": "元ファイル収録の国内完走分のみ。ジュウリョクピエロの芝ダ未明の2025年2走を除外。海外は含めない。",
+        "median_first_listed_corner_fraction": 0.24,
+        "median_c4_fraction": 0.32,
+        "median_first_to_c4_places_gained": 0.0,
+        "median_c4_to_finish_places_gained": -0.5,
+        "c4_top_5_count": 2,
+        "c4_10_or_later_count": 1,
+        "gain_3_or_more_after_c4_count": 1,
+        "lose_3_or_more_after_c4_count": 0
+      },
+      "additional_analysis": "アルゼンチン共和国杯は56kgで勝利、同レース4着エンペラー（58.5kg）と0.1秒差。定量58kg・中山への変更は別評価。",
+      "new_news": []
+    },
+    "pierrot": {
+      "name": "ジュウリョクピエロ",
+      "race_ids": [
+        "eliza26"
+      ],
+      "domestic_position_metrics": {
+        "n": 4,
+        "sample_scope": "元ファイル収録の国内完走分のみ。ジュウリョクピエロの芝ダ未明の2025年2走を除外。海外は含めない。",
+        "median_first_listed_corner_fraction": 0.79,
+        "median_c4_fraction": 0.69,
+        "median_first_to_c4_places_gained": 0.0,
+        "median_c4_to_finish_places_gained": 6.5,
+        "c4_top_5_count": 1,
+        "c4_10_or_later_count": 2,
+        "gain_3_or_more_after_c4_count": 4,
+        "lose_3_or_more_after_c4_count": 0
+      },
+      "additional_analysis": "エリザベス女王杯は11着ながら0.6秒差、4角16番手から上がり33.6秒。陣営は小回り適性に期待、追走・位置取りが課題。",
+      "new_news": [
+        {
+          "source": "add_sanspo_late",
+          "summary": "22日坂路1本。1週前騎乗の今村騎手から良化を示す感触。寺島師は小回りの走法と差し向き展開に期待。"
+        }
+      ]
+    },
+    "kings": {
+      "name": "キングスコール",
+      "race_ids": [
+        "kyoto26",
+        "arg26"
+      ],
+      "domestic_position_metrics": {
+        "n": 6,
+        "sample_scope": "元ファイル収録の国内完走分のみ。ジュウリョクピエロの芝ダ未明の2025年2走を除外。海外は含めない。",
+        "median_first_listed_corner_fraction": 0.34,
+        "median_c4_fraction": 0.34,
+        "median_first_to_c4_places_gained": 0.0,
+        "median_c4_to_finish_places_gained": -1.5,
+        "c4_top_5_count": 3,
+        "c4_10_or_later_count": 2,
+        "gain_3_or_more_after_c4_count": 1,
+        "lose_3_or_more_after_c4_count": 3
+      },
+      "additional_analysis": "京都大賞典16着、アル共12着。グレードが上がる際の着差が課題。出走可否確定待ち。",
+      "new_news": []
+    },
+    "summit": {
+      "name": "シートゥサミット",
+      "race_ids": [
+        "kikka26"
+      ],
+      "domestic_position_metrics": {
+        "n": 6,
+        "sample_scope": "元ファイル収録の国内完走分のみ。ジュウリョクピエロの芝ダ未明の2025年2走を除外。海外は含めない。",
+        "median_first_listed_corner_fraction": 0.87,
+        "median_c4_fraction": 0.03,
+        "median_first_to_c4_places_gained": 9.0,
+        "median_c4_to_finish_places_gained": -0.5,
+        "c4_top_5_count": 5,
+        "c4_10_or_later_count": 1,
+        "gain_3_or_more_after_c4_count": 2,
+        "lose_3_or_more_after_c4_count": 1
+      },
+      "additional_analysis": "菊花賞5着0.3秒差で4角2番手。出走すれば前目につける選択肢。出走可否確定待ち。",
+      "new_news": []
+    },
+    "goliath": {
+      "name": "ゴリアット",
+      "race_ids": [
+        "jc26"
+      ],
+      "domestic_position_metrics": {
+        "n": 2,
+        "sample_scope": "元ファイル収録の国内完走分のみ。ジュウリョクピエロの芝ダ未明の2025年2走を除外。海外は含めない。 日本のJC2走のみ。海外の脚質代表値に使わない。",
+        "median_first_listed_corner_fraction": 0.54,
+        "median_c4_fraction": 0.35,
+        "median_first_to_c4_places_gained": 2.5,
+        "median_c4_to_finish_places_gained": 0.5,
+        "c4_top_5_count": 1,
+        "c4_10_or_later_count": 0,
+        "gain_3_or_more_after_c4_count": 1,
+        "lose_3_or_more_after_c4_count": 0
+      },
+      "additional_analysis": "JCは勝馬差0.6秒、ダノンとの差0.2秒、実戦Rt121。右回りのケルンG1は稍重で勝利。中山最終調教は完了、小回り実戦は初。",
+      "new_news": [
+        {
+          "source": "add_goliath_work",
+          "summary": "22日、凍結のため約3時間遅れて中山芝（重）で最終追い切りを実施。帯同馬を残り100mで交わした。23日以降は通常運動の計画。"
+        },
+        {
+          "source": "add_goliath_clock",
+          "summary": "サンスポ計時8F101.3、7F86.7、6F74.1、5F62.3、4F50.5、3F38.8、1F13.5。2Fは記事に記載無し。国内CW・坂路との時計比較禁止。"
+        }
+      ],
+      "override_previous": {
+        "caution": "6歳・初の中山小回り実戦。最終追い切りは12/22実施済み。以前の「最終調整未確認」は取り消し。"
+      },
+      "final_work": {
+        "date": "2026-12-22",
+        "status": "completed",
+        "surface": "中山芝",
+        "ground": "重",
+        "furlong_cumulative_sec": {
+          "8": 101.3,
+          "7": 86.7,
+          "6": 74.1,
+          "5": 62.3,
+          "4": 50.5,
+          "3": 38.8,
+          "2": null,
+          "1": 13.5
+        },
+        "source_ids": [
+          "add_goliath_work",
+          "add_goliath_clock"
+        ]
+      },
+      "foreign_2026_results": [
+        {
+          "date": "2026-09-27",
+          "race": "オイロパ賞",
+          "country": "独",
+          "class": "G1",
+          "distance_m": 2400,
+          "ground": "稍重",
+          "field": 7,
+          "finish": 1,
+          "time_sec": 147.7,
+          "race_rating": 120,
+          "carried_kg": 60
+        },
+        {
+          "date": "2026-07-25",
+          "race": "キングジョージ",
+          "country": "英",
+          "class": "G1",
+          "distance_m": 2390,
+          "ground": "良",
+          "field": 9,
+          "finish": 5,
+          "time_sec": 149.5,
+          "race_rating": 110,
+          "carried_kg": 61
+        },
+        {
+          "date": "2026-06-20",
+          "race": "ハードウィックS",
+          "country": "英",
+          "class": "G2",
+          "distance_m": 2390,
+          "ground": "良",
+          "field": 12,
+          "finish": 3,
+          "time_sec": 148.2,
+          "race_rating": 118,
+          "carried_kg": 58.5
+        },
+        {
+          "date": "2026-05-31",
+          "race": "シャンティイ大賞",
+          "country": "仏",
+          "class": "G2",
+          "distance_m": 2400,
+          "ground": "良",
+          "field": 6,
+          "finish": 1,
+          "time_sec": 146.7,
+          "race_rating": 119,
+          "carried_kg": 57
+        },
+        {
+          "date": "2026-02-14",
+          "race": "アミールT",
+          "country": "カタール",
+          "class": "G2",
+          "distance_m": 2400,
+          "ground": "良",
+          "field": 7,
+          "finish": 2,
+          "time_sec": 146.4,
+          "race_rating": null,
+          "carried_kg": 58
+        }
+      ],
+      "foreign_results_source": "add_goliath_runs"
+    }
+  },
+  "track_update": {
+    "source_ids": [
+      "add_track",
+      "add_track12"
+    ],
+    "as_of": "2026-12-21",
+    "fact": "12/20中山芝は重で始まり最終12Rは不良。現地記者は12/21内側の傷みを観察し、日曜後半の差し・追込台頭を指摘。",
+    "interpretation": "有馬当日も内不利とは未確定。枠順と当週芝レース、クッション値・含水率・雨の状況を確認してから評価。"
+  },
+  "pace_scenarios": [
+    {
+      "id": "controlled",
+      "condition": "タバル主導、コスモが競らず、前半が緩む",
+      "watch": [
+        "tabaru",
+        "croix",
+        "cosmo",
+        "ecolo"
+      ],
+      "position_risk": [
+        "bastaire",
+        "wert",
+        "pierrot",
+        "hedentor"
+      ],
+      "explanation": "4角前方の優位を想定。ただし馬場の内外バイアスと先行馬間の競合で変わる。"
+    },
+    {
+      "id": "contested",
+      "condition": "タバルとコスモが先頭争い又は早仕掛けで消耗",
+      "watch": [
+        "danon",
+        "croix",
+        "masq",
+        "regaleira",
+        "bastaire",
+        "goliath"
+      ],
+      "position_risk": [
+        "tabaru",
+        "cosmo",
+        "ecolo"
+      ],
+      "explanation": "末脚を持つ馬が相対的に浮上。後方馬でも4角の位置を上げられるかを重視。"
+    },
+    {
+      "id": "soft_ground",
+      "condition": "雨・芝の傷みが残る消耗戦",
+      "watch": [
+        "tabaru",
+        "croix",
+        "goliath",
+        "danon",
+        "terra",
+        "hedentor"
+      ],
+      "position_risk": [
+        "cosmo",
+        "regaleira",
+        "stinger"
+      ],
+      "explanation": "重馬場好走・長距離実績が参考。ただしゴリアットは中山実戦なし、コスモは重の宝塚4着とオールカマー大敗が混在。"
+    }
+  ],
+  "additional_trends": {
+    "source": "add_steps",
+    "period": "2016-2025",
+    "rows": [
+      {
+        "condition": "JC前走4着以内",
+        "top3": 8,
+        "n": 14,
+        "top3_rate_pct": 57.1
+      },
+      {
+        "condition": "JC前走5着",
+        "top3": 1,
+        "n": 4,
+        "top3_rate_pct": 25.0
+      },
+      {
+        "condition": "JC前走6着以下",
+        "top3": 1,
+        "n": 30,
+        "top3_rate_pct": 3.3
+      },
+      {
+        "condition": "秋天前走3着以内",
+        "top3": 6,
+        "n": 9,
+        "top3_rate_pct": 66.7
+      },
+      {
+        "condition": "秋天前走4着以下",
+        "top3": 1,
+        "n": 11,
+        "top3_rate_pct": 9.1
+      },
+      {
+        "condition": "前走2桁着順",
+        "top3": 1,
+        "n": 31,
+        "top3_rate_pct": 3.2
+      }
+    ],
+    "warning": "少数標本、条件が重複するので二重加点禁止。前走は海外も含める。"
+  },
+  "data_quality": {
+    "notes": [
+      "原本の直近6走は国内中心。海外実績を含む真の近6走として扱わない。",
+      "元データにない着差は公式の0.1秒表示された走破タイムから計算。0.0秒でも同着を意味しない。",
+      "relative_last3f_secは各馬推定上り−レース上り、負が速い。同一レース内の参考値で区間個人ラップではない。",
+      "Rtは各レースでの公式値。前年や別レースとの着差・時計を単純合算しない。",
+      "2013年以降4角10番手以降未勝利という一部記事は2025公式結果（勝馬4角11番手）と矛盾するため採用せず。",
+      "オールカマーの馬場はJRA公式の重を優先。",
+      "大阪杯エコロディノスの極端な大敗は公式値であり、原因未確認。異常値として維持し、自動補完しない。",
+      "芝・ダート区分が原本に存在しないため、初期2走のジュウリョクピエロは脚質派生集計から除外。",
+      "外国馬の抹消表記は当該プロフィールに存在するが出走予定の公式ニュースを優先。抹消理由は未確認。"
+    ],
+    "pending": [
+      "12/24出馬表・枠順",
+      "国内馬最終追い切り（23日・24日）",
+      "当日馬体重・芝状態・オッズ",
+      "最終登録・回避"
+    ]
+  }
+}
