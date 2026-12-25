@@ -72,7 +72,7 @@ dialog{width:min(540px,calc(100% - 28px));padding:0;border:0;border-radius:12px;
 <section class="race" id="raceHeader" aria-label="レース情報"></section>
 <div id="raceAnalytics" class="analysis-grid"></div>
 <section id="chartCard" class="dashboard-card analysis-chart"><div class="dash-head"><h2>上位6頭の指数</h2><button class="ghost-btn" id="jumpTable">馬柱へ</button></div><div class="chart-tabs" id="chartTabs"></div><div class="chart-body" id="chartBody"></div></section>
-<div id="tableArea">
+<div id="tableArea"><a id="raceSpecialLink" class="arima-link" hidden style="margin:10px 0 12px;display:none" href="arima/">特集を見る ›</a>
 <div class="section"><div><h2>出馬表</h2><p id="tblNote">馬名をタップすると詳細を確認できます</p></div></div>
 <div class="controls"><div class="tabs" role="group" aria-label="表示位置"><button id="indexTab" class="active" aria-pressed="true">指数比較</button><button id="historyTab" aria-pressed="false">過去5走</button></div><div class="options"><label class="sortlabel" for="sort">並べ替え</label><select id="sort" aria-label="並べ替え"></select><button id="direction" class="dir" aria-label="並べ替え順">降順</button></div></div>
 <div class="legend"><span><i class="sw one"></i>1位</span><span><i class="sw two"></i>2位</span><span><i class="sw three"></i>3位</span><span class="scrolltext">横スクロールで全項目</span></div>
@@ -194,6 +194,9 @@ const marks={'◎':4,'○':3,'▲':2,'△':1};
 const val=(h,k)=>k==='ai'?(okai(h)?num(h.ai[2]):null):k==='mark'?(marks[h.mark]||0):k==='sa'||k==='jk'?h[k]:k==='no'||k==='name'?h[k]:num(h[k]);
 function openRace(r){
   if(!r)return;current=r;venue=r.venue;chartMode='t';key='t';dir=-1;
+  const specialLink=$('raceSpecialLink'),specialRace=DAY.date==='2026-12-27'&&r.venue==='中山'&&r.no===11?['arima/','有馬記念']:DAY.date==='2026-12-26'&&r.no===11&&r.venue==='中山'?['hopeful/','ホープフルS']:DAY.date==='2026-12-26'&&r.no===11&&r.venue==='阪神'?['hanshin/','阪神カップ']:null;
+  specialLink.hidden=!specialRace;specialLink.style.display=specialRace?'block':'none';if(specialRace){specialLink.href=specialRace[0];specialLink.textContent=specialRace[1]+' 特集｜統合指数・馬柱を見る ›';}
+
   $('homeScreen').hidden=true;$('raceScreen').hidden=false;
   venueButtons($('raceVenues'),venue,v=>{const n=DAY.races.filter(x=>x.venue===v&&live(x)).sort((a,b)=>Math.abs(a.no-r.no)-Math.abs(b.no-r.no))[0];if(n)openRace(n)});
   const list=DAY.races.filter(x=>x.venue===venue&&live(x)).sort((a,b)=>a.no-b.no),ix=list.indexOf(r);
