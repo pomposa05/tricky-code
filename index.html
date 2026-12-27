@@ -52,7 +52,7 @@ dialog{width:min(540px,calc(100% - 28px));padding:0;border:0;border-radius:12px;
 <body>
 <header class="top"><div class="top-inner"><button class="top-label" id="help">説明書</button></div></header>
 <main id="homeScreen" class="screen">
-<nav aria-label="年末重賞特集" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-bottom:10px"><a class="arima-link" style="margin:0;padding:10px 6px;font-size:13px" href="arima/">有馬記念</a><a class="arima-link" style="margin:0;padding:10px 6px;font-size:13px" href="hopeful/">ホープフルS</a><a class="arima-link" style="margin:0;padding:10px 6px;font-size:13px" href="hanshin/">阪神カップ</a></nav>
+<nav aria-label="有馬記念特集"><a class="arima-link" href="arima/">有馬記念2026 予想ページはこちら ›</a></nav>
 <p id="msg" class="small-note">読み込み中…</p>
 <div id="homeBody" hidden>
 <div class="navline"><h1>レース一覧</h1><span class="date" id="dayText"></span></div>
@@ -80,8 +80,7 @@ dialog{width:min(540px,calc(100% - 28px));padding:0;border:0;border-radius:12px;
 <p class="note">指数の背景色は、このレースの項目別の上位3頭です（同値は同順位）。「—」は未取得です。</p>
 </div></main>
 <main id="resScreen" class="screen" hidden><a class="arima-link" href="arima/" target="_blank" rel="noopener">有馬記念2026 予想ページはこちら ›</a>
-<a class="arima-link" href="hopeful/" target="_blank" rel="noopener">ホープフルS2026 予想ページはこちら ›</a>
-<a class="arima-link" href="hanshin/" target="_blank" rel="noopener">阪神カップ2026 予想ページはこちら ›</a><button class="ghost-btn back-btn" id="resBack">‹ レース一覧へ戻る</button><div class="navline"><h1 id="resTitle">結果一覧</h1></div><div id="resSum" class="small-note"></div><div class="switch" id="resDates" style="margin:10px 0 0" hidden></div><div class="switch" id="resVenues" style="margin:10px 0"></div><div id="resBody"></div><p class="small-note">着順と、予想時点の指数・印です。人気は確定した人気順です。</p></main>
+<button class="ghost-btn back-btn" id="resBack">‹ レース一覧へ戻る</button><div class="navline"><h1 id="resTitle">結果一覧</h1></div><div id="resSum" class="small-note"></div><div class="switch" id="resDates" style="margin:10px 0 0" hidden></div><div class="switch" id="resVenues" style="margin:10px 0"></div><div id="resBody"></div><p class="small-note">着順と、予想時点の指数・印です。人気は確定した人気順です。</p></main>
 <div id="sheetBg" hidden></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" hidden><div class="sh-top" id="shTop"><div class="sh-grip"></div><div class="sh-head"><h2 id="shTitle"></h2><button id="shClose" type="button" aria-label="閉じる">×</button></div></div><div class="sh-body" id="shBody"></div></div>
 <dialog id="detail"><header><h2 id="detailTitle"></h2><button id="close" aria-label="閉じる">×</button></header><div id="detailContent" class="details"></div></dialog>
@@ -194,7 +193,7 @@ const marks={'◎':4,'○':3,'▲':2,'△':1};
 const val=(h,k)=>k==='ai'?(okai(h)?num(h.ai[2]):null):k==='mark'?(marks[h.mark]||0):k==='sa'||k==='jk'?h[k]:k==='no'||k==='name'?h[k]:num(h[k]);
 function openRace(r){
   if(!r)return;current=r;venue=r.venue;chartMode='t';key='t';dir=-1;
-  const specialLink=$('raceSpecialLink'),specialRace=DAY.date==='2026-12-27'&&r.venue==='中山'&&r.no===11?['arima/','有馬記念']:DAY.date==='2026-12-26'&&r.no===11&&r.venue==='中山'?['hopeful/','ホープフルS']:DAY.date==='2026-12-26'&&r.no===11&&r.venue==='阪神'?['hanshin/','阪神カップ']:null;
+  const specialLink=$('raceSpecialLink'),specialRace=DAY.date==='2026-12-27'&&r.venue==='中山'&&r.no===11?['arima/','有馬記念']:null;
   specialLink.hidden=!specialRace;specialLink.style.display=specialRace?'block':'none';if(specialRace){specialLink.href=specialRace[0];specialLink.textContent=specialRace[1]+' 特集｜統合指数・馬柱を見る ›';}
 
   $('homeScreen').hidden=true;$('raceScreen').hidden=false;
