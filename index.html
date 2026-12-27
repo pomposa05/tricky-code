@@ -46,13 +46,12 @@ dialog{width:min(540px,calc(100% - 28px));padding:0;border:0;border-radius:12px;
 .mk-row{display:flex;align-items:center;gap:10px}.mk-lab{width:30px;text-align:center;font-size:22px;font-weight:700;flex-shrink:0}.mk-lab.t-d{color:#5c7476}.mk-lab.t-a{color:#8b5114}
 .mk-tiles{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mk-tile{display:flex;flex-direction:column;align-items:center;gap:3px;border:1px solid #e1e8e7;border-radius:10px;padding:8px 2px;background:#fafbfb}.mk-tile.t-a{background:#f3ebdd;border-color:#e3d6bf}.mk-tile b{font-size:24px;line-height:1.1}.mk-tile small{font-size:11px;color:#5e7270;white-space:nowrap}
 .mk-foot{border-top:1px solid #e3e8e8;margin-top:12px;padding-top:10px;text-align:right}.mk-foot .mk-res{border:0;background:transparent;margin:0;padding:2px 2px;font-family:inherit;font-size:15px;font-weight:800;color:#2f8470;cursor:pointer}
-.arima-link{display:block;margin:0 0 12px;padding:12px 14px;border:1px solid #2f8470;border-radius:10px;background:#e6f0ec;color:#1f4147;font-weight:800;font-size:15px;text-align:center;text-decoration:none}
+.race-archive{margin:28px auto 4px;max-width:360px;border-top:1px solid #e1e8e7;padding:9px 4px 4px;color:#60736f;font-size:12px}.race-archive summary{cursor:pointer;text-align:center;padding:9px 4px;line-height:1.5;color:#60736f;font-weight:600}.race-archive summary:focus-visible,.race-archive a:focus-visible{outline:2px solid #2f8470;outline-offset:2px}.race-archive ul{list-style:none;margin:3px 0 0;padding:0}.race-archive a{display:flex;align-items:center;gap:10px;padding:10px 8px;text-decoration:none;color:#395b55;border-top:1px solid #e1e8e7;font-size:13px}.race-archive time{font-size:11px;color:#687a76;white-space:nowrap;font-variant-numeric:tabular-nums}.race-archive .archive-name{flex:1;min-width:0}.race-archive .archive-arrow{color:#718681}.race-archive a:hover{background:#eef5f1}
 </style>
 </head>
 <body>
 <header class="top"><div class="top-inner"><button class="top-label" id="help">説明書</button></div></header>
 <main id="homeScreen" class="screen">
-<nav aria-label="有馬記念特集"><a class="arima-link" href="arima/">有馬記念2026 予想ページはこちら ›</a></nav>
 <p id="msg" class="small-note">読み込み中…</p>
 <div id="homeBody" hidden>
 <div class="navline"><h1>レース一覧</h1><span class="date" id="dayText"></span></div>
@@ -64,6 +63,7 @@ dialog{width:min(540px,calc(100% - 28px));padding:0;border:0;border-radius:12px;
 <div class="switch" id="venues"></div>
 <section class="dashboard-card"><div class="dash-head"><h2 id="venueTitle"></h2><span class="muted" id="venueDate"></span></div><div class="race-list" id="raceList"></div></section>
 </div></div></div>
+<details class="race-archive" id="raceArchive"><summary>過去の重賞特集</summary><ul><li><a href="arima/"><time datetime="2026-12-27">2026/12/27</time><span class="archive-name">有馬記念</span><span class="archive-arrow" aria-hidden="true">›</span></a></li><li><a href="hopeful/"><time datetime="2026-12-26">2026/12/26</time><span class="archive-name">ホープフルS</span><span class="archive-arrow" aria-hidden="true">›</span></a></li><li><a href="hanshin/"><time datetime="2026-12-26">2026/12/26</time><span class="archive-name">阪神カップ</span><span class="archive-arrow" aria-hidden="true">›</span></a></li></ul></details>
 </main>
 <main id="raceScreen" class="screen" hidden>
 <button class="ghost-btn back-btn" id="backHome">‹ レース一覧へ戻る</button>
@@ -72,14 +72,14 @@ dialog{width:min(540px,calc(100% - 28px));padding:0;border:0;border-radius:12px;
 <section class="race" id="raceHeader" aria-label="レース情報"></section>
 <div id="raceAnalytics" class="analysis-grid"></div>
 <section id="chartCard" class="dashboard-card analysis-chart"><div class="dash-head"><h2>上位6頭の指数</h2><button class="ghost-btn" id="jumpTable">馬柱へ</button></div><div class="chart-tabs" id="chartTabs"></div><div class="chart-body" id="chartBody"></div></section>
-<div id="tableArea"><a id="raceSpecialLink" class="arima-link" hidden style="margin:10px 0 12px;display:none" href="arima/">特集を見る ›</a>
+<div id="tableArea">
 <div class="section"><div><h2>出馬表</h2><p id="tblNote">馬名をタップすると詳細を確認できます</p></div></div>
 <div class="controls"><div class="tabs" role="group" aria-label="表示位置"><button id="indexTab" class="active" aria-pressed="true">指数比較</button><button id="historyTab" aria-pressed="false">過去5走</button></div><div class="options"><label class="sortlabel" for="sort">並べ替え</label><select id="sort" aria-label="並べ替え"></select><button id="direction" class="dir" aria-label="並べ替え順">降順</button></div></div>
 <div class="legend"><span><i class="sw one"></i>1位</span><span><i class="sw two"></i>2位</span><span><i class="sw three"></i>3位</span><span class="scrolltext">横スクロールで全項目</span></div>
 <div class="panel"><div class="scroll" id="scroll" tabindex="0" aria-label="馬柱の横スクロール領域"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div><div class="foot"><span id="position">指数比較を表示中</span><div class="scroll-btns"><button id="prev" aria-label="左へスクロール">‹</button><button id="next" aria-label="右へスクロール">›</button></div></div></div>
 <p class="note">指数の背景色は、このレースの項目別の上位3頭です（同値は同順位）。「—」は未取得です。</p>
 </div></main>
-<main id="resScreen" class="screen" hidden><a class="arima-link" href="arima/" target="_blank" rel="noopener">有馬記念2026 予想ページはこちら ›</a>
+<main id="resScreen" class="screen" hidden>
 <button class="ghost-btn back-btn" id="resBack">‹ レース一覧へ戻る</button><div class="navline"><h1 id="resTitle">結果一覧</h1></div><div id="resSum" class="small-note"></div><div class="switch" id="resDates" style="margin:10px 0 0" hidden></div><div class="switch" id="resVenues" style="margin:10px 0"></div><div id="resBody"></div><p class="small-note">着順と、予想時点の指数・印です。人気は確定した人気順です。</p></main>
 <div id="sheetBg" hidden></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" hidden><div class="sh-top" id="shTop"><div class="sh-grip"></div><div class="sh-head"><h2 id="shTitle"></h2><button id="shClose" type="button" aria-label="閉じる">×</button></div></div><div class="sh-body" id="shBody"></div></div>
@@ -193,8 +193,6 @@ const marks={'◎':4,'○':3,'▲':2,'△':1};
 const val=(h,k)=>k==='ai'?(okai(h)?num(h.ai[2]):null):k==='mark'?(marks[h.mark]||0):k==='sa'||k==='jk'?h[k]:k==='no'||k==='name'?h[k]:num(h[k]);
 function openRace(r){
   if(!r)return;current=r;venue=r.venue;chartMode='t';key='t';dir=-1;
-  const specialLink=$('raceSpecialLink'),specialRace=DAY.date==='2026-12-27'&&r.venue==='中山'&&r.no===11?['arima/','有馬記念']:null;
-  specialLink.hidden=!specialRace;specialLink.style.display=specialRace?'block':'none';if(specialRace){specialLink.href=specialRace[0];specialLink.textContent=specialRace[1]+' 特集｜統合指数・馬柱を見る ›';}
 
   $('homeScreen').hidden=true;$('raceScreen').hidden=false;
   venueButtons($('raceVenues'),venue,v=>{const n=DAY.races.filter(x=>x.venue===v&&live(x)).sort((a,b)=>Math.abs(a.no-r.no)-Math.abs(b.no-r.no))[0];if(n)openRace(n)});
