@@ -121,11 +121,12 @@ const akmin=r=>{const n=r.horses.length;return n<=12?n-Math.round(n*0.4)+1:7};
 const ak3=r=>r.horses.filter(h=>okai(h)&&num(h.ai[2])!=null&&Number.isInteger(PP(h))&&PP(h)>=akmin(r)&&PP(h)<100&&!'◎○▲△'.includes(h.mark||'-')).sort((a,b)=>num(b.ai[2])-num(a.ai[2])).slice(0,r.horses.length<=10?1:r.horses.length<=12?2:3);
 const akOf=r=>{const L=r.horses.filter(h=>okai(h)&&num(h.ai[2])!=null&&Number.isInteger(PP(h))&&PP(h)>=akmin(r)&&PP(h)<100&&!'◎○▲△'.includes(h.mark||'-')).sort((a,b)=>num(b.ai[2])-num(a.ai[2]));return L[0]||null};
 const HOLE=[['穴','推奨穴馬'],['大穴','大穴候補']];
+const inV=r=>(r.venue==='園田'||r.venue==='大井')?r.venue===venue:true;
 const venues=()=>[...new Set(DAY.races.map(r=>r.venue))];
 const idxOf=r=>DAY.races.indexOf(r);
 function venueButtons(box,sel,cb){box.replaceChildren();venues().forEach(v=>{const b=document.createElement('button');b.textContent=v;b.className=v===sel?'active':'';b.onclick=()=>cb(v);box.append(b)})}
-function holesOf(){return DAY.races.filter(r=>live(r)&&okhole(r)).flatMap(r=>[0,1].map(j=>({r,j,h:r.horses.find(h=>h.no===r.hole[j*2])})).filter(y=>y.h))}
-const recList=()=>DAY.races.filter(r=>live(r)&&isRec(r)&&hon(r)).sort((a,b)=>(a.time||'').localeCompare(b.time||'')||a.venue.localeCompare(b.venue)||a.no-b.no);
+function holesOf(){return DAY.races.filter(r=>inV(r)&&live(r)&&okhole(r)).flatMap(r=>[0,1].map(j=>({r,j,h:r.horses.find(h=>h.no===r.hole[j*2])})).filter(y=>y.h))}
+const recList=()=>DAY.races.filter(r=>inV(r)&&live(r)&&isRec(r)&&hon(r)).sort((a,b)=>(a.time||'').localeCompare(b.time||'')||a.venue.localeCompare(b.venue)||a.no-b.no);
 function showFocus(){const n=recList().length,m=holesOf().length;$('qRecN').textContent=n;$('qHoleN').textContent=m;$('qRec').disabled=!n;$('qHole').disabled=!m}
 let SHEETOPEN=false;
 function openSheet(title,html){$('shTitle').textContent=title;$('shBody').innerHTML=html;$('shBody').scrollTop=0;$('sheetBg').hidden=false;$('sheet').hidden=false;document.documentElement.style.overflow='hidden';requestAnimationFrame(()=>{$('sheetBg').classList.add('open');$('sheet').classList.add('open')});SHEETOPEN=true;
@@ -144,7 +145,7 @@ $('qHole').onclick=()=>{const L=holesOf();openSheet('穴馬 '+L.length+'頭',L.m
 function raceRows(){
   const names=venues();if(!names.includes(venue))venue=names[0];
   $('venueTitle').textContent=venue+'競馬場';$('venueDate').textContent=dtext(DAY.date);
-  venueButtons($('venues'),venue,x=>{venue=x;raceRows()});
+  venueButtons($('venues'),venue,x=>{venue=x;raceRows();showFocus()});
   const box=$('raceList');box.replaceChildren();
   DAY.races.filter(r=>r.venue===venue).sort((a,b)=>a.no-b.no).forEach(r=>{
     const off=!live(r),b=document.createElement('button');b.className='race-row'+(off?' excluded':'');b.disabled=off;
@@ -272,7 +273,7 @@ $('raceSelect').onchange=e=>openRace(DAY.races[+e.target.value]);
 $('backHome').onclick=home;$('jumpTable').onclick=()=>$('tableArea').scrollIntoView({behavior:'smooth',block:'start'});
 $('close').onclick=()=>$('detail').close();$('detail').onclick=e=>{if(e.target===$('detail'))$('detail').close()};
 $('help').onclick=()=>$('manual').showModal();$('manClose').onclick=()=>$('manual').close();$('manual').onclick=e=>{if(e.target===$('manual'))$('manual').close()};
-$('top5').onclick=()=>{const L=DAY.races.filter(live).flatMap(r=>r.horses.filter(h=>num(h.t)!=null).map(h=>({r,h,v:num(h.t)}))).sort((a,b)=>b.v-a.v);const top=L.filter(x=>x.v>=L[Math.min(4,L.length-1)].v);
+$('top5').onclick=()=>{const L=DAY.races.filter(r=>inV(r)&&live(r)).flatMap(r=>r.horses.filter(h=>num(h.t)!=null).map(h=>({r,h,v:num(h.t)}))).sort((a,b)=>b.v-a.v);const top=L.filter(x=>x.v>=L[Math.min(4,L.length-1)].v);
   openSheet('この日のTOP5（総合）','<p class="small-note" style="margin:10px 14px 4px">総合指数の高い順です。レース内の評価を含み、レースをまたいだ力の比較ではありません。</p>'+top.map(x=>'<button class="hero-pick" data-i="'+idxOf(x.r)+'"><span class="grade '+(x.r.grade||'')+'">'+esc(x.r.grade||'-')+'</span><span class="hero-copy"><b>'+esc(x.r.venue)+x.r.no+'R '+x.h.no+' '+esc(x.h.name)+'</b><p>総合 '+x.h.t+'</p></span></button>').join(''))};
 fetch('published.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{ALL=(j.days||[]).filter(d=>d.races&&d.races.length);if(!ALL.length){$('msg').textContent='公開しているレースはありません。';return}
   const t=new Date(Date.now()+9*36e5).toISOString().slice(0,10);DAY=ALL.find(d=>d.date===t)||ALL[0];
