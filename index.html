@@ -47,6 +47,7 @@ dialog{width:min(540px,calc(100% - 28px));padding:0;border:0;border-radius:12px;
 .mk-tiles{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mk-tile{display:flex;flex-direction:column;align-items:center;gap:3px;border:1px solid #e1e8e7;border-radius:10px;padding:8px 2px;background:#fafbfb}.mk-tile.t-a{background:#f3ebdd;border-color:#e3d6bf}.mk-tile b{font-size:24px;line-height:1.1}.mk-tile small{font-size:11px;color:#5e7270;white-space:nowrap}
 .mk-foot{border-top:1px solid #e3e8e8;margin-top:12px;padding-top:10px;text-align:right}.mk-foot .mk-res{border:0;background:transparent;margin:0;padding:2px 2px;font-family:inherit;font-size:15px;font-weight:800;color:#2f8470;cursor:pointer}
 .race-archive{margin:28px auto 4px;max-width:360px;border-top:1px solid #e1e8e7;padding:9px 4px 4px;color:#60736f;font-size:12px}.race-archive summary{cursor:pointer;text-align:center;padding:9px 4px;line-height:1.5;color:#60736f;font-weight:600}.race-archive summary:focus-visible,.race-archive a:focus-visible{outline:2px solid #2f8470;outline-offset:2px}.race-archive ul{list-style:none;margin:3px 0 0;padding:0}.race-archive a{display:flex;align-items:center;gap:10px;padding:10px 8px;text-decoration:none;color:#395b55;border-top:1px solid #e1e8e7;font-size:13px}.race-archive time{font-size:11px;color:#687a76;white-space:nowrap;font-variant-numeric:tabular-nums}.race-archive .archive-name{flex:1;min-width:0}.race-archive .archive-arrow{color:#718681}.race-archive a:hover{background:#eef5f1}
+.tokyo-feature-link{display:block;margin:14px 0;padding:14px 16px;border:1px solid #398573;border-radius:13px;background:#e8f3ed;color:#173e35;text-decoration:none;font-weight:800;text-align:center;font-size:15px}.tokyo-feature-link small{display:block;font-size:12px;color:#547267;font-weight:500}.tokyo-feature-link[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -63,6 +64,7 @@ dialog{width:min(540px,calc(100% - 28px));padding:0;border:0;border-radius:12px;
 <div class="switch" id="venues"></div>
 <section class="dashboard-card"><div class="dash-head"><h2 id="venueTitle"></h2><span class="muted" id="venueDate"></span></div><div class="race-list" id="raceList"></div></section>
 </div></div></div>
+<a class="tokyo-feature-link" href="tokyo-daishoten/">東京大賞典2026 重賞特集 ›<small>12/29 大井9R ・ 前日暫定</small></a>
 <details class="race-archive" id="raceArchive"><summary>過去の重賞特集</summary><ul><li><a href="arima/"><time datetime="2026-12-27">2026/12/27</time><span class="archive-name">有馬記念</span><span class="archive-arrow" aria-hidden="true">›</span></a></li><li><a href="hopeful/"><time datetime="2026-12-26">2026/12/26</time><span class="archive-name">ホープフルS</span><span class="archive-arrow" aria-hidden="true">›</span></a></li><li><a href="hanshin/"><time datetime="2026-12-26">2026/12/26</time><span class="archive-name">阪神カップ</span><span class="archive-arrow" aria-hidden="true">›</span></a></li></ul></details>
 </main>
 <main id="raceScreen" class="screen" hidden>
@@ -70,6 +72,7 @@ dialog{width:min(540px,calc(100% - 28px));padding:0;border:0;border-radius:12px;
 <div class="switch" id="raceVenues"></div>
 <div class="round-nav"><button class="ghost-btn" id="racePrev">前のレース</button><select class="place-picker" id="raceSelect" aria-label="レース選択"></select><button class="ghost-btn" id="raceNext">次のレース</button></div>
 <section class="race" id="raceHeader" aria-label="レース情報"></section>
+<a id="tokyoFeatureRace" class="tokyo-feature-link" href="tokyo-daishoten/" hidden>東京大賞典2026 重賞特集 ›</a>
 <div id="raceAnalytics" class="analysis-grid"></div>
 <section id="chartCard" class="dashboard-card analysis-chart"><div class="dash-head"><h2>上位6頭の指数</h2><button class="ghost-btn" id="jumpTable">馬柱へ</button></div><div class="chart-tabs" id="chartTabs"></div><div class="chart-body" id="chartBody"></div></section>
 <div id="tableArea">
@@ -202,6 +205,7 @@ function openRace(r){
   $('racePrev').disabled=ix<=0;$('raceNext').disabled=ix>=list.length-1;$('racePrev').textContent=ix>0?'‹ '+list[ix-1].no+'R':'前なし';$('raceNext').textContent=ix<list.length-1?list[ix+1].no+'R ›':'次なし';
   $('racePrev').onclick=()=>openRace(list[ix-1]);$('raceNext').onclick=()=>openRace(list[ix+1]);
   $('raceHeader').innerHTML='<div class="race-num"><b>'+r.no+'R</b><small>'+esc(r.venue)+'</small></div><div class="race-info"><div class="race-place">'+esc(r.venue)+'競馬場 ・ '+dtext(DAY.date)+' '+esc(r.time||'')+'</div><h1>'+esc(r.name)+'</h1><div class="meta"><span class="course '+(r.surf==='芝'?'turf':'')+'">'+r.surf+' '+(r.dist||0).toLocaleString()+'m</span><span>'+r.n+'頭</span>'+(r.going?'<span>馬場 '+esc(r.going)+'の想定</span>':'')+(isRec(r)?'<span class="status" style="color:#087c6e;font-weight:800">おすすめ</span>':'')+'</div></div>'+grade(r.grade);
+  $('tokyoFeatureRace').hidden=!(String(r.name).includes('東京大賞典')&&String(DAY.date).replace(/\D/g,'')==='20261229');
   const mk=(()=>{const pn=h=>h&&h.op!=null?h.op+'番人気':'',g=m=>r.horses.filter(h=>h.mark===m),h0=g('◎')[0];
     const top=h0?'<div class="mk-top"><span class="mk-dbl">◎</span><span class="mk-no">'+h0.no+'</span><span class="mk-nm"><b class="mk-name">'+esc(h0.name)+'</b>'+(pn(h0)?'<small>'+pn(h0)+'</small>':'')+'</span></div>':'';
     const box=(m,h)=>'<div class="mk-box"><span class="mk-sym">'+m+'</span><span class="mk-no2">'+h.no+'</span><span class="mk-hn">'+esc(h.name)+'</span><small>'+pn(h)+'</small></div>';
