@@ -281,9 +281,9 @@ $('close').onclick=()=>$('detail').close();$('detail').onclick=e=>{if(e.target==
 $('help').onclick=()=>$('manual').showModal();$('manClose').onclick=()=>$('manual').close();$('manual').onclick=e=>{if(e.target===$('manual'))$('manual').close()};
 $('top5').onclick=()=>{const L=DAY.races.filter(r=>inV(r)&&live(r)).flatMap(r=>r.horses.filter(h=>num(h.t)!=null).map(h=>({r,h,v:num(h.t)}))).sort((a,b)=>b.v-a.v);const top=L.filter(x=>x.v>=L[Math.min(4,L.length-1)].v);
   openSheet('この日のTOP5（総合）','<p class="small-note" style="margin:10px 14px 4px">総合指数の高い順です。レース内の評価を含み、レースをまたいだ力の比較ではありません。</p>'+top.map(x=>'<button class="hero-pick" data-i="'+idxOf(x.r)+'"><span class="grade '+(x.r.grade||'')+'">'+esc(x.r.grade||'-')+'</span><span class="hero-copy"><b>'+esc(x.r.venue)+x.r.no+'R '+x.h.no+' '+esc(x.h.name)+'</b><p>総合 '+x.h.t+'</p></span></button>').join(''))};
-fetch('published.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{ALL=(j.days||[]).filter(d=>d.races&&d.races.length);if(!ALL.length){$('msg').textContent='公開しているレースはありません。';return}
-  const t=new Date(Date.now()+9*36e5).toISOString().slice(0,10);DAY=ALL.find(d=>d.date===t)||ALL[0];
-  RONLY=wdOf(ALL[ALL.length-1].date)===0&&ALL.every(d=>d.races.filter(live).length&&d.races.filter(live).every(r=>Array.isArray(r.fin)));
+fetch('published.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const t=new Date(Date.now()+9*36e5).toISOString().slice(0,10);ALL=(j.days||[]).filter(d=>d.races&&d.races.length&&!(d.date==='2026-12-29'&&t>'2026-12-29'));if(!ALL.length){$('msg').textContent='公開しているレースはありません。';return}
+  DAY=ALL.find(d=>d.date===t)||ALL[0];
+  RONLY=(wdOf(ALL[ALL.length-1].date)===0||(ALL[ALL.length-1].date==='2026-12-29'&&t==='2026-12-29'))&&ALL.every(d=>d.races.filter(live).length&&d.races.filter(live).every(r=>Array.isArray(r.fin)));
   if(RONLY){if(!ALL.some(d=>d.date===t))DAY=ALL[ALL.length-1];$('resBack').hidden=true;showRes();$('msg').hidden=true}else home()}).catch(()=>{$('msg').textContent='読み込めませんでした。'});
 
 </script>
