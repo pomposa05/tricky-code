@@ -98,7 +98,9 @@ dialog{width:min(540px,calc(100% - 28px));padding:0;border:0;border-radius:12px;
 <tr><th>総合</th><td>総合的な評価の指数です。大きいほど上位です。</td></tr>
 <tr><th>AI</th><td>AIの指数です。</td></tr>
 <tr><th>能力</th><td>能力面の指数です。</td></tr>
-<tr><th>血統</th><td>血統面の指数です。「—」は未取得です。</td></tr></table>
+<tr><th>血統</th><td>血統面の指数です。「—」は未取得です。</td></tr>
+<tr><th>ダッシュ</th><td>園田のみ。スタートから前に行く力の指数です。大きいほど前に行きやすい馬です。</td></tr>
+<tr><th>上がり</th><td>園田のみ。レースの終盤に使う脚の指数です。大きいほど終いに強い馬です。</td></tr></table>
 <h3>3. 印</h3><table>
 <tr><th>◎</th><td>最も評価の高い馬です。</td></tr>
 <tr><th>○ ▲ △</th><td>順に、評価の高い注意馬です。</td></tr></table>
@@ -221,7 +223,7 @@ function openRace(r){
   document.querySelectorAll('.mk-hn,.mk-tn').forEach(e=>{let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth+0.5&&f>7){f-=0.5;e.style.fontSize=f+'px'}});
   const gr=$('gotoRes');if(gr)gr.onclick=()=>{RV=r.venue;showRes();const e=$('rs'+idxOf(r));if(e)e.scrollIntoView({block:'start'})};
   const sb=$('simulation');if(sb)sb.onclick=()=>{const go=()=>window.RaceSim&&window.RaceSim.open(current);if(window.RaceSim){go();return}const s=document.createElement('script');s.src='sim.js?v=6';s.onload=go;s.onerror=()=>{sb.textContent='読み込めませんでした'};document.head.appendChild(s)};
-  $('sort').replaceChildren();[['印順','mark'],['番順','no'],['馬名順','name'],['総合順','t'],['AI順','ai'],['能力順','a'],['血統順','b'],['性齢順','sa'],['騎手順','jk'],['斤量順','wt'],['オッズ順','od']].forEach(([n,k])=>{const o=document.createElement('option');o.value=k;o.textContent=n;$('sort').append(o)});
+  $('sort').replaceChildren();[['印順','mark'],['番順','no'],['馬名順','name'],['総合順','t'],['AI順','ai'],['能力順','a'],['血統順','b'],['ダッシュ順','dj'],['上がり順','ag'],['性齢順','sa'],['騎手順','jk'],['斤量順','wt'],['オッズ順','od']].forEach(([n,k])=>{const o=document.createElement('option');o.value=k;o.textContent=n;$('sort').append(o)});
   draw();drawChart();scroll.scrollLeft=0;updateScroll();scrollTo(0,0)
 }
 function pastHTML(p){if(!p)return '<span class="dash">—</span>';const f=p[4];return '<div class="past-top"><span class="finish '+(f===1?'win':f>=1&&f<=3?'place':'')+'">'+(f?f+'着':'—')+'</span><span class="past-date">'+esc(p[0])+' '+esc(p[1])+'</span><span class="past-score">'+(p[8]==null?'':'指数 '+p[8])+'</span></div><div class="past-mid">'+esc(p[2])+(p[3]?' ・ '+esc(p[3]):'')+(p[5]?'　'+p[5]+'人気':'')+'</div><div class="past-sub">'+(p[6]?'上がり '+p[6]+'　':'')+esc(p[7]||'')+'</div>'}
@@ -237,7 +239,7 @@ function draw(){
   rows.sort((a,b)=>{const x=val(a,key),y=val(b,key);if(x==null||y==null)return x===y?0:x==null?1:-1;const c=typeof x==='string'?x.localeCompare(y,'ja'):x-y;return c*dir||a.no-b.no});
   const head=$('head');head.replaceChildren();
   const th0=document.createElement('th');th0.className='horsecol'+(key==='no'||key==='name'?' active':'');th0.innerHTML='<button type="button">番 / 馬名 <span class="sort-icon">'+(key==='name'?(dir===1?'▲':'▼'):'↕')+'</span></button>';th0.querySelector('button').onclick=()=>sortBy('name');head.append(th0);
-  const CL=rows.some(h=>h.od!=null)?[COLS[0],['オッズ','od']].concat(COLS.slice(1)):COLS;CL.forEach(([n,k])=>{const th=document.createElement('th');th.style.width=({mark:52,t:82,ai:70,a:70,b:70,sa:60,jk:96,wt:62,od:78})[k]+'px';th.className=key===k?'active':'';th.innerHTML='<button type="button">'+n+' <span class="sort-icon">'+(key===k?(dir===-1?'▼':'▲'):'↕')+'</span></button>';th.querySelector('button').onclick=()=>sortBy(k);head.append(th)});
+  let CL=rows.some(h=>h.od!=null)?[COLS[0],['オッズ','od']].concat(COLS.slice(1)):COLS.slice();if(rows.some(h=>h.dj!=null||h.ag!=null)){const bi=CL.findIndex(c=>c[1]==='b');CL.splice(bi+1,0,['ダッシュ','dj'],['上がり','ag'])}CL.forEach(([n,k])=>{const th=document.createElement('th');th.style.width=({mark:52,t:82,ai:70,a:70,b:70,sa:60,jk:96,wt:62,od:78,dj:78,ag:70})[k]+'px';th.className=key===k?'active':'';th.innerHTML='<button type="button">'+n+' <span class="sort-icon">'+(key===k?(dir===-1?'▼':'▲'):'↕')+'</span></button>';th.querySelector('button').onclick=()=>sortBy(k);head.append(th)});
   const body=$('body');body.replaceChildren();
   rows.forEach(h=>{const tr=document.createElement('tr');const nm=document.createElement('td');nm.className='horsecol';
     nm.innerHTML='<button class="horse"><span class="num" style="'+(w=>'background:'+WKC[w-1]+';color:'+WKT[w-1]+';border:1px solid #111')(wakuOf(Math.max(current.n||0,rows.length,...rows.map(x=>x.no)),h.no))+'">'+h.no+'</span><span class="horse-data"><span class="horse-name">'+esc(h.name)+'</span><span class="horse-meta">'+esc((h.sa||'—')+' ・ '+(h.jk||'—')+' '+(h.wt==null?'—':h.wt+'kg'))+'</span></span></button>';nm.querySelector('button').onclick=()=>detail(h);tr.append(nm);
